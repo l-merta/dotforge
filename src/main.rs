@@ -14,9 +14,23 @@ mod profile;
 mod settings;
 mod system;
 mod validation;
+mod verbose;
 
 fn main() -> std::process::ExitCode {
   let cli = Cli::parse();
+  if cli.verbose {
+    verbose::enable();
+    verbose::note(format!("dotforge {}", env!("CARGO_PKG_VERSION")));
+    for (what, path) in [
+      ("config folder", paths::config_dir()),
+      ("state folder", paths::state_dir()),
+    ] {
+      match path {
+        Ok(path) => verbose::note(format!("{what}: {}", path.display())),
+        Err(error) => verbose::note(format!("{what}: {error}")),
+      }
+    }
+  }
 
   // 1. Run the command. It returns data, it does not print anything.
   let result = match cli.command {

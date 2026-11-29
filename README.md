@@ -1,19 +1,84 @@
 # DotForge
 
-A Linux desktop setup and rice manager. You describe the computer you want
-in a YAML **profile** (desktop, compositor, shell, apps, drivers, ...),
-DotForge looks each piece up in its **catalog**, and, eventually, makes
-your machine match the profile.
+**A Linux desktop setup and rice manager.** Describe the computer you want
+in one YAML file, a **profile**: your desktop, compositor, bar, launcher,
+apps, login screen. DotForge installs what is missing, collects your config
+files into the profile and links them back, and shows you the plan before it
+changes anything.
 
-> **Work in progress.** DotForge is an early prototype. It can create, list and
-> check profiles, browse a catalog of about 40 desktop components and apps,
-> compare a profile with your machine, install what is missing, and link
-> your config files and assets from the profile folder. Arch Linux is the first supported
-> system. Try `apply` in a virtual machine first.
+```yaml
+# ~/.config/dotforge/profiles/desktop/profile.yml
+format_version: 1
+name: My desktop
+device:
+  type: desktop
+  os:
+    family: arch
+    distribution: arch
+applications:
+  terminal: kitty
+  utilities: [htop, fastfetch]
+  development: [vscode, docker]
+rice:
+  compositor: hyprland
+  components:
+    taskbar: waybar
+    launcher: wofi
+    display_manager: sddm
+```
 
-## Build and install from source
+```sh
+dotforge profile apply desktop
+```
 
-You need [Rust](https://rustup.rs/).
+## What it can do
+
+- **Profiles:** create, edit, validate and compare them with your machine.
+  Mistakes are caught early, with "did you mean" tips.
+- **A catalog of about 40 components and apps** (Hyprland, Sway, Niri,
+  GNOME, KDE Plasma, Waybar, kitty, Firefox, Steam, Docker, ...). You can
+  add your own entries.
+- **Safe installs:** a plan first, then one confirmation. Packages come
+  from pacman and the AUR (through paru or yay), and setup steps cover
+  services, groups and your login shell. Running it twice does nothing the
+  second time. Failures are reported honestly, and a log is kept.
+- **Your configs in one place:** each app's config is moved into the profile
+  and linked back, or started from the app's default. Edit everything in
+  the profile folder, and keep that folder in git if you like.
+  Anything that would be replaced is backed up first.
+- **Assets:** wallpapers, fonts, icons and cursors.
+- **Removing things:** take an app out of the profile and DotForge asks
+  whether to remove it, ignore it or keep it. It never uninstalls without
+  asking.
+- **Scripting:** `--json` on every command, plus stable exit codes.
+
+DotForge supports **Arch Linux** and Arch-based distributions for now. See
+[supported systems and known limitations](docs/supported-systems.md).
+
+## Install
+
+### From the AUR (recommended on Arch)
+
+```sh
+paru -S dotforge-bin      # or: yay -S dotforge-bin
+```
+
+### From GitHub Releases
+
+1. Open the [latest release](https://github.com/l-merta/dotforge/releases/latest)
+   and download `dotforge-<version>-x86_64-linux.tar.gz`.
+2. Unpack it and put the program on your `PATH`:
+
+   ```sh
+   tar -xzf dotforge-*-x86_64-linux.tar.gz
+   sudo install -m 755 dotforge-*/dotforge /usr/local/bin/dotforge
+   ```
+
+3. Check it works: `dotforge --version`
+
+### From source
+
+You need [Rust](https://rustup.rs/):
 
 ```sh
 git clone https://github.com/l-merta/dotforge
@@ -21,37 +86,38 @@ cd dotforge
 cargo install --path .
 ```
 
-This puts the `dotforge` program in `~/.cargo/bin`.
+This puts `dotforge` in `~/.cargo/bin`.
 
-## Try it
+## Quick start
+
+The [quick-start guide](docs/quick-start.md) walks through your first
+profile step by step. In short:
 
 ```sh
-dotforge profile create desktop       # make your first profile
-dotforge profile list                 # see your profiles
-dotforge profile show desktop         # what a profile contains
-dotforge profile edit desktop         # open it in your editor (nano by default)
-dotforge profile validate desktop     # check it for mistakes
-dotforge profile status desktop       # compare it with this machine (read-only)
-dotforge profile apply desktop        # install what's missing (asks first)
-dotforge system show                  # what DotForge detects about this machine
-dotforge catalog list                 # everything DotForge knows about
-dotforge catalog show hyprland        # details of one entry
-dotforge catalog deps hyprland        # what it needs, in install order
-dotforge --json profile list          # any command, as JSON
+dotforge profile create desktop            # make a profile
+dotforge profile edit desktop              # fill it in (opens nano)
+dotforge profile validate desktop          # check it
+dotforge profile apply desktop --dry-run   # see the plan, change nothing
+dotforge profile apply desktop             # do it
 ```
 
-Your profiles live in `~/.config/dotforge/profiles/`. DotForge's own
-settings (such as which editor to use) are in `~/.config/dotforge/config.yml`;
-see them with `dotforge config show` and change them with `dotforge config edit`.
+**Try your first apply in a virtual machine** if you can. DotForge is
+careful, but it really installs things.
 
 ## Documentation
 
+- [Quick start](docs/quick-start.md)
 - [Profile format](docs/profile-format.md)
-- [Catalog format](docs/catalog-format.md)
-- [Adding a catalog entry](docs/adding-catalog-entries.md)
-- [Command line conventions: `--json`, exit codes, file locations](docs/cli.md)
-- [System detection and profile status](docs/system-and-status.md)
 - [Applying a profile](docs/apply.md)
 - [Config files and assets](docs/config-and-assets.md)
+- [Catalog format](docs/catalog-format.md) and [adding a catalog entry](docs/adding-catalog-entries.md)
+- [System detection and profile status](docs/system-and-status.md)
+- [Command line conventions: `--json`, exit codes, settings, file locations](docs/cli.md)
 - [Supported systems and known limitations](docs/supported-systems.md)
 - [Hand tests: try each feature yourself](docs/manual-tests.md)
+- [Releasing a new version](docs/releasing.md) (for maintainers)
+- [Changelog](CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE)

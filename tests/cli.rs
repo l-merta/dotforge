@@ -1808,3 +1808,81 @@ fn a_config_managed_by_something_else_is_left_alone() {
   env.run(&["profile", "apply", "box", "--yes"], "");
   assert_eq!(env.link_of(".config/kitty"), Some(elsewhere));
 }
+
+// ---------- Milestone 8: every command speaks JSON ----------
+
+#[test]
+fn every_command_supports_json_with_the_standard_envelope() {
+  let env = ApplyEnv::new(&["kitty"]);
+  env.profile_with_files(&[]);
+
+  let commands: &[&[&str]] = &[
+    &["catalog", "list"],
+    &["catalog", "show", "kitty"],
+    &["catalog", "deps", "hyprland"],
+    &["catalog", "validate"],
+    &["profile", "list"],
+    &["profile", "show", "box"],
+    &["profile", "validate", "box"],
+    &["profile", "status", "box"],
+    &["profile", "create", "another"],
+    &["profile", "apply", "box", "--dry-run"],
+    &["profile", "adopt", "box", "--dry-run"],
+    &["config", "show"],
+    &["system", "show"],
+    // errors use the same envelope
+    &["catalog", "show", "nope"],
+    &["profile", "show", "nope"],
+  ];
+
+  for args in commands {
+    let mut all = vec!["--json"];
+    all.extend_from_slice(args);
+    let output = env.run(&all, "");
+    let value: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap_or_else(|_| {
+      panic!(
+        "{args:?} did not print JSON: {}",
+        String::from_utf8_lossy(&output.stdout)
+      )
+    });
+    let code = output.status.code().unwrap();
+    assert_eq!(value["exit_code"], code, "{args:?}");
+    assert_eq!(value["ok"], code == 0, "{args:?}");
+    assert!(
+      value.get("data").is_some() || value.get("error").is_some(),
+      "{args:?}: {value}"
+    );
+  }
+}
+
+#[test]
+fn verbose_goes_to_stderr_only() {
+  let env = ApplyEnv::new(&[]);
+  let output = env.run(&["--json", "-v", "system", "show"], "");
+  assert!(String::from_utf8_lossy(&output.stderr).contains("[verbose] system:"));
+  let _: serde_json::Value =
+    serde_json::from_slice(&output.stdout).expect("stdout stays clean JSON");
+}
+
+#[test]
+fn a_deleted_adopted_config_starts_over_instead_of_dangling() {
+  let env = ApplyEnv::new(&["kitty"]);
+  let dir = kitty_profile(&env);
+  env.run(&["profile", "apply", "box", "--yes"], "");
+  fs::remove_dir_all(dir.join("config/kitty")).unwrap();
+
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  assert!(String::from_utf8_lossy(&output.stdout).contains("new: an empty folder"));
+  assert_eq!(
+    env
+      .run(&["profile", "apply", "box", "--yes"], "")
+      .status
+      .code(),
+    Some(0)
+  );
+  assert!(dir.join("config/kitty").is_dir());
+  assert!(
+    env.home.path().join(".config/kitty").is_dir(),
+    "the link works again"
+  );
+}

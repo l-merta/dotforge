@@ -97,6 +97,11 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
 
   let state_dir = paths::state_dir()?;
   let mut saved = state::load(&state_dir)?;
+  crate::verbose::note(format!(
+    "state: {} ({} profile(s) remembered); profile key {file_key}",
+    state::state_file(&state_dir).display(),
+    saved.profiles.len()
+  ));
   let previous = saved.profiles.get(&file_key);
   let mut plan = plan::build(&comparison, &host, &ctx, previous);
   plan::add_scripts(&mut plan, &profile_dir, &profile.scripts, previous);

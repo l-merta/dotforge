@@ -26,6 +26,12 @@ impl Catalog {
   pub fn load_with_user_dir(user_dir: &Path) -> Result<Self, AppError> {
     let builtin = loader::load_builtin()?;
     let user = loader::load_from_dir(user_dir)?;
+    crate::verbose::note(format!(
+      "catalog: {} built-in entries, {} of your own from {}",
+      builtin.len(),
+      user.len(),
+      user_dir.display()
+    ));
     Self::from_entries(builtin, user)
   }
 

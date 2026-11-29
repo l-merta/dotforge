@@ -359,18 +359,17 @@ pub fn plan(
 fn target_state(link: &Wanted, home: &Path, backup_dir: &Path) -> TargetState {
   let Ok(meta) = fs::symlink_metadata(&link.target) else {
     if link.kind == "adopt" {
-      return TargetState::Start {
-        defaults: link
-          .defaults
-          .as_ref()
-          .filter(|d| d.exists())
-          .map(|d| d.display().to_string()),
-      };
+      return start_state(link);
     }
     return TargetState::Create;
   };
 
   if meta.file_type().is_symlink() && points_to(&link.target, &link.source) {
+    // An adopted config folder that was deleted from the profile: start a
+    // new one, so the link doesn't point at nothing.
+    if link.kind == "adopt" && !link.source.exists() {
+      return start_state(link);
+    }
     return TargetState::Linked;
   }
 
@@ -415,6 +414,16 @@ fn target_state(link: &Wanted, home: &Path, backup_dir: &Path) -> TargetState {
   TargetState::Replace {
     found,
     backup: backup_dir.join(relative).display().to_string(),
+  }
+}
+
+fn start_state(link: &Wanted) -> TargetState {
+  TargetState::Start {
+    defaults: link
+      .defaults
+      .as_ref()
+      .filter(|d| d.exists())
+      .map(|d| d.display().to_string()),
   }
 }
 
@@ -472,6 +481,9 @@ pub fn make(step: &LinkStep) -> Result<(), String> {
     _ => {}
   }
 
+  if points_to(target, source) {
+    return Ok(()); // the link is already there
+  }
   std::os::unix::fs::symlink(source, target)
     .map_err(|e| format!("can't create the link {}: {e}", target.display()))
 }

@@ -65,8 +65,7 @@ pub enum ProfileCommands {
     profile: String,
   },
 
-  /// Move the configs of the profile's apps into the profile and link them
-  /// back (apply does this too); installs nothing
+  /// Collect the configs of the profile's apps into the profile (installs nothing)
   Adopt {
     /// A profile name, or a path to a profile folder or profile.yml
     profile: String,
