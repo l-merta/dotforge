@@ -338,7 +338,14 @@ impl Render for Plan {
           }
           TargetState::Start {
             defaults: Some(defaults),
-          } => format!("new: starts from the default config {defaults}"),
+          } if std::path::Path::new(defaults).exists() => {
+            format!("new: starts from the default config {defaults}")
+          }
+          TargetState::Start {
+            defaults: Some(defaults),
+          } => format!(
+            "new: starts from the default config {defaults} once it's installed (an empty folder if the package doesn't have it)"
+          ),
           TargetState::Start { defaults: None } => format!(
             "new: an empty folder; {} writes its config there on first start",
             step.link.label

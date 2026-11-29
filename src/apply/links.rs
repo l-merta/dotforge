@@ -417,13 +417,22 @@ fn target_state(link: &Wanted, home: &Path, backup_dir: &Path) -> TargetState {
   }
 }
 
+// The default config is kept even when it isn't there yet: the plan is
+// made before installing, and the package that ships it may be in the same
+// apply. `make` checks again, after the installs.
 fn start_state(link: &Wanted) -> TargetState {
   TargetState::Start {
-    defaults: link
-      .defaults
-      .as_ref()
-      .filter(|d| d.exists())
-      .map(|d| d.display().to_string()),
+    defaults: link.defaults.as_ref().map(|d| d.display().to_string()),
+  }
+}
+
+/// The default config of a `Start` step, if it exists now.
+pub fn defaults_now(state: &TargetState) -> Option<&str> {
+  match state {
+    TargetState::Start {
+      defaults: Some(defaults),
+    } if Path::new(defaults).exists() => Some(defaults),
+    _ => None,
   }
 }
 
@@ -472,9 +481,9 @@ pub fn make(step: &LinkStep) -> Result<(), String> {
         )
       })?;
     }
-    TargetState::Start { defaults } => {
+    TargetState::Start { .. } => {
       fs::create_dir_all(source).map_err(|e| format!("can't create {}: {e}", source.display()))?;
-      if let Some(defaults) = defaults {
+      if let Some(defaults) = defaults_now(&step.state) {
         copy_into(Path::new(defaults), source)?;
       }
     }

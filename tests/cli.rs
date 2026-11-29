@@ -949,7 +949,9 @@ for arg in "$@"; do
     exit 1
   fi
   case "$mode" in
-    -S) mkdir -p "$db/$arg-1.0-1" && printf '%%NAME%%\n%s\n\n' "$arg" > "$db/$arg-1.0-1/desc" ;;
+    -S) mkdir -p "$db/$arg-1.0-1" && printf '%%NAME%%\n%s\n\n' "$arg" > "$db/$arg-1.0-1/desc"
+        # Files a test wants this package to ship: ships/<name>/ in the system folder.
+        if [ -d "$DOTFORGE_SYSTEM_ROOT/ships/$arg" ]; then cp -r "$DOTFORGE_SYSTEM_ROOT/ships/$arg/." "$DOTFORGE_SYSTEM_ROOT/"; fi ;;
     -Rs) rm -rf "$db/$arg-1.0-1" ;;
   esac
 done
@@ -1754,6 +1756,39 @@ fn a_new_app_starts_from_its_shipped_default_config() {
   let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
   assert!(String::from_utf8_lossy(&output.stdout).contains("new: starts from the default config"));
   env.run(&["profile", "apply", "box", "--yes"], "");
+  assert_eq!(
+    fs::read_to_string(dir.join("config/kitty/kitty.conf")).unwrap(),
+    "# shipped default"
+  );
+}
+
+#[test]
+fn a_default_config_installed_in_the_same_apply_is_used() {
+  let env = ApplyEnv::new(&[]); // kitty is not installed yet
+  let defaults = env.system.path().join("usr/share/kitty-defaults");
+  // The default config only appears when pacman installs kitty.
+  let shipped = env
+    .system
+    .path()
+    .join("ships/kitty/usr/share/kitty-defaults");
+  fs::create_dir_all(&shipped).unwrap();
+  fs::write(shipped.join("kitty.conf"), "# shipped default").unwrap();
+  let catalog = env.config.path().join("catalog/applications");
+  fs::create_dir_all(&catalog).unwrap();
+  fs::write(
+    catalog.join("kitty.yml"),
+    format!(
+      "id: kitty\nname: kitty\ndescription: Terminal\ncategory: application\nplatforms: [linux]\ncapabilities: [terminal]\ninstallation:\n  arch:\n    packages: [kitty]\nconfiguration:\n  directory: ~/.config/kitty\n  defaults: {}\n",
+      defaults.display()
+    ),
+  )
+  .unwrap();
+  let dir = kitty_profile(&env);
+
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  assert!(String::from_utf8_lossy(&output.stdout).contains("once it's installed"));
+  let output = env.run(&["profile", "apply", "box", "--yes"], "");
+  assert!(String::from_utf8_lossy(&output.stdout).contains("started from the default config"));
   assert_eq!(
     fs::read_to_string(dir.join("config/kitty/kitty.conf")).unwrap(),
     "# shipped default"

@@ -1125,7 +1125,7 @@ dotforge profile apply vm --dry-run
 Under `Config files and assets` you see two lines:
 
 - for `~/.config/fastfetch`: `adopt: your folder moves into the profile and is linked back`
-- for `~/.config/waybar`: `new: starts from the default config /etc/xdg/waybar`
+- for `~/.config/waybar`: `new: starts from the default config /etc/xdg/waybar once it's installed ...` (Waybar isn't installed yet; its default config comes with it)
 
 Apply it:
 

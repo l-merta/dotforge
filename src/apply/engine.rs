@@ -174,17 +174,17 @@ pub fn execute(
         step.link.target.display(),
         step.link.source.display()
       )),
-      links::TargetState::Start {
-        defaults: Some(defaults),
-      } => Some(format!(
-        "started from the default config {defaults}; edit it in {}",
-        step.link.source.display()
-      )),
-      links::TargetState::Start { defaults: None } => Some(format!(
-        "{} writes its config into {} the first time it starts",
-        step.link.label,
-        step.link.source.display()
-      )),
+      links::TargetState::Start { .. } => Some(match links::defaults_now(&step.state) {
+        Some(defaults) => format!(
+          "started from the default config {defaults}; edit it in {}",
+          step.link.source.display()
+        ),
+        None => format!(
+          "{} writes its config into {} the first time it starts",
+          step.link.label,
+          step.link.source.display()
+        ),
+      }),
       _ => None,
     };
     runner.note(&format!(
