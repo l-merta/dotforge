@@ -14,6 +14,7 @@ capabilities: [notifications]
 
 configuration:
   directory: ~/.config/swaync
+  defaults: /etc/xdg/swaync
 
 integration:
   themes: true

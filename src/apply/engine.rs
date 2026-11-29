@@ -151,15 +151,40 @@ pub fn execute(
   // 3b. Config files and assets: links into your home folder.
   let mut made = BTreeMap::new();
   for step in &plan.links {
-    if !step.needs_change() {
-      made.insert(step.link.target.clone(), step.link.source.clone());
-      continue;
+    match step.state {
+      links::TargetState::Linked => {
+        made.insert(step.link.target.clone(), step.link.source.clone());
+        continue;
+      }
+      links::TargetState::Skip { .. } => continue,
+      _ => {}
     }
-    let description = format!("link {}", step.link.label);
+    let description = match step.state {
+      links::TargetState::Adopt { .. } | links::TargetState::Start { .. } => {
+        format!("adopt the {} config into the profile", step.link.label)
+      }
+      _ => format!("link {}", step.link.label),
+    };
     let detail_ok = match &step.state {
       links::TargetState::Replace { found, backup } => {
         Some(format!("{found} was there; moved it to {backup}"))
       }
+      links::TargetState::Adopt { found } => Some(format!(
+        "moved {found} {} to {} and linked it back",
+        step.link.target.display(),
+        step.link.source.display()
+      )),
+      links::TargetState::Start {
+        defaults: Some(defaults),
+      } => Some(format!(
+        "started from the default config {defaults}; edit it in {}",
+        step.link.source.display()
+      )),
+      links::TargetState::Start { defaults: None } => Some(format!(
+        "{} writes its config into {} the first time it starts",
+        step.link.label,
+        step.link.source.display()
+      )),
       _ => None,
     };
     runner.note(&format!(

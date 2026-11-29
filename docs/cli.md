@@ -80,11 +80,13 @@ errors, so typos are caught.
 
 ```yaml
 editor: nano
+adopt_configs: true
 ```
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `editor` | `nano` | The program `dotforge profile edit` and `dotforge config edit` open files with. Arguments are allowed, split by spaces: `code --wait`, `kate -b`. The file path is added at the end. |
+| `adopt_configs` | `true` | Whether `profile apply` moves the configs of the profile's apps into the profile automatically. See [Adopting configs](config-and-assets.md#adopting-configs). |
 
 ```sh
 dotforge config show    # the settings in use, and whether each is a default

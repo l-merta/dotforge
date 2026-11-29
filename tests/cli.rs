@@ -1207,8 +1207,12 @@ fn dropped_entries_can_be_ignored() {
   env.run(&["profile", "apply", "box", "--yes"], "");
   env.profile("git");
 
-  env.run(&["profile", "apply", "box"], "i\n");
+  // "y" to the plan (it removes htop's config link), then "i" for htop.
+  env.run(&["profile", "apply", "box"], "y\ni\n");
   assert!(env.installed("htop"));
+  // htop's config was adopted into the profile; a copy is put back.
+  assert!(env.home.path().join(".config/htop").is_dir());
+  assert!(fs::read_link(env.home.path().join(".config/htop")).is_err());
 
   // Ignored: DotForge stopped tracking it and won't ask again.
   let output = env.run(&["--json", "profile", "apply", "box"], "");
@@ -1667,4 +1671,140 @@ fn login_screen_and_lock_screen_slots() {
   );
   let output = dotforge(config.path(), &["--json", "profile", "validate", "desk"]);
   assert_eq!(json(&output)["data"]["warnings"], 1);
+}
+
+// ---------- Milestone 8: adopting configs ----------
+
+fn kitty_profile(env: &ApplyEnv) -> std::path::PathBuf {
+  env.profile_with_files(&[])
+}
+
+#[test]
+fn an_existing_config_is_adopted_into_the_profile() {
+  let env = ApplyEnv::new(&["kitty"]);
+  let kitty = env.home.path().join(".config/kitty");
+  fs::create_dir_all(&kitty).unwrap();
+  fs::write(kitty.join("kitty.conf"), "font_size 14").unwrap();
+  let dir = kitty_profile(&env);
+
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  let stdout = String::from_utf8_lossy(&output.stdout);
+  assert!(
+    stdout.contains(
+      "kitty: ~/.config/kitty -> config/kitty: adopt: your folder moves into the profile"
+    ),
+    "{stdout}"
+  );
+
+  assert_eq!(
+    env
+      .run(&["profile", "apply", "box", "--yes"], "")
+      .status
+      .code(),
+    Some(0)
+  );
+  assert_eq!(
+    fs::read_to_string(dir.join("config/kitty/kitty.conf")).unwrap(),
+    "font_size 14"
+  );
+  assert_eq!(env.link_of(".config/kitty"), Some(dir.join("config/kitty")));
+
+  // From now on it's a normal profile config: nothing to do.
+  let output = env.run(&["--json", "profile", "apply", "box", "--yes"], "");
+  assert_eq!(json(&output)["data"]["result"], "nothing_to_do");
+}
+
+#[test]
+fn a_new_app_gets_an_empty_config_folder_in_the_profile() {
+  let env = ApplyEnv::new(&["kitty"]);
+  let dir = kitty_profile(&env);
+
+  let output = env.run(&["profile", "apply", "box", "--yes"], "");
+  assert_eq!(output.status.code(), Some(0));
+  assert!(dir.join("config/kitty").is_dir());
+  assert_eq!(env.link_of(".config/kitty"), Some(dir.join("config/kitty")));
+
+  // The app writing its config "on first start" writes into the profile.
+  fs::write(env.home.path().join(".config/kitty/kitty.conf"), "new").unwrap();
+  assert_eq!(
+    fs::read_to_string(dir.join("config/kitty/kitty.conf")).unwrap(),
+    "new"
+  );
+}
+
+#[test]
+fn a_new_app_starts_from_its_shipped_default_config() {
+  let env = ApplyEnv::new(&["kitty"]);
+  let defaults = env.system.path().join("usr/share/kitty-defaults");
+  fs::create_dir_all(&defaults).unwrap();
+  fs::write(defaults.join("kitty.conf"), "# shipped default").unwrap();
+  // Your own catalog entry for kitty, with a defaults path.
+  let catalog = env.config.path().join("catalog/applications");
+  fs::create_dir_all(&catalog).unwrap();
+  fs::write(
+    catalog.join("kitty.yml"),
+    format!(
+      "id: kitty\nname: kitty\ndescription: Terminal\ncategory: application\nplatforms: [linux]\ncapabilities: [terminal]\ninstallation:\n  arch:\n    packages: [kitty]\nconfiguration:\n  directory: ~/.config/kitty\n  defaults: {}\n",
+      defaults.display()
+    ),
+  )
+  .unwrap();
+  let dir = kitty_profile(&env);
+
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  assert!(String::from_utf8_lossy(&output.stdout).contains("new: starts from the default config"));
+  env.run(&["profile", "apply", "box", "--yes"], "");
+  assert_eq!(
+    fs::read_to_string(dir.join("config/kitty/kitty.conf")).unwrap(),
+    "# shipped default"
+  );
+}
+
+#[test]
+fn adopting_can_be_turned_off_in_the_settings() {
+  let env = ApplyEnv::new(&["kitty"]);
+  fs::write(
+    env.config.path().join("config.yml"),
+    "adopt_configs: false\n",
+  )
+  .unwrap();
+  let dir = kitty_profile(&env);
+
+  let output = env.run(&["--json", "profile", "apply", "box", "--yes"], "");
+  assert_eq!(json(&output)["data"]["result"], "nothing_to_do");
+  assert!(!dir.join("config/kitty").exists());
+
+  // 'profile adopt' still does it when you ask.
+  env.run(&["profile", "adopt", "box", "--yes"], "");
+  assert_eq!(env.link_of(".config/kitty"), Some(dir.join("config/kitty")));
+}
+
+#[test]
+fn profile_adopt_installs_nothing() {
+  let env = ApplyEnv::new(&[]);
+  env.profile_with_files(&[]); // kitty, not installed
+
+  let output = env.run(&["--json", "profile", "adopt", "box", "--yes"], "");
+  assert_eq!(output.status.code(), Some(0));
+  assert_eq!(env.calls(), "", "adopt must not run pacman");
+  assert!(env.link_of(".config/kitty").is_some());
+
+  // apply still installs kitty afterwards.
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  assert!(String::from_utf8_lossy(&output.stdout).contains("Install (1)"));
+}
+
+#[test]
+fn a_config_managed_by_something_else_is_left_alone() {
+  let env = ApplyEnv::new(&["kitty"]);
+  let elsewhere = env.home.path().join("dotfiles/kitty");
+  fs::create_dir_all(&elsewhere).unwrap();
+  fs::create_dir_all(env.home.path().join(".config")).unwrap();
+  std::os::unix::fs::symlink(&elsewhere, env.home.path().join(".config/kitty")).unwrap();
+  kitty_profile(&env);
+
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  assert!(String::from_utf8_lossy(&output.stdout).contains("left alone: it's a link to"));
+  env.run(&["profile", "apply", "box", "--yes"], "");
+  assert_eq!(env.link_of(".config/kitty"), Some(elsewhere));
 }

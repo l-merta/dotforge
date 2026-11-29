@@ -32,12 +32,16 @@ use crate::validation::Issue;
 /// (in the profile).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Wanted {
-  /// `config`, `home` or `asset`.
+  /// `config`, `home`, `asset` or `adopt` (an app's config that isn't in
+  /// the profile yet: DotForge moves it in, or starts a new one).
   pub kind: &'static str,
   /// What it is, e.g. `hyprland`, `.zshrc` or `wallpapers`.
   pub label: String,
   pub source: PathBuf,
   pub target: PathBuf,
+  /// For `adopt`: the default config the package ships, if any.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub defaults: Option<PathBuf>,
 }
 
 /// Works out every link the profile folder asks for, and any problems
@@ -79,6 +83,7 @@ pub fn collect(
           label: format!("~/{}", relative.display()),
           source: file.clone(),
           target: home.join(&relative),
+          defaults: None,
         });
       }
       continue;
@@ -119,6 +124,7 @@ pub fn collect(
       label: name.clone(),
       source: path.clone(),
       target: expand_home(&configuration.directory, home),
+      defaults: None,
     });
   }
 
@@ -197,12 +203,57 @@ pub fn check(
   collect(profile_dir, &profile_ids(profile, catalog), catalog, &home).1
 }
 
+/// Configs of the profile's apps that the profile doesn't have yet. Each
+/// one is adopted: moved into `config/<id>/` and linked back, or, when the
+/// app has no config yet, started from the package's default (or empty),
+/// so the app writes its config into the profile.
+///
+/// `existing` are the links the profile folder already asks for: an app
+/// whose config place overlaps one of them is left alone.
+pub fn adoptions(
+  profile_dir: &Path,
+  wanted_ids: &BTreeSet<String>,
+  catalog: &Catalog,
+  home: &Path,
+  existing: &[Wanted],
+) -> Vec<Wanted> {
+  let mut adopt = Vec::new();
+  for id in wanted_ids {
+    let Some(entry) = catalog.get(id) else {
+      continue;
+    };
+    let Some(configuration) = &entry.configuration else {
+      continue;
+    };
+    let source = profile_dir.join("config").join(id);
+    if source.is_dir() && !is_empty_dir(&source) {
+      continue; // the profile has its own config: linked by `collect`
+    }
+    let target = expand_home(&configuration.directory, home);
+    let overlaps = existing
+      .iter()
+      .any(|l| l.target.starts_with(&target) || target.starts_with(&l.target));
+    if overlaps {
+      continue;
+    }
+    adopt.push(Wanted {
+      kind: "adopt",
+      label: id.clone(),
+      source,
+      target,
+      defaults: configuration.defaults.as_ref().map(PathBuf::from),
+    });
+  }
+  adopt
+}
+
 fn asset(label: &str, source: &Path, target: PathBuf) -> Wanted {
   Wanted {
     kind: "asset",
     label: label.to_string(),
     source: source.to_path_buf(),
     target,
+    defaults: None,
   }
 }
 
@@ -243,6 +294,13 @@ pub enum TargetState {
   Create,
   /// Something else is there. It is moved to `backup` first.
   Replace { found: String, backup: String },
+  /// Your existing config (`found`) is moved into the profile, then linked.
+  Adopt { found: String },
+  /// No config yet: the profile gets the package's default (`defaults`)
+  /// or an empty folder, linked so the app writes into the profile.
+  Start { defaults: Option<String> },
+  /// Left alone, e.g. it's already a link managed by something else.
+  Skip { reason: String },
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -255,7 +313,7 @@ pub struct LinkStep {
 
 impl LinkStep {
   pub fn needs_change(&self) -> bool {
-    self.state != TargetState::Linked
+    !matches!(self.state, TargetState::Linked | TargetState::Skip { .. })
   }
 }
 
@@ -300,11 +358,43 @@ pub fn plan(
 
 fn target_state(link: &Wanted, home: &Path, backup_dir: &Path) -> TargetState {
   let Ok(meta) = fs::symlink_metadata(&link.target) else {
+    if link.kind == "adopt" {
+      return TargetState::Start {
+        defaults: link
+          .defaults
+          .as_ref()
+          .filter(|d| d.exists())
+          .map(|d| d.display().to_string()),
+      };
+    }
     return TargetState::Create;
   };
 
   if meta.file_type().is_symlink() && points_to(&link.target, &link.source) {
     return TargetState::Linked;
+  }
+
+  if link.kind == "adopt" {
+    return if meta.file_type().is_symlink() {
+      TargetState::Skip {
+        reason: match fs::read_link(&link.target) {
+          Ok(to) => format!(
+            "it's a link to {} (managed by something else)",
+            to.display()
+          ),
+          Err(_) => "it's a link managed by something else".into(),
+        },
+      }
+    } else {
+      TargetState::Adopt {
+        found: if meta.is_dir() {
+          "your folder"
+        } else {
+          "your file"
+        }
+        .into(),
+      }
+    };
   }
 
   let found = if meta.file_type().is_symlink() {
@@ -354,17 +444,86 @@ pub fn make(step: &LinkStep) -> Result<(), String> {
     })?;
   }
 
-  std::os::unix::fs::symlink(&step.link.source, target)
+  let source = &step.link.source;
+  match &step.state {
+    TargetState::Adopt { .. } => {
+      // An empty config/<id>/ may already be there: replace it.
+      if source.is_dir() && is_empty_dir(source) {
+        let _ = fs::remove_dir(source);
+      }
+      if let Some(parent) = source.parent() {
+        fs::create_dir_all(parent)
+          .map_err(|e| format!("can't create {}: {e}", parent.display()))?;
+      }
+      fs::rename(target, source).map_err(|e| {
+        format!(
+          "can't move {} into the profile ({}): {e}",
+          target.display(),
+          source.display()
+        )
+      })?;
+    }
+    TargetState::Start { defaults } => {
+      fs::create_dir_all(source).map_err(|e| format!("can't create {}: {e}", source.display()))?;
+      if let Some(defaults) = defaults {
+        copy_into(Path::new(defaults), source)?;
+      }
+    }
+    _ => {}
+  }
+
+  std::os::unix::fs::symlink(source, target)
     .map_err(|e| format!("can't create the link {}: {e}", target.display()))
 }
 
-/// Removes a link DotForge made (only the link; the files stay in the
-/// profile folder).
+/// Copies a file into `dir`, or a folder's contents into `dir`.
+fn copy_into(from: &Path, dir: &Path) -> Result<(), String> {
+  let fail =
+    |e: std::io::Error| format!("can't copy the default config from {}: {e}", from.display());
+  if from.is_file() {
+    let name = from.file_name().unwrap_or_default();
+    fs::copy(from, dir.join(name)).map_err(fail)?;
+    return Ok(());
+  }
+  for entry in walkdir::WalkDir::new(from).min_depth(1) {
+    let entry = entry.map_err(|e| format!("can't read {}: {e}", from.display()))?;
+    let relative = entry.path().strip_prefix(from).unwrap_or(entry.path());
+    let to = dir.join(relative);
+    if entry.file_type().is_dir() {
+      fs::create_dir_all(&to).map_err(fail)?;
+    } else {
+      fs::copy(entry.path(), &to).map_err(fail)?;
+    }
+  }
+  Ok(())
+}
+
+/// Removes a link DotForge made. If the profile still has the files, a
+/// copy is put back in their place, so an app that stays installed keeps
+/// its config. The originals stay in the profile folder.
 pub fn unmake(step: &UnlinkStep) -> Result<(), String> {
   if !points_to(&step.target, &step.source) {
     return Ok(());
   }
-  fs::remove_file(&step.target).map_err(|e| format!("can't remove {}: {e}", step.target.display()))
+  fs::remove_file(&step.target)
+    .map_err(|e| format!("can't remove {}: {e}", step.target.display()))?;
+
+  if step.source.is_dir() {
+    fs::create_dir_all(&step.target)
+      .map_err(|e| format!("can't create {}: {e}", step.target.display()))?;
+    copy_into(&step.source, &step.target)?;
+  } else if step.source.is_file() {
+    fs::copy(&step.source, &step.target)
+      .map_err(|e| format!("can't copy {} back: {e}", step.source.display()))?;
+  }
+  Ok(())
+}
+
+impl UnlinkStep {
+  /// Does the profile still have the files (so a copy is put back)?
+  pub fn keeps_a_copy(&self) -> bool {
+    self.source.exists()
+  }
 }
 
 /// Shows `/home/you/.config/hypr` as `~/.config/hypr`.
@@ -555,6 +714,7 @@ mod tests {
       label: name.into(),
       source: profile.join("a"),
       target: home.join(name),
+      defaults: None,
     };
     // already linked
     std::os::unix::fs::symlink(profile.join("a"), home.join("linked")).unwrap();
@@ -609,7 +769,9 @@ mod tests {
     assert_eq!(unlinks.len(), 1);
     assert_eq!(unlinks[0].target, ours);
     unmake(&unlinks[0]).unwrap();
-    assert!(!ours.exists());
+    // The link is gone, and a copy of the profile's files took its place.
+    assert!(fs::read_link(&ours).is_err());
+    assert!(ours.is_dir());
     assert!(replaced.exists());
   }
 }

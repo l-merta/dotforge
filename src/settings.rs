@@ -23,6 +23,10 @@ pub struct Settings {
   /// The program used to open files, e.g. `nano` or `code --wait`.
   #[serde(default)]
   pub editor: Option<String>,
+  /// Move the configs of the profile's apps into the profile automatically
+  /// during `apply`. On (`true`) unless set to `false`.
+  #[serde(default)]
+  pub adopt_configs: Option<bool>,
 }
 
 impl Settings {
@@ -34,6 +38,10 @@ impl Settings {
       .map(str::trim)
       .filter(|editor| !editor.is_empty())
       .unwrap_or(DEFAULT_EDITOR)
+  }
+
+  pub fn adopt_configs(&self) -> bool {
+    self.adopt_configs.unwrap_or(true)
   }
 }
 
@@ -80,6 +88,10 @@ pub const TEMPLATE: &str = "# DotForge settings. Every setting is optional.
 # The program used by 'dotforge profile edit' and 'dotforge config edit'.
 # Examples: nano, vim, micro, code --wait, kate -b
 editor: nano
+
+# During 'profile apply', move the configs of the profile's apps into the
+# profile (and link them back), so the profile holds your whole setup.
+adopt_configs: true
 ";
 
 #[cfg(test)]

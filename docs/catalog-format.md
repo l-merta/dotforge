@@ -59,6 +59,7 @@ Unknown field names are rejected, so typos are caught.
 | `dependencies` | no | Other catalog **IDs** this entry needs. See [Dependencies](#dependencies). |
 | `capabilities` | see below | What the entry provides. See [Capabilities](#capabilities). |
 | `configuration.directory` | no | Where its config lives. See [Configuration](#configuration). |
+| `configuration.defaults` | no | A default config the package ships, used as a starting point. |
 | `integration` | no | `themes`, `wallpapers`, `keybindings`: `true`/`false`. Which parts of a rice it can take part in. |
 | `setup` | no | Typed steps after installing. See [Setup actions](#setup-actions). |
 
@@ -139,18 +140,26 @@ A mismatch is a warning in `profile validate`, not an error.
 ```yaml
 configuration:
   directory: ~/.config/hypr
+  defaults: /usr/share/hypr/hyprland.conf
 ```
 
 `directory` is where the program reads its config. It must start with
 `~/` or `/`.
 
-How it will be deployed (Milestone 6): the matching files in a profile live
-in `config/<entry id>/`, e.g. `profiles/desktop/config/hyprland/`.
-DotForge links `~/.config/hypr` to that folder with a **symlink**, so the
-profile stays the one place to edit them. Leave `configuration` out when a
-program shares another entry's folder (Hyprlock uses `~/.config/hypr` too)
-or keeps its config in a single file in your home folder (Zsh's
-`~/.zshrc`).
+`defaults` (optional) is a default config the package ships, a file or a
+folder, for example `/etc/xdg/waybar`. When you have no config yet,
+DotForge copies it into the profile as a starting point. If the path
+doesn't exist, DotForge starts with an empty folder instead.
+
+The matching files in a profile live in `config/<entry id>/`, e.g.
+`profiles/desktop/config/hyprland/`. DotForge links `~/.config/hypr` to
+that folder with a **symlink**, so the profile stays the one place to edit
+them, and it adopts existing configs into the profile automatically (see
+[config-and-assets.md](config-and-assets.md#adopting-configs)). Leave
+`configuration` out when a program shares another entry's folder
+(Hyprlock uses `~/.config/hypr` too) or keeps its config in a single file
+in your home folder (Zsh's `~/.zshrc`), or when the folder holds more than
+config (caches, logins), as with Discord.
 
 ## Setup actions
 

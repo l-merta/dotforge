@@ -238,6 +238,11 @@ impl fmt::Display for Capability {
 pub struct Configuration {
   /// Destination folder, e.g. `~/.config/hypr`. Must start with `~/` or `/`.
   pub directory: String,
+  /// A default config the package ships (a file or a folder), e.g.
+  /// `/etc/xdg/waybar`. Copied into the profile when you have no config
+  /// yet. Optional.
+  #[serde(default)]
+  pub defaults: Option<String>,
 }
 
 /// A typed step that installing a package alone does not do.

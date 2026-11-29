@@ -16,6 +16,7 @@ capabilities: [compositor, window-management, keybindings, workspaces]
 
 configuration:
   directory: ~/.config/sway
+  defaults: /etc/sway/config
 
 integration:
   themes: true

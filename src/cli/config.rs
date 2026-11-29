@@ -58,11 +58,22 @@ fn show() -> Result<Report, AppError> {
   Ok(Report::new(&ConfigShow {
     file: file.display().to_string(),
     file_exists: file.exists(),
-    settings: vec![SettingRow {
-      key: "editor",
-      value: loaded.editor().to_string(),
-      source: editor_source,
-    }],
+    settings: vec![
+      SettingRow {
+        key: "editor",
+        value: loaded.editor().to_string(),
+        source: editor_source,
+      },
+      SettingRow {
+        key: "adopt_configs",
+        value: loaded.adopt_configs().to_string(),
+        source: if loaded.adopt_configs.is_some() {
+          "file"
+        } else {
+          "default"
+        },
+      },
+    ],
   }))
 }
 

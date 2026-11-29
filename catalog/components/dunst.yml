@@ -14,6 +14,7 @@ capabilities: [notifications]
 
 configuration:
   directory: ~/.config/dunst
+  defaults: /etc/dunst/dunstrc
 
 integration:
   themes: true
