@@ -20,7 +20,7 @@ When an app in the profile has no `config/<id>/` in the profile yet,
 | What is on your machine | What DotForge does | The plan says |
 |---|---|---|
 | Your own config, for example `~/.config/kitty/` | Moves it into the profile as `config/kitty/` and links it back. Nothing about your settings changes; they just live in the profile now. | `adopt: your folder moves into the profile and is linked back` |
-| Nothing yet, and the package ships a default config (Hyprland, Sway, Waybar, Dunst, foot, SwayNC) | Copies the default into `config/<id>/` and links it, so you start from the default and edit it in the profile. | `new: starts from the default config /usr/share/hypr/hyprland.conf` |
+| Nothing yet, and the package ships a default config (Hyprland, Sway, Waybar, Dunst, foot, SwayNC) | Copies the default into `config/<id>/` and links it, so you start from the default and edit it in the profile. | `new: starts from the default config /usr/share/hypr/hyprland.lua` |
 | Nothing yet, and no default | Makes an empty `config/<id>/` and links it. When the app creates its config on first start, the file lands in the profile. | `new: an empty folder; kitty writes its config there on first start` |
 | A link made by something else (for example GNU Stow) | Leaves it alone. | `left alone: it's a link to ...` |
 

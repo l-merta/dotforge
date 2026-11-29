@@ -140,7 +140,7 @@ A mismatch is a warning in `profile validate`, not an error.
 ```yaml
 configuration:
   directory: ~/.config/hypr
-  defaults: /usr/share/hypr/hyprland.conf
+  defaults: /usr/share/hypr/hyprland.lua
 ```
 
 `directory` is where the program reads its config. It must start with

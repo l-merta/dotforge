@@ -103,8 +103,9 @@ Reboot (or log out), pick the Hyprland session on the login screen, and
 log in.
 
 Your configs now live in the profile. For example, to change Hyprland's
-settings, edit `~/.config/dotforge/profiles/desktop/config/hyprland/hyprland.conf`.
-`~/.config/hypr` points there, so it's the same file.
+settings, edit the files in `~/.config/dotforge/profiles/desktop/config/hyprland/`
+(recent Hyprland versions use `hyprland.lua`). `~/.config/hypr` points
+there, so they are the same files.
 
 ## 8. Change things later
 
