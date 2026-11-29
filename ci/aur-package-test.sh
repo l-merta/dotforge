@@ -22,7 +22,8 @@ chown -R builder /tmp/pkg
 sudo -u builder bash -c 'cd /tmp/pkg && makepkg -si --noconfirm'
 
 pacman -Qi dotforge-bin
-[ "$(command -v dotforge)" = /usr/bin/dotforge ]
+pacman -Ql dotforge-bin | grep -q " /usr/bin/dotforge$"
+[ -x /usr/bin/dotforge ]
 dotforge --version | grep -q "$version"
 [ -f /usr/share/licenses/dotforge-bin/LICENSE ]
 echo "The AUR package builds and installs."
