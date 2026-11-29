@@ -85,6 +85,7 @@ id -nG tester | grep -qw docker
 # Configs were adopted: Hyprland and Waybar start from the defaults their
 # packages ship, kitty (no shipped default) gets an empty folder.
 [ "$(readlink /home/tester/.config/hypr)" = "$P/desk/config/hyprland" ]
+echo "Default config files the hyprland package ships:"; pacman -Ql hyprland | grep -E "/usr/share/hypr|/etc/" || true
 [ -f $P/desk/config/hyprland/hyprland.conf ]
 [ "$(readlink /home/tester/.config/waybar)" = "$P/desk/config/waybar" ]
 ls $P/desk/config/waybar/ | grep -q config
