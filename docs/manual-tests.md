@@ -1079,7 +1079,14 @@ pgrep -a kitty
 ```
 
 Then go back with Ctrl+Alt+F1 (or F2). If kitty is running but you see no
-window, it is a graphics problem in the VM, not DotForge. (Hyprland 0.57
+window, it is a graphics problem in the VM, not DotForge.
+
+**VMware: kitty opens and closes right away.** VMware's 3D driver breaks
+kitty (`Wayland: fatal display error: Broken pipe ... wl_surface.attach`).
+Let kitty draw without the graphics card: in `~/.config/hypr/hyprland.lua`
+change `local terminal = "kitty"` to
+`local terminal = "env LIBGL_ALWAYS_SOFTWARE=1 kitty"`, save, and press
+Super+Q again (Hyprland reloads its config by itself). (Hyprland 0.57
 and newer use a Lua config, `hyprland.lua`, so the old `hyprctl dispatch
 exec kitty` no longer works.)
 
