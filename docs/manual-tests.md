@@ -1065,7 +1065,23 @@ sudo reboot
 the reboot you get the SDDM login screen. Log in as `arch` with the
 **Hyprland** session: you get a Hyprland desktop. Press Super+Q for a
 kitty terminal (the default Hyprland config's shortcut) and run `waybar &`
-to see the bar.
+to see the bar. Super+M exits Hyprland.
+
+If Super+Q does nothing, click inside the VM window first so it gets the
+keyboard (otherwise your own computer may keep the Super key). To check
+from a text login (Ctrl+Alt+F3) whether Hyprland can start kitty at all:
+
+```sh
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export HYPRLAND_INSTANCE_SIGNATURE=$(ls $XDG_RUNTIME_DIR/hypr/)
+hyprctl dispatch 'hl.dsp.exec_cmd("kitty")'
+pgrep -a kitty
+```
+
+Then go back with Ctrl+Alt+F1 (or F2). If kitty is running but you see no
+window, it is a graphics problem in the VM, not DotForge. (Hyprland 0.57
+and newer use a Lua config, `hyprland.lua`, so the old `hyprctl dispatch
+exec kitty` no longer works.)
 
 ### 7.6 Nothing to do
 
