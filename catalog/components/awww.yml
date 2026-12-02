@@ -1,0 +1,13 @@
+id: awww
+name: awww (formerly swww)
+description: Wallpaper daemon with animated transitions between wallpapers (the project formerly called swww)
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [awww]
+
+capabilities: [wallpaper]

@@ -1,0 +1,40 @@
+/* Frost wallpaper strip (Super+W): a row of big thumbnails. */
+configuration { show-icons: true; font: "JetBrainsMono Nerd Font 10"; }
+
+@import "colors.rasi"
+
+* { background-color: transparent; text-color: @on-surface; }
+
+window {
+  width: 92%;
+  location: center;
+  border: 1px;
+  border-color: @outline;
+  border-radius: 24px;
+  background-color: @surface;
+}
+
+mainbox { padding: 22px; spacing: 16px; children: [ "inputbar", "listview" ]; }
+
+inputbar {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background-color: @surface-container;
+  children: [ "prompt", "entry" ];
+  spacing: 12px;
+}
+prompt { text-color: @primary; }
+entry { placeholder: "Pick a wallpaper…"; placeholder-color: @outline; }
+
+listview { layout: horizontal; columns: 1; lines: 5; fixed-columns: true; spacing: 14px; scrollbar: false; }
+
+element {
+  orientation: vertical;
+  padding: 8px;
+  border-radius: 18px;
+  spacing: 8px;
+  children: [ "element-icon", "element-text" ];
+}
+element selected.normal { background-color: @primary; text-color: @on-primary; }
+element-icon { size: 260px; border-radius: 12px; }
+element-text { horizontal-align: 0.5; text-color: inherit; }

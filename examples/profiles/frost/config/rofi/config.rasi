@@ -1,0 +1,45 @@
+/* Frost app launcher (Super+Space). */
+configuration {
+  modi: "drun,run,window";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  display-drun: "";
+  display-run: "";
+  display-window: "";
+  drun-display-format: "{name}";
+  font: "JetBrainsMono Nerd Font 11";
+}
+
+@import "colors.rasi"
+
+* {
+  background-color: transparent;
+  text-color: @on-surface;
+}
+
+window {
+  width: 560px;
+  border: 1px;
+  border-color: @outline;
+  border-radius: 22px;
+  background-color: @surface;
+}
+
+mainbox { padding: 18px; spacing: 14px; children: [ "inputbar", "listview" ]; }
+
+inputbar {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background-color: @surface-container;
+  spacing: 12px;
+  children: [ "prompt", "entry" ];
+}
+prompt { text-color: @primary; }
+entry { placeholder: "Search apps…"; placeholder-color: @outline; cursor: text; }
+
+listview { lines: 7; columns: 1; spacing: 4px; scrollbar: false; fixed-height: true; }
+
+element { padding: 10px 14px; border-radius: 12px; spacing: 14px; }
+element selected.normal { background-color: @primary; text-color: @on-primary; }
+element-icon { size: 26px; }
+element-text { vertical-align: 0.5; text-color: inherit; }

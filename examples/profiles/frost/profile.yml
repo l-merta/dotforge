@@ -1,0 +1,55 @@
+# Frost: a snowy-mountain night rice for Hyprland.
+# Floating bar, blurred see-through windows, a wallpaper picker, and colors
+# that follow your wallpaper (matugen). See README.md in this folder.
+format_version: 1
+name: Frost
+description: "Hyprland rice: snowy mountains, floating bar, blur, wallpaper picker with automatic colors"
+
+device:
+  type: desktop
+  os:
+    family: arch
+    distribution: arch
+
+applications:
+  terminal: kitty
+  utilities: [fastfetch, btop, cava, tty-clock, cmatrix, pipes-sh, cbonsai, yazi]
+  media: [spotify, sptlrx, playerctl, mpv, imv]
+  productivity: [thunar]
+  system: [pavucontrol, brightnessctl, hyprpolkitagent]
+
+rice:
+  compositor: hyprland
+  components:
+    taskbar: waybar
+    launcher: rofi
+    notifications: swaync
+    display_manager: sddm
+    lockscreen: hyprlock
+    wallpaper: awww
+    idle: hypridle
+    logout: wlogout
+  extras: [waypaper, matugen, cliphist, grim, swappy, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
+  login_screen:
+    theme: sddm-astronaut
+    background: assets/wallpapers/frost-night.jpg
+    settings:
+      HeaderText: "Welcome back"
+      FormPosition: "left"
+      Font: "JetBrainsMono Nerd Font"
+      PartialBlur: "true"
+      BlurMax: "48"
+      HaveFormBackground: "false"
+      HeaderTextColor: "#dfe8ff"
+      DateTextColor: "#dfe8ff"
+      TimeTextColor: "#dfe8ff"
+      LoginFieldBackgroundColor: "#1b2a4d"
+      PasswordFieldBackgroundColor: "#1b2a4d"
+      LoginFieldTextColor: "#dfe8ff"
+      PasswordFieldTextColor: "#dfe8ff"
+      UserIconColor: "#9fb8ff"
+      PasswordIconColor: "#9fb8ff"
+      LoginButtonBackgroundColor: "#8fb4ff"
+      LoginButtonTextColor: "#0b1529"
+      HighlightBackgroundColor: "#8fb4ff"
+      SystemButtonsIconsColor: "#dfe8ff"

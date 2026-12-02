@@ -211,7 +211,7 @@ pub struct Components {
   pub display_manager: Option<String>,
   #[serde(default)]
   pub lockscreen: Option<String>,
-  /// What draws the wallpaper, e.g. swww or hyprpaper.
+  /// What draws the wallpaper, e.g. awww or hyprpaper.
   #[serde(default)]
   pub wallpaper: Option<String>,
   /// What locks or dims the screen when you're away, e.g. hypridle.

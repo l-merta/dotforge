@@ -1,0 +1,51 @@
+# matugen turns the wallpaper into a color scheme and writes it into each
+# app's config with the templates below. rice-wallpaper runs it for you
+# every time you change the wallpaper (Super+W).
+[config]
+version_check = false
+caching = true
+# Use the wallpaper's most dominant color as the base.
+source_color_index = 0
+prefer = "saturation"
+fallback_color = "#9fc4ff"
+
+# rice-wallpaper sets the wallpaper itself, so matugen only does colors.
+[config.wallpaper]
+set = false
+
+[templates.hyprland]
+input_path = "./templates/hyprland-colors.lua"
+output_path = "~/.config/hypr/colors.lua"
+post_hook = "hyprctl reload >/dev/null 2>&1 &"
+
+[templates.hyprlock]
+input_path = "./templates/hyprlock-colors.conf"
+output_path = "~/.config/hypr/hyprlock-colors.conf"
+
+[templates.waybar]
+input_path = "./templates/gtk-colors.css"
+output_path = "~/.config/waybar/colors.css"
+post_hook = "pkill -SIGUSR2 waybar &"
+
+[templates.swaync]
+input_path = "./templates/gtk-colors.css"
+output_path = "~/.config/swaync/colors.css"
+post_hook = "swaync-client -rs >/dev/null 2>&1 &"
+
+[templates.rofi]
+input_path = "./templates/rofi-colors.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+
+[templates.wlogout]
+input_path = "./templates/gtk-colors.css"
+output_path = "~/.config/wlogout/colors.css"
+
+[templates.kitty]
+input_path = "./templates/kitty-colors.conf"
+output_path = "~/.config/kitty/colors.conf"
+post_hook = "pkill -SIGUSR1 kitty &"
+
+[templates.cava]
+input_path = "./templates/cava-colors"
+output_path = "~/.config/cava/themes/rice"
+post_hook = "pkill -USR2 cava &"

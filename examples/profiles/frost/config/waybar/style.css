@@ -1,0 +1,77 @@
+/* Frost bar style. Colors come from colors.css (they follow the wallpaper). */
+@import "colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @on_surface;
+}
+
+/* Each side of the bar is a floating pill. */
+.modules-left, .modules-center, .modules-right {
+  background: alpha(@surface, 0.72);
+  border: 1px solid alpha(@primary, 0.18);
+  border-radius: 19px;
+  padding: 0 6px;
+}
+
+.modules-left > widget > *, .modules-center > widget > *, .modules-right > widget > * {
+  padding: 0 10px;
+  margin: 5px 0;
+  border-radius: 14px;
+}
+
+#custom-logo {
+  color: @on_primary;
+  background: @primary;
+  font-size: 16px;
+  padding: 0 12px 0 10px;
+  margin-left: 0;
+}
+
+#workspaces button {
+  color: alpha(@on_surface, 0.5);
+  padding: 0 6px;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+#workspaces button.active { color: @primary; }
+#workspaces button.empty { color: alpha(@on_surface, 0.25); }
+#workspaces button:hover { background: alpha(@primary, 0.12); color: @on_surface; }
+
+#mpris { color: @tertiary; }
+#mpris.paused { color: alpha(@tertiary, 0.6); }
+
+#clock {
+  color: @on_surface;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#pulseaudio, #network, #cpu, #memory, #battery, #language { color: @secondary; }
+#pulseaudio.muted, #network.disconnected { color: alpha(@on_surface, 0.4); }
+#battery.warning { color: @tertiary; }
+#battery.critical { color: @error; }
+
+#custom-notifications { color: @primary; }
+#custom-power {
+  color: @on_primary;
+  background: @primary;
+  margin-right: 0;
+  padding: 0 12px;
+}
+
+tooltip {
+  background: alpha(@surface_container, 0.95);
+  border: 1px solid alpha(@primary, 0.3);
+  border-radius: 12px;
+}
+tooltip label { color: @on_surface; }

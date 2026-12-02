@@ -1,0 +1,9 @@
+/* Launcher colors made from your wallpaper by matugen. */
+* {
+  primary: {{colors.primary.default.hex}}ff;
+  on-primary: {{colors.on_primary.default.hex}}ff;
+  surface: {{colors.surface.default.hex}}b8;
+  surface-container: {{colors.surface_container.default.hex}}e6;
+  on-surface: {{colors.on_surface.default.hex}}ff;
+  outline: {{colors.outline.default.hex}}66;
+}

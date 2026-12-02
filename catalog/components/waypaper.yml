@@ -1,6 +1,6 @@
 id: waypaper
 name: Waypaper
-description: Wallpaper picker with a window of thumbnails; works with swww, hyprpaper, swaybg and mpvpaper
+description: Wallpaper picker with a window of thumbnails; works with awww (swww), hyprpaper, swaybg and mpvpaper
 category: component
 
 platforms: [linux]

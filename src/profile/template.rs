@@ -114,7 +114,7 @@ device:
 #     notifications: noctalia
 #     display_manager: sddm
 #     lockscreen: hyprlock
-#     wallpaper: swww
+#     wallpaper: awww
 #     idle: hypridle
 #     logout: wlogout
 #   extras: [matugen, cliphist]

@@ -8,4 +8,4 @@ protocols: [wayland, x11]
 
 installation:
   arch:
-    aur: [librewolf-bin]
+    packages: [librewolf]

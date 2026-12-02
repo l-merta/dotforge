@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# A strip of wallpaper thumbnails (rofi). Pick one with the arrows + Enter.
+walls="$HOME/.local/share/dotforge/wallpapers"
+thumbs="$HOME/.cache/rice/thumbs"
+mkdir -p "$thumbs"
+
+entries() {
+  find "$walls/" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort |
+  while read -r file; do
+    name=$(basename "$file")
+    thumb="$thumbs/${name%.*}.png"
+    if [ ! -f "$thumb" ] && command -v magick >/dev/null; then
+      magick "$file" -resize 480x270^ -gravity center -extent 480x270 "$thumb" 2>/dev/null
+    fi
+    [ -f "$thumb" ] || thumb="$file"
+    printf '%s\0icon\x1f%s\n' "$name" "$thumb"
+  done
+}
+
+choice=$(entries | rofi -dmenu -i -show-icons -p "wallpaper" -theme "$HOME/.config/rofi/wallpaper.rasi")
+[ -n "$choice" ] && exec rice-wallpaper "$walls/$choice"
