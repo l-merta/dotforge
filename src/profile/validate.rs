@@ -109,6 +109,38 @@ pub fn validate(profile: &Profile, catalog: &Catalog) -> Vec<Issue> {
     }
   }
 
+  if let Some(login) = &rice.login_screen {
+    let location = "rice.login_screen.theme";
+    check_id(
+      catalog,
+      location,
+      &login.theme,
+      &[Category::Component],
+      &mut issues,
+    );
+    let is_theme = catalog.get(&login.theme).is_some_and(|entry| {
+      entry
+        .setup
+        .iter()
+        .any(|a| matches!(a, crate::catalog::model::SetupAction::SetLoginTheme { .. }))
+    });
+    if catalog.get(&login.theme).is_some() && !is_theme {
+      issues.push(Issue::error(
+        location,
+        format!(
+          "'{}' is not a login screen theme (its catalog entry has no set_login_theme step)",
+          login.theme
+        ),
+      ));
+    }
+    if rice.components.display_manager.as_deref() != Some("sddm") {
+      issues.push(Issue::warning(
+        location,
+        "login screen themes are for SDDM; set rice.components.display_manager: sddm",
+      ));
+    }
+  }
+
   check_capabilities(profile, catalog, &mut issues);
   check_protocols(profile, catalog, &mut issues);
 
@@ -297,6 +329,26 @@ pub fn validate_scripts(profile: &Profile, profile_dir: &std::path::Path) -> Vec
   use std::path::{Component, Path};
 
   let mut issues = Vec::new();
+  if let Some(background) = profile
+    .rice
+    .login_screen
+    .as_ref()
+    .and_then(|l| l.background.as_ref())
+  {
+    let location = "rice.login_screen.background";
+    let path = Path::new(background);
+    if path.is_absolute() || path.components().any(|c| c == Component::ParentDir) {
+      issues.push(Issue::error(
+        location,
+        format!("'{background}' must be a file inside the profile folder, e.g. assets/wallpapers/night.jpg"),
+      ));
+    } else if !profile_dir.join(path).is_file() {
+      issues.push(Issue::error(
+        location,
+        format!("'{background}' was not found in the profile folder"),
+      ));
+    }
+  }
   let mut seen = HashSet::new();
 
   for (index, script) in profile.scripts.iter().enumerate() {

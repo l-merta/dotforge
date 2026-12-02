@@ -84,7 +84,8 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
     .unwrap_or(file.clone())
     .display()
     .to_string();
-  let comparison = compare::compare(&profile, &file_key, &catalog, &host)?;
+  let mut comparison = compare::compare(&profile, &file_key, &catalog, &host)?;
+  login_screen_from_profile(&mut comparison, &profile, &profile_dir);
 
   let ctx = Context {
     root: host.root.clone(),
@@ -93,6 +94,7 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
       hint: None,
     })?,
     systemd: host.systemd,
+    stage: paths::state_dir()?.join("login-stage"),
   };
 
   let state_dir = paths::state_dir()?;
@@ -460,6 +462,39 @@ impl Render for Outcome {
         Some(report) => report.render_text(),
         None => String::new(),
       },
+    }
+  }
+}
+
+/// The profile's `rice.login_screen` adds its background and settings to
+/// the theme entry's `set_login_theme` step.
+fn login_screen_from_profile(
+  comparison: &mut compare::Comparison,
+  profile: &crate::profile::model::Profile,
+  profile_dir: &std::path::Path,
+) {
+  use crate::catalog::model::SetupAction;
+  let Some(login) = &profile.rice.login_screen else {
+    return;
+  };
+  for entry in comparison
+    .entries
+    .iter_mut()
+    .filter(|e| e.id == login.theme)
+  {
+    for action in &mut entry.setup {
+      if let SetupAction::SetLoginTheme {
+        background,
+        settings,
+        ..
+      } = action
+      {
+        *background = login
+          .background
+          .as_ref()
+          .map(|b| profile_dir.join(b).display().to_string());
+        *settings = login.settings.clone();
+      }
     }
   }
 }

@@ -1,0 +1,19 @@
+id: where-is-my-sddm-theme
+name: Where is my SDDM theme
+description: Minimal login screen for SDDM, just a password field on your background
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [where-is-my-sddm-theme-git]
+
+dependencies: [sddm]
+
+capabilities: [theme]
+
+setup:
+  - action: set_login_theme
+    theme: where_is_my_sddm_theme

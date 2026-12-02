@@ -1,0 +1,19 @@
+id: sddm-astronaut
+name: SDDM Astronaut theme
+description: Modern login screen theme for SDDM with blur, many presets and custom backgrounds
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [sddm-astronaut-theme]
+
+dependencies: [sddm]
+
+capabilities: [theme]
+
+setup:
+  - action: set_login_theme
+    theme: sddm-astronaut-theme

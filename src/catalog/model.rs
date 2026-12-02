@@ -284,6 +284,18 @@ pub enum SetupAction {
   AddUserToGroup { group: String },
   /// Make this program the user's login shell.
   SetDefaultShell { shell: String },
+  /// Make this SDDM theme (a folder in /usr/share/sddm/themes) the login
+  /// screen. A profile can add a background and theme settings through
+  /// `rice.login_screen`.
+  SetLoginTheme {
+    theme: String,
+    /// Absolute path of the background image. Filled in from the profile.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    background: Option<String>,
+    /// `key = value` lines for the theme's settings file.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    settings: BTreeMap<String, String>,
+  },
 }
 
 impl fmt::Display for SetupAction {
@@ -303,6 +315,21 @@ impl fmt::Display for SetupAction {
       }
       SetupAction::AddUserToGroup { group } => write!(f, "add you to the '{group}' group"),
       SetupAction::SetDefaultShell { shell } => write!(f, "make {shell} your login shell"),
+      SetupAction::SetLoginTheme {
+        theme, background, ..
+      } => match background {
+        Some(background) => {
+          let name = std::path::Path::new(background)
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
+          write!(
+            f,
+            "use the login screen theme {theme} with the background {name}"
+          )
+        }
+        None => write!(f, "use the login screen theme {theme}"),
+      },
     }
   }
 }

@@ -176,6 +176,23 @@ pub struct Rice {
   /// Any other components: color tools, clipboard history, screenshots, ...
   #[serde(default)]
   pub extras: Vec<String>,
+  /// The look of the login screen (SDDM).
+  #[serde(default)]
+  pub login_screen: Option<LoginScreen>,
+}
+
+/// `rice.login_screen`: which SDDM theme to use, with your own background.
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct LoginScreen {
+  /// Catalog ID of the theme, e.g. `sddm-astronaut`.
+  pub theme: String,
+  /// An image in the profile folder, e.g. `assets/wallpapers/night.jpg`.
+  #[serde(default)]
+  pub background: Option<String>,
+  /// Extra theme settings, e.g. `AccentColor: "#8fb4ff"`.
+  #[serde(default)]
+  pub settings: std::collections::BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize)]

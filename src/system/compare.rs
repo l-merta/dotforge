@@ -98,6 +98,9 @@ pub fn wanted_ids(profile: &Profile) -> Vec<(String, String)> {
   for (index, id) in rice.extras.iter().enumerate() {
     add(format!("rice.extras[{index}]"), &Some(id.clone()));
   }
+  if let Some(login) = &rice.login_screen {
+    add("rice.login_screen.theme".into(), &Some(login.theme.clone()));
+  }
 
   add(
     "applications.terminal".into(),
