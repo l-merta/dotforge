@@ -17,3 +17,4 @@ capabilities: [theme]
 setup:
   - action: set_login_theme
     theme: where_is_my_sddm_theme
+    background_key: background

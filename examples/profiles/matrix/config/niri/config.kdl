@@ -1,0 +1,231 @@
+// Matrix: niri config (niri 26.04+).
+// Part of a DotForge showcase profile: this folder lives in the profile and
+// ~/.config/niri links to it, so edit it here. niri reloads on save.
+//
+// niri puts windows side by side on an endless strip. New windows open to
+// the right; you scroll left and right through them. Super+Tab shows the
+// overview of everything.
+//
+// Keys (Super = the Windows key):
+//   Super+Enter / Super+Q  terminal         Super+Space / Super+R  launcher
+//   Super+W                wallpapers       Super+D                hack wall (eye candy)
+//   Super+C                close window     Super+F                full width
+//   Super+Shift+F          fullscreen       Super+T                float/tile
+//   Super+Left/Right       scroll           Super+Ctrl+Left/Right  move the window
+//   Super+Up/Down          workspaces       Super+Tab              overview
+//   Super+V                clipboard        Super+L                lock
+//   Super+Escape           power menu       Super+Shift+Slash      all keys
+
+input {
+    keyboard {
+        xkb {
+            layout "us,cz"
+            options "grp:alt_shift_toggle"
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+prefer-no-csd
+
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+}
+
+layout {
+    gaps 12
+    center-focused-column "on-overflow"
+    background-color "transparent"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+    default-column-width { proportion 0.5; }
+
+    // Colors here are replaced by colors.kdl (made from the wallpaper).
+    focus-ring {
+        width 2
+        active-color "#3dff8a"
+        inactive-color "#0f2a1c"
+    }
+    border { off; }
+
+    shadow {
+        on
+        softness 24
+        spread 4
+        offset x=0 y=6
+        color "#00000099"
+    }
+
+    struts {
+        left 8
+        right 8
+    }
+}
+
+overview {
+    zoom 0.45
+    backdrop-color "#020805"
+}
+
+// The wallpaper stays still while windows scroll over it.
+layer-rule {
+    match namespace="^awww-daemon$"
+    match namespace="^swww-daemon$"
+    place-within-backdrop true
+}
+
+spawn-sh-at-startup "$HOME/.local/bin/rice-wallpaper --restore"
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
+spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
+spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface color-scheme prefer-dark; gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
+
+animations {
+    window-open {
+        duration-ms 220
+        curve "ease-out-expo"
+    }
+    workspace-switch {
+        spring damping-ratio=0.9 stiffness=900 epsilon=0.0001
+    }
+}
+
+// Every window: rounded corners, slightly see-through, blurred behind.
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+    draw-border-with-background false
+}
+window-rule {
+    match app-id="^kitty$"
+    match app-id="^rice-card$"
+    opacity 0.88
+    background-effect {
+        blur true
+    }
+}
+window-rule {
+    match is-active=false
+    opacity 0.82
+}
+window-rule {
+    match app-id="^(pavucontrol|org.pulseaudio.pavucontrol|waypaper|imv|mpv)$"
+    open-floating true
+}
+window-rule {
+    match app-id="^waypaper$"
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.6; }
+}
+
+layer-rule {
+    match namespace="^waybar$"
+    match namespace="^launcher$"
+    match namespace="^notifications$"
+    background-effect {
+        blur true
+    }
+}
+
+blur {
+    passes 3
+    offset 4
+}
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+Return hotkey-overlay-title="Terminal" { spawn-sh "$HOME/.local/bin/rice-term"; }
+    Mod+Q      hotkey-overlay-title=null { spawn-sh "$HOME/.local/bin/rice-term"; }
+    Mod+Space  hotkey-overlay-title="App launcher" { spawn "fuzzel"; }
+    Mod+R      hotkey-overlay-title=null { spawn "fuzzel"; }
+    Mod+W      hotkey-overlay-title="Wallpapers" { spawn "waypaper"; }
+    Mod+Shift+W hotkey-overlay-title="Random wallpaper" { spawn-sh "$HOME/.local/bin/rice-wallpaper --random"; }
+    Mod+D      hotkey-overlay-title="Hack wall (eye candy)" { spawn-sh "$HOME/.local/bin/rice-hackwall"; }
+    Mod+V      hotkey-overlay-title="Clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --prompt 'clip> ' | cliphist decode | wl-copy"; }
+    Mod+L      hotkey-overlay-title="Lock" { spawn "swaylock"; }
+    Mod+Escape hotkey-overlay-title="Power menu" { spawn-sh "$HOME/.local/bin/rice-power"; }
+    Mod+N      hotkey-overlay-title="Dismiss notifications" { spawn "makoctl" "dismiss" "--all"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPause       allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+
+    Mod+Tab repeat=false { toggle-overview; }
+    Mod+C repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-workspace-up; }
+    Mod+Down  { focus-workspace-down; }
+    Mod+Shift+Up   { focus-window-up; }
+    Mod+Shift+Down { focus-window-down; }
+
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-column-to-workspace-up; }
+    Mod+Ctrl+Down  { move-column-to-workspace-down; }
+
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp   { focus-column-left; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+R { switch-preset-column-width; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+C { center-column; }
+    Mod+T { toggle-window-floating; }
+    Mod+G { toggle-column-tabbed-display; }
+
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    Mod+Shift+E { quit; }
+    Mod+Shift+P { power-off-monitors; }
+}
+
+// Colors made from the wallpaper by wallust. Keep this line last so it
+// wins over the colors above.
+include "colors.kdl"

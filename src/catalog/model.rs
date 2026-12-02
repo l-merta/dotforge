@@ -289,6 +289,10 @@ pub enum SetupAction {
   /// `rice.login_screen`.
   SetLoginTheme {
     theme: String,
+    /// The setting name the theme reads its background picture from.
+    /// Most themes use `Background` (the default); some use `background`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    background_key: Option<String>,
     /// Absolute path of the background image. Filled in from the profile.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     background: Option<String>,

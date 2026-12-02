@@ -1,0 +1,69 @@
+// Matrix bar: a thin terminal-style line at the top.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "margin-top": 6,
+  "margin-left": 12,
+  "margin-right": 12,
+  "spacing": 0,
+  "reload_style_on_change": true,
+
+  "modules-left": ["custom/prompt", "niri/workspaces", "niri/window"],
+  "modules-center": ["mpris"],
+  "modules-right": ["cpu", "memory", "pulseaudio", "network", "niri/language", "battery", "clock", "tray"],
+
+  "custom/prompt": {
+    "format": "root@matrix:~$",
+    "tooltip-format": "Apps (Super+Space)",
+    "on-click": "fuzzel",
+    "on-click-right": "waypaper"
+  },
+
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "active": "[{index}]", "default": " {index} " }
+  },
+
+  "niri/window": {
+    "format": "// {title}",
+    "max-length": 48,
+    "rewrite": { "// ": "" }
+  },
+
+  "mpris": {
+    "format": "♫ {artist} - {title}",
+    "format-paused": "‖ {artist} - {title}",
+    "max-length": 50,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+
+  "cpu":       { "format": "cpu {usage:>2}%", "interval": 2 },
+  "memory":    { "format": "mem {percentage:>2}%", "interval": 4 },
+  "pulseaudio": {
+    "format": "vol {volume}%",
+    "format-muted": "vol --",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "network": {
+    "format-wifi": "net {essid}",
+    "format-ethernet": "net up",
+    "format-disconnected": "net down",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+  "niri/language": { "format": "kb {short}" },
+  "battery": {
+    "states": { "warning": 25, "critical": 12 },
+    "format": "bat {capacity}%",
+    "format-charging": "bat {capacity}%+"
+  },
+  "clock": {
+    "format": "{:%H:%M:%S}",
+    "interval": 1,
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+  },
+  "tray": { "icon-size": 14, "spacing": 8 }
+}

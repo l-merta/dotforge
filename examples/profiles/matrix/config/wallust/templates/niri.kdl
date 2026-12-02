@@ -1,0 +1,7 @@
+// niri colors made from {{wallpaper}} by wallust.
+layout {
+    focus-ring {
+        active-color "{{color10}}"
+        inactive-color "{{color0}}"
+    }
+}

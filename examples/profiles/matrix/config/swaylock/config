@@ -1,0 +1,29 @@
+# Lock screen. wallust rewrites this file when you change the wallpaper
+# (the template is ~/.config/wallust/templates/swaylock).
+image=~/.cache/rice/current-wallpaper
+scaling=fill
+font=JetBrainsMono Nerd Font
+indicator-radius=110
+indicator-thickness=8
+show-failed-attempts
+ignore-empty-password
+color=020805
+inside-color=020805cc
+inside-clear-color=020805cc
+inside-ver-color=020805cc
+inside-wrong-color=020805cc
+ring-color=2f6b4a
+ring-clear-color=b8ffd4
+ring-ver-color=3dff8a
+ring-wrong-color=ff5f5f
+key-hl-color=3dff8a
+bs-hl-color=ff5f5f
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+text-color=b8ffd4
+text-clear-color=b8ffd4
+text-ver-color=3dff8a
+text-wrong-color=ff5f5f

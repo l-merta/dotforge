@@ -1,0 +1,6 @@
+/* Bar colors made from your wallpaper by wallust. */
+@define-color bg {{background}};
+@define-color fg {{foreground}};
+@define-color accent {{color10}};
+@define-color dim {{color8}};
+@define-color alert #ff5f5f;

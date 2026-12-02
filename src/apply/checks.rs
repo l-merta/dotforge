@@ -96,6 +96,7 @@ const LOGIN_BACKGROUNDS: &str = "usr/local/share/dotforge/login";
 fn login_files(action: &SetupAction, root: &Path) -> Result<Vec<(PathBuf, Vec<u8>)>, String> {
   let SetupAction::SetLoginTheme {
     theme,
+    background_key,
     background,
     settings,
   } = action
@@ -122,7 +123,8 @@ fn login_files(action: &SetupAction, root: &Path) -> Result<Vec<(PathBuf, Vec<u8
       .map(|n| n.to_string_lossy().to_string())
       .ok_or_else(|| format!("{background} is not a file"))?;
     let target = Path::new(LOGIN_BACKGROUNDS).join(&name);
-    text.push_str(&format!("Background=\"/{}\"\n", target.display()));
+    let key = background_key.as_deref().unwrap_or("Background");
+    text.push_str(&format!("{key}=\"/{}\"\n", target.display()));
     files.push((target, bytes));
   }
   for (key, value) in settings {
@@ -385,5 +387,44 @@ mod tests {
       command_for(&system, &ctx).to_string(),
       "sudo systemctl enable sddm.service"
     );
+  }
+
+  #[test]
+  fn login_files_use_the_themes_background_key() {
+    let root = tempfile::tempdir().unwrap();
+    let theme_dir = root.path().join(SDDM_THEMES).join("minimal");
+    fs::create_dir_all(&theme_dir).unwrap();
+    fs::write(
+      theme_dir.join("metadata.desktop"),
+      "[SddmGreeterTheme]\nConfigFile=theme.conf\n",
+    )
+    .unwrap();
+    let picture = root.path().join("wall.jpg");
+    fs::write(&picture, b"jpg").unwrap();
+    let action = |key: Option<&str>| SetupAction::SetLoginTheme {
+      theme: "minimal".into(),
+      background_key: key.map(String::from),
+      background: Some(picture.display().to_string()),
+      settings: [("font".to_string(), "Mono".to_string())].into(),
+    };
+    let settings_text = |action: &SetupAction| {
+      let files = login_files(action, root.path()).unwrap();
+      let (_, bytes) = files
+        .iter()
+        .find(|(path, _)| path.ends_with("theme.conf.user"))
+        .expect("a settings file");
+      String::from_utf8(bytes.clone()).unwrap()
+    };
+    let default = settings_text(&action(None));
+    assert!(
+      default.contains("Background=\"/usr/local/share/dotforge/login/wall.jpg\""),
+      "{default}"
+    );
+    let lower = settings_text(&action(Some("background")));
+    assert!(
+      lower.contains("\nbackground=\"/usr/local/share/dotforge/login/wall.jpg\""),
+      "{lower}"
+    );
+    assert!(lower.contains("font=\"Mono\""), "{lower}");
   }
 }

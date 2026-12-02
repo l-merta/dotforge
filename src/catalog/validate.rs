@@ -304,9 +304,18 @@ fn check_setup(r: &mut Report) {
       }
       SetupAction::SetLoginTheme {
         theme,
+        background_key,
         background,
         settings,
       } => {
+        if let Some(key) = background_key
+          && (key.is_empty() || !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
+        {
+          r.error(
+            Some(&field),
+            format!("'{key}' should be a setting name like 'Background'"),
+          );
+        }
         let valid = !theme.is_empty()
           && theme
             .chars()

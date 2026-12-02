@@ -1,6 +1,6 @@
 id: noctalia
 name: Noctalia
-description: Wayland desktop shell providing panels, notifications, wallpaper management, and other desktop components
+description: "All-in-one Wayland shell: bar, dock, launcher, notifications, wallpaper picker, lock screen and colors from your wallpaper"
 category: shell
 
 platforms: [linux]
@@ -8,9 +8,9 @@ protocols: [wayland]
 
 installation:
   arch:
-    aur: [noctalia-shell]
+    packages: [noctalia]
 
-capabilities: [panel, launcher, notifications, wallpaper, lockscreen, theme]
+capabilities: [panel, launcher, notifications, wallpaper, lockscreen, idle, logout, clipboard, screenshot, colors, theme]
 
 configuration:
   directory: ~/.config/noctalia
