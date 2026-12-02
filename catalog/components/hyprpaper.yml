@@ -1,0 +1,13 @@
+id: hyprpaper
+name: hyprpaper
+description: Fast wallpaper daemon from the Hyprland project
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [hyprpaper]
+
+capabilities: [wallpaper]

@@ -1,0 +1,16 @@
+id: swappy
+name: swappy
+description: Draws arrows, boxes and text on a screenshot before you save it
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [swappy]
+
+capabilities: [screenshot]
+
+configuration:
+  directory: ~/.config/swappy

@@ -1,0 +1,16 @@
+id: qt6ct
+name: qt6ct
+description: Settings for the look of Qt 6 apps outside KDE
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [qt6ct]
+
+capabilities: [theme]
+
+configuration:
+  directory: ~/.config/qt6ct

@@ -1,0 +1,11 @@
+id: nm-applet
+name: NetworkManager applet
+description: Wi-Fi and network tray icon
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [network-manager-applet]

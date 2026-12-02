@@ -1,0 +1,13 @@
+id: mpvpaper
+name: mpvpaper
+description: Plays videos as animated wallpapers
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [mpvpaper]
+
+capabilities: [wallpaper]

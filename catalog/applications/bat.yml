@@ -1,0 +1,13 @@
+id: bat
+name: bat
+description: cat with syntax highlighting
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [bat]
+
+configuration:
+  directory: ~/.config/bat

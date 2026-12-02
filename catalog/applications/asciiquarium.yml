@@ -1,0 +1,10 @@
+id: asciiquarium
+name: asciiquarium
+description: An aquarium of ASCII fish in your terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [asciiquarium]

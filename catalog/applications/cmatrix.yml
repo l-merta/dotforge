@@ -1,0 +1,10 @@
+id: cmatrix
+name: cmatrix
+description: The falling green code from The Matrix in your terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [cmatrix]

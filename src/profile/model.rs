@@ -141,18 +141,21 @@ pub struct Applications {
   #[serde(default)]
   pub development: Vec<String>,
   #[serde(default)]
+  pub media: Vec<String>,
+  #[serde(default)]
   pub system: Vec<String>,
 }
 
 impl Applications {
   /// All application lists with their field names, in file order.
-  pub fn groups(&self) -> [(&'static str, &[String]); 6] {
+  pub fn groups(&self) -> [(&'static str, &[String]); 7] {
     [
       ("gaming", &self.gaming),
       ("social", &self.social),
       ("productivity", &self.productivity),
       ("utilities", &self.utilities),
       ("development", &self.development),
+      ("media", &self.media),
       ("system", &self.system),
     ]
   }
@@ -170,6 +173,9 @@ pub struct Rice {
   pub shell: Option<String>,
   #[serde(default)]
   pub components: Components,
+  /// Any other components: color tools, clipboard history, screenshots, ...
+  #[serde(default)]
+  pub extras: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize)]
@@ -188,10 +194,19 @@ pub struct Components {
   pub display_manager: Option<String>,
   #[serde(default)]
   pub lockscreen: Option<String>,
+  /// What draws the wallpaper, e.g. swww or hyprpaper.
+  #[serde(default)]
+  pub wallpaper: Option<String>,
+  /// What locks or dims the screen when you're away, e.g. hypridle.
+  #[serde(default)]
+  pub idle: Option<String>,
+  /// The power/logout menu, e.g. wlogout.
+  #[serde(default)]
+  pub logout: Option<String>,
 }
 
 impl Components {
-  pub fn all(&self) -> [(&'static str, &Option<String>); 6] {
+  pub fn all(&self) -> [(&'static str, &Option<String>); 9] {
     [
       ("taskbar", &self.taskbar),
       ("status", &self.status),
@@ -199,6 +214,9 @@ impl Components {
       ("notifications", &self.notifications),
       ("display_manager", &self.display_manager),
       ("lockscreen", &self.lockscreen),
+      ("wallpaper", &self.wallpaper),
+      ("idle", &self.idle),
+      ("logout", &self.logout),
     ]
   }
 }

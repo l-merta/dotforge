@@ -1,0 +1,11 @@
+id: jetbrains-toolbox
+name: JetBrains Toolbox
+description: Installs and updates JetBrains IDEs
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [jetbrains-toolbox]

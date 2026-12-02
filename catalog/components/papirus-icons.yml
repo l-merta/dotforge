@@ -1,0 +1,13 @@
+id: papirus-icons
+name: Papirus icons
+description: Popular colorful icon theme
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [papirus-icon-theme]
+
+capabilities: [theme]

@@ -1,0 +1,16 @@
+id: ghostty
+name: Ghostty
+description: Fast, native terminal with lots of built-in themes
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [ghostty]
+
+capabilities: [terminal, theme]
+
+configuration:
+  directory: ~/.config/ghostty

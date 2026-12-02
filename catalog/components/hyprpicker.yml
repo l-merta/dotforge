@@ -1,0 +1,13 @@
+id: hyprpicker
+name: hyprpicker
+description: "Color picker: click anywhere on the screen to copy its color"
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [hyprpicker]
+
+capabilities: [colors]

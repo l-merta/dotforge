@@ -1,0 +1,13 @@
+id: neovim
+name: Neovim
+description: Extensible Vim-based text editor
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [neovim]
+
+configuration:
+  directory: ~/.config/nvim

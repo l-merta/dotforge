@@ -1,0 +1,13 @@
+id: ranger
+name: ranger
+description: Vim-like terminal file manager
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [ranger]
+
+configuration:
+  directory: ~/.config/ranger

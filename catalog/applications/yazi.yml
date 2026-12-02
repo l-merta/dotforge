@@ -1,0 +1,13 @@
+id: yazi
+name: Yazi
+description: Fast terminal file manager with image previews
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [yazi]
+
+configuration:
+  directory: ~/.config/yazi

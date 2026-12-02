@@ -1,0 +1,10 @@
+id: lolcat
+name: lolcat
+description: Rainbow colors for any terminal output
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [lolcat]

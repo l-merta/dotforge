@@ -1,0 +1,11 @@
+id: hyprpolkitagent
+name: hyprpolkitagent
+description: Shows the password window when an app needs admin rights
+category: application
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [hyprpolkitagent]

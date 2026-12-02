@@ -1,0 +1,10 @@
+id: starship
+name: Starship
+description: Fast, pretty prompt for any shell
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [starship]

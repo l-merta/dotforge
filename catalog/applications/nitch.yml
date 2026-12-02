@@ -1,0 +1,10 @@
+id: nitch
+name: nitch
+description: Small and pretty system fetch written in Nim
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [nitch]

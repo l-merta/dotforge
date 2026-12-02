@@ -1,0 +1,13 @@
+id: swww
+name: swww
+description: Wallpaper daemon with animated transitions between wallpapers
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [swww]
+
+capabilities: [wallpaper]

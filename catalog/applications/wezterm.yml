@@ -1,0 +1,16 @@
+id: wezterm
+name: WezTerm
+description: GPU-accelerated terminal configured in Lua
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [wezterm]
+
+capabilities: [terminal]
+
+configuration:
+  directory: ~/.config/wezterm

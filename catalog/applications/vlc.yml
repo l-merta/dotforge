@@ -1,0 +1,11 @@
+id: vlc
+name: VLC
+description: Plays almost any video or audio file
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [vlc]

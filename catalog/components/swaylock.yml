@@ -1,0 +1,16 @@
+id: swaylock
+name: swaylock
+description: Screen locker for Wayland compositors
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [swaylock]
+
+capabilities: [lockscreen]
+
+configuration:
+  directory: ~/.config/swaylock

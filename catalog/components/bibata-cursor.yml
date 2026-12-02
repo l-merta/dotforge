@@ -1,0 +1,13 @@
+id: bibata-cursor
+name: Bibata cursor
+description: Modern rounded cursor theme
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [bibata-cursor-theme-bin]
+
+capabilities: [theme]

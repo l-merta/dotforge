@@ -1,0 +1,13 @@
+id: noto-fonts
+name: Noto fonts
+description: Fonts that cover almost every language, plus color emoji
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [noto-fonts, noto-fonts-cjk, noto-fonts-emoji]
+
+capabilities: [theme]

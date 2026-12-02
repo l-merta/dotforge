@@ -1,0 +1,10 @@
+id: playerctl
+name: playerctl
+description: Controls music players from the keyboard or a bar (play, pause, next)
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [playerctl]

@@ -1,0 +1,13 @@
+id: hypridle
+name: hypridle
+description: Dims, locks and suspends the screen after you've been away (Hyprland)
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [hypridle]
+
+capabilities: [idle]

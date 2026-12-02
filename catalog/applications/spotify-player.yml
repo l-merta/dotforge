@@ -1,0 +1,13 @@
+id: spotify-player
+name: spotify_player
+description: Spotify in the terminal, with synced lyrics and cover art
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [spotify-player]
+
+configuration:
+  directory: ~/.config/spotify-player

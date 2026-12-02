@@ -1,0 +1,14 @@
+id: mpv
+name: mpv
+description: Minimal, powerful video player
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [mpv]
+
+configuration:
+  directory: ~/.config/mpv

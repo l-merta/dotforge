@@ -1,0 +1,16 @@
+id: dankmaterialshell
+name: DankMaterialShell
+description: "Material-style desktop shell for niri and Hyprland: bar, launcher, notifications, wallpapers and dynamic colors"
+category: shell
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [dms-shell-bin]
+
+capabilities: [panel, launcher, notifications, wallpaper, lockscreen, theme, colors]
+
+configuration:
+  directory: ~/.config/DankMaterialShell

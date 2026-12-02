@@ -1,0 +1,13 @@
+id: tmux
+name: tmux
+description: "Terminal multiplexer: split one terminal into panes and keep sessions running"
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [tmux]
+
+configuration:
+  directory: ~/.config/tmux

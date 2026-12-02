@@ -1,0 +1,10 @@
+id: tty-clock
+name: tty-clock
+description: Big digital clock in the terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [tty-clock]

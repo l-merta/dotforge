@@ -1,0 +1,11 @@
+id: localsend
+name: LocalSend
+description: Send files to nearby devices, like AirDrop
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [localsend-bin]

@@ -1,0 +1,14 @@
+id: gamemode
+name: GameMode
+description: Optimises your system while a game runs
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [gamemode]
+
+setup:
+  - action: add_user_to_group
+    group: gamemode

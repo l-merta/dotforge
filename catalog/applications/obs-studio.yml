@@ -1,0 +1,11 @@
+id: obs-studio
+name: OBS Studio
+description: Screen recording and live streaming
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [obs-studio]

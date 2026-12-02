@@ -1,0 +1,13 @@
+id: nwg-look
+name: nwg-look
+description: Settings window for GTK themes, icons, cursors and fonts on Wayland
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [nwg-look]
+
+capabilities: [theme]

@@ -1,0 +1,16 @@
+id: kvantum
+name: Kvantum
+description: Theme engine for Qt apps, with many ready-made themes
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [kvantum]
+
+capabilities: [theme]
+
+configuration:
+  directory: ~/.config/Kvantum

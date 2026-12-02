@@ -1,0 +1,16 @@
+id: caelestia
+name: Caelestia
+description: Polished Hyprland desktop shell with a bar, dashboard, launcher and dynamic colors
+category: shell
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [caelestia-shell]
+
+capabilities: [panel, launcher, notifications, wallpaper, theme, colors]
+
+configuration:
+  directory: ~/.config/caelestia

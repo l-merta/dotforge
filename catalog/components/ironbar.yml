@@ -1,0 +1,16 @@
+id: ironbar
+name: Ironbar
+description: Customisable bar for Wayland, written in Rust
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [ironbar]
+
+capabilities: [panel]
+
+configuration:
+  directory: ~/.config/ironbar

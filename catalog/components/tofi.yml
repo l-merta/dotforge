@@ -1,0 +1,16 @@
+id: tofi
+name: tofi
+description: Tiny, very fast app launcher for Wayland
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [tofi]
+
+capabilities: [launcher]
+
+configuration:
+  directory: ~/.config/tofi

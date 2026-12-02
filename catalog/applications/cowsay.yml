@@ -1,0 +1,10 @@
+id: cowsay
+name: cowsay
+description: A talking ASCII cow
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [cowsay]

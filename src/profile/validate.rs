@@ -97,6 +97,24 @@ pub fn validate(profile: &Profile, catalog: &Catalog) -> Vec<Issue> {
     }
   }
 
+  let mut seen_extras = HashSet::new();
+  for (index, id) in rice.extras.iter().enumerate() {
+    let location = format!("rice.extras[{index}]");
+    check_id(
+      catalog,
+      &location,
+      id,
+      &[Category::Component],
+      &mut issues,
+    );
+    if !seen_extras.insert(id.as_str()) {
+      issues.push(Issue::warning(
+        location,
+        format!("'{id}' is listed more than once"),
+      ));
+    }
+  }
+
   check_capabilities(profile, catalog, &mut issues);
   check_protocols(profile, catalog, &mut issues);
 
@@ -142,6 +160,21 @@ fn check_capabilities(profile: &Profile, catalog: &Catalog, issues: &mut Vec<Iss
       "rice.components.lockscreen",
       &components.lockscreen,
       Capability::Lockscreen,
+    ),
+    (
+      "rice.components.wallpaper",
+      &components.wallpaper,
+      Capability::Wallpaper,
+    ),
+    (
+      "rice.components.idle",
+      &components.idle,
+      Capability::Idle,
+    ),
+    (
+      "rice.components.logout",
+      &components.logout,
+      Capability::Logout,
     ),
   ];
 

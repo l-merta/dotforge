@@ -1,0 +1,13 @@
+id: swayidle
+name: swayidle
+description: Runs commands after you've been away, like locking the screen
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [swayidle]
+
+capabilities: [idle]

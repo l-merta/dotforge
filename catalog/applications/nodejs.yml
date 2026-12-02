@@ -1,0 +1,10 @@
+id: nodejs
+name: Node.js
+description: JavaScript runtime, with npm
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [nodejs, npm]

@@ -1,0 +1,10 @@
+id: go
+name: Go
+description: The Go programming language
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [go]

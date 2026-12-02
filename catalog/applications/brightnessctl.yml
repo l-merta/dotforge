@@ -1,0 +1,10 @@
+id: brightnessctl
+name: brightnessctl
+description: Changes screen brightness from the keyboard
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [brightnessctl]

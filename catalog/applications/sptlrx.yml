@@ -1,0 +1,13 @@
+id: sptlrx
+name: sptlrx
+description: Shows synced lyrics of the song playing on Spotify (or any player) in your terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [sptlrx-bin]
+
+configuration:
+  directory: ~/.config/sptlrx

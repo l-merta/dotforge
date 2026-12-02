@@ -1,0 +1,11 @@
+id: audacity
+name: Audacity
+description: Audio editor and recorder
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [audacity]

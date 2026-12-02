@@ -1,0 +1,16 @@
+id: quickshell
+name: Quickshell
+description: Toolkit for building desktop shells in QML; the base of Noctalia, Caelestia and DankMaterialShell
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [quickshell]
+
+capabilities: [panel]
+
+configuration:
+  directory: ~/.config/quickshell

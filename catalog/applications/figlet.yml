@@ -1,0 +1,10 @@
+id: figlet
+name: FIGlet
+description: Big ASCII-art text banners
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [figlet]

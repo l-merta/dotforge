@@ -1,0 +1,11 @@
+id: bitwarden
+name: Bitwarden
+description: Password manager with sync
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [bitwarden]

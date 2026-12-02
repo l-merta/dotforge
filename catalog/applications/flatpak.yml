@@ -1,0 +1,10 @@
+id: flatpak
+name: Flatpak
+description: Installs apps from Flathub
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [flatpak]

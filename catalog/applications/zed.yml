@@ -1,0 +1,14 @@
+id: zed
+name: Zed
+description: Fast, collaborative code editor
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [zed]
+
+configuration:
+  directory: ~/.config/zed

@@ -1,0 +1,15 @@
+id: hyprshot
+name: Hyprshot
+description: Screenshots of a window, an area or a monitor in Hyprland
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [hyprshot]
+
+dependencies: [grim]
+
+capabilities: [screenshot]

@@ -1,0 +1,13 @@
+id: cliphist
+name: cliphist
+description: "Clipboard history: pick something you copied earlier"
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [cliphist, wl-clipboard]
+
+capabilities: [clipboard]

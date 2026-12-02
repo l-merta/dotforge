@@ -1,0 +1,10 @@
+id: sl
+name: sl
+description: A steam locomotive drives through your terminal when you mistype ls
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [sl]

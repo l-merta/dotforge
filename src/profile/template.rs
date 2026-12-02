@@ -104,6 +104,7 @@ device:
 #   productivity: []
 #   utilities: []
 #   development: []
+#   media: []
 #   system: []
 
 # rice:
@@ -113,6 +114,10 @@ device:
 #     notifications: noctalia
 #     display_manager: sddm
 #     lockscreen: hyprlock
+#     wallpaper: swww
+#     idle: hypridle
+#     logout: wlogout
+#   extras: [matugen, cliphist]
 
 # Your own scripts, for things the catalog can't do yet. Paths are relative
 # to this folder. apply always shows them and asks before each one runs.

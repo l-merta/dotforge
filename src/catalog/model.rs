@@ -203,6 +203,11 @@ pub enum Capability {
   DisplayManager,
   Portal,
   Lockscreen,
+  Idle,
+  Logout,
+  Colors,
+  Clipboard,
+  Screenshot,
 }
 
 impl fmt::Display for Capability {
@@ -222,6 +227,11 @@ impl fmt::Display for Capability {
       Capability::DisplayManager => "Display manager",
       Capability::Portal => "Desktop portal",
       Capability::Lockscreen => "Lock screen",
+      Capability::Idle => "Idle actions",
+      Capability::Logout => "Logout menu",
+      Capability::Colors => "Color schemes",
+      Capability::Clipboard => "Clipboard history",
+      Capability::Screenshot => "Screenshots",
     };
 
     write!(f, "{value}")

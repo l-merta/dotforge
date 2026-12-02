@@ -1,0 +1,10 @@
+id: fortune
+name: fortune
+description: Random quotes and sayings
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [fortune-mod]

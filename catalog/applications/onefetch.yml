@@ -1,0 +1,10 @@
+id: onefetch
+name: onefetch
+description: Shows a git repository's info with its language logo
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [onefetch]

@@ -1,0 +1,14 @@
+id: zathura
+name: zathura
+description: Keyboard-driven PDF viewer
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [zathura, zathura-pdf-mupdf]
+
+configuration:
+  directory: ~/.config/zathura
