@@ -78,7 +78,12 @@ cat "$HOME/.config/niri/colors.kdl"
 cp "$HOME/.config/niri/colors.kdl" "$work/niri/colors.kdl"
 niri validate -c "$work/niri/config.kdl"
 
-echo "== Paper: Noctalia renders its templates"
+echo "== Paper: Noctalia reads its config and renders its templates"
+cp -r examples/profiles/paper/config/noctalia "$HOME/.config/noctalia"
+noctalia theme "$(wall paper)" -r "examples/profiles/paper/config/noctalia/templates/kitty-colors.conf:$work/check.conf" 2>&1 | tee "$work/noctalia.log"
+if grep -E "\[(WRN|ERR)\]" "$work/noctalia.log"; then
+  echo "Noctalia complained about the Paper config"; exit 1
+fi
 for t in hyprland-colors.lua kitty-colors.conf; do
   noctalia theme "$(wall paper)" -r "examples/profiles/paper/config/noctalia/templates/$t:$work/$t"
   test -s "$work/$t"
