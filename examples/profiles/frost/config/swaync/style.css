@@ -46,9 +46,11 @@
   font-family: "JetBrainsMono Nerd Font";
   font-size: 22px;
 }
-.widget-buttons-grid > flowbox > flowboxchild > button label { font-size: 13px; font-family: "Inter", "JetBrainsMono Nerd Font Propo"; }
-.widget-buttons-grid > flowbox > flowboxchild > button { min-height: 68px; padding: 6px 0; }
+.widget-buttons-grid > flowbox > flowboxchild > button label { font-size: 22px; font-family: "JetBrainsMono Nerd Font Propo"; }
+.widget-buttons-grid > flowbox > flowboxchild { min-width: 76px; }
+.widget-buttons-grid > flowbox > flowboxchild > button { min-height: 56px; min-width: 76px; padding: 0; }
 /* A switched-on toggle (Wi-Fi, Bluetooth) uses the accent color. */
+.widget-buttons-grid > flowbox > flowboxchild > button:checked,
 .widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked { background: @primary; color: @on_primary; }
 .widget-buttons-grid > flowbox > flowboxchild > button:hover { background: @primary; color: @on_primary; }
 .widget-volume > box > label { font-family: "JetBrainsMono Nerd Font"; font-size: 16px; color: @primary; margin: 0 8px; }
@@ -62,7 +64,7 @@
 
 /* Media card (what is playing) */
 .widget-mpris { margin: 6px; }
-.widget-mpris-player { padding: 10px; border-radius: 16px; background: alpha(@surface_container, 0.9); }
+.widget-mpris-player { padding: 10px; border-radius: 16px; background: alpha(@surface_container, 0.9); background-image: none; }
 .widget-mpris-title { font-weight: 700; font-size: 13px; }
 .widget-mpris-subtitle { font-size: 12px; opacity: 0.7; }
 .widget-mpris > box > button { border-radius: 99px; }

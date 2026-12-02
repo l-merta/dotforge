@@ -1,6 +1,6 @@
 # Starship prompt, colored from the wallpaper by matugen.
 # Looks like:  ~/Projects/dotforge  main  ❯
-add_newline = true
+add_newline = false
 format = """$directory$git_branch$git_status$cmd_duration$line_break$character"""
 palette = "rice"
 
@@ -15,10 +15,11 @@ error = "{{colors.error.default.hex}}"
 format = "[ $path]($style)[$read_only]($read_only_style) "
 style = "bold primary"
 truncation_length = 3
-truncation_symbol = "…/"
+truncate_to_repo = false
+home_symbol = "~"
 
 [git_branch]
-format = "[ $branch]($style) "
+format = "[on](muted) [ $branch]($style) "
 style = "secondary"
 
 [git_status]

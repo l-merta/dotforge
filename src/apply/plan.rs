@@ -212,7 +212,11 @@ pub fn build(
         command,
       }
     })
-    .collect();
+    .collect::<Vec<SetupStep>>();
+
+  notes.extend(network_conflicts(&setup, |service| {
+    matches!(checks::service_enabled(service, false), ActionState::Done)
+  }));
 
   // Packages the profile still needs must never be removed.
   let wanted: BTreeSet<&str> = comparison.entries.iter().map(|e| e.id.as_str()).collect();
@@ -282,5 +286,86 @@ pub fn build(
     links: Vec::new(),
     unlinks: Vec::new(),
     notes,
+  }
+}
+
+/// Programs that each want to manage the network on their own. Two of them
+/// at once give one connection two addresses and fight over routes and DNS.
+const NETWORK_MANAGERS: [&str; 4] = [
+  "NetworkManager.service",
+  "systemd-networkd.service",
+  "dhcpcd.service",
+  "connman.service",
+];
+
+/// A warning when the plan turns on a network manager while another one is
+/// already on. DotForge only warns: switching the network off is the user's call.
+fn network_conflicts(setup: &[SetupStep], enabled: impl Fn(&str) -> bool) -> Vec<Issue> {
+  let mut notes = Vec::new();
+  for step in setup {
+    let SetupAction::EnableService {
+      service,
+      user: false,
+    } = &step.action
+    else {
+      continue;
+    };
+    if !NETWORK_MANAGERS.contains(&service.as_str()) || step.check != ActionState::Needed {
+      continue;
+    }
+    for other in NETWORK_MANAGERS
+      .iter()
+      .filter(|other| **other != service.as_str())
+    {
+      if enabled(other) {
+        notes.push(Issue::warning(
+          format!("{} ({})", step.entry, service),
+          format!(
+            "{other} already manages your network. With both on, your connection can get two \
+             addresses and drop out. After this apply, keep one of them, for example: \
+             sudo systemctl disable --now {other}"
+          ),
+        ));
+      }
+    }
+  }
+  notes
+}
+
+#[cfg(test)]
+mod network_tests {
+  use super::*;
+
+  fn step(service: &str, check: ActionState) -> SetupStep {
+    SetupStep {
+      entry: "networkmanager".into(),
+      action: SetupAction::EnableService {
+        service: service.into(),
+        user: false,
+      },
+      description: String::new(),
+      check,
+      command: None,
+    }
+  }
+
+  #[test]
+  fn turning_on_networkmanager_next_to_networkd_warns() {
+    let setup = [step("NetworkManager.service", ActionState::Needed)];
+    let notes = network_conflicts(&setup, |s| s == "systemd-networkd.service");
+    assert_eq!(notes.len(), 1);
+    assert!(
+      notes[0]
+        .message
+        .contains("disable --now systemd-networkd.service")
+    );
+  }
+
+  #[test]
+  fn no_warning_when_nothing_else_runs_or_it_is_already_on() {
+    let needed = [step("NetworkManager.service", ActionState::Needed)];
+    assert!(network_conflicts(&needed, |_| false).is_empty());
+    let done = [step("NetworkManager.service", ActionState::Done)];
+    assert!(network_conflicts(&done, |_| true).is_empty());
   }
 }
