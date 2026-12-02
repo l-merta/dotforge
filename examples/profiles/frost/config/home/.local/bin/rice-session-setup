@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Runs once at every login: makes the usual home folders and puts them in
+# the file manager's sidebar (Thunar and other GTK file pickers).
+xdg-user-dirs-update 2>/dev/null
+mkdir -p "$HOME/Projects"
+
+bookmarks="$HOME/.config/gtk-3.0/bookmarks"
+[ -s "$bookmarks" ] && exit 0   # keep bookmarks you made yourself
+mkdir -p "$(dirname "$bookmarks")"
+for kind in DOCUMENTS DOWNLOAD MUSIC PICTURES VIDEOS; do
+  dir=$(xdg-user-dir "$kind" 2>/dev/null)
+  [ -n "$dir" ] && [ "$dir" != "$HOME" ] && [ -d "$dir" ] && printf 'file://%s %s\n' "$dir" "$(basename "$dir")"
+done > "$bookmarks"
+printf 'file://%s Projects\n' "$HOME/Projects" >> "$bookmarks"

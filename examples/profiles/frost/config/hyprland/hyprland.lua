@@ -25,6 +25,8 @@ local function rgba(hex, alpha) return "rgba(" .. hex .. (alpha or "ff") .. ")" 
 ---- MONITORS ----
 ------------------
 -- Scale 1: "auto" picks 1.5x or 2x in some VMs and everything gets huge.
+-- Screen size: scale 1 suits most desktop monitors. On a small laptop screen
+-- or a 1440p/4K monitor, try 1.25 or 1.5 to make everything bigger.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 ---------------------
@@ -52,7 +54,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync")
     hl.exec_cmd("swayosd-server")
-    hl.exec_cmd("xdg-user-dirs-update")
+    hl.exec_cmd("rice-session-setup")        -- home folders + file manager sidebar
     hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")

@@ -46,13 +46,16 @@
   font-family: "JetBrainsMono Nerd Font";
   font-size: 22px;
 }
-.widget-buttons-grid > flowbox > flowboxchild > button label { font-size: 22px; }
+.widget-buttons-grid > flowbox > flowboxchild > button label { font-size: 13px; font-family: "Inter", "JetBrainsMono Nerd Font Propo"; }
+.widget-buttons-grid > flowbox > flowboxchild > button { min-height: 64px; }
+/* A switched-on toggle (Wi-Fi, Bluetooth) uses the accent color. */
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked { background: @primary; color: @on_primary; }
 .widget-buttons-grid > flowbox > flowboxchild > button:hover { background: @primary; color: @on_primary; }
 .widget-volume > box > label { font-family: "JetBrainsMono Nerd Font"; font-size: 16px; color: @primary; margin: 0 8px; }
 .widget-volume trough { background: alpha(@on_surface, 0.15); border-radius: 99px; min-height: 6px; }
 .widget-volume highlight { background: @primary; border-radius: 99px; }
 .notification-group-headers { color: @primary; font-weight: 700; }
-.control-center-list-placeholder { opacity: 0.5; }
+.control-center-list-placeholder { opacity: 0.4; font-size: 13px; margin: 24px 0; }
 
 /* No leftover boxes behind the list. */
 .control-center-list, .control-center-list-placeholder, .notification-group, .notification-group-collapse-button { background: transparent; box-shadow: none; }

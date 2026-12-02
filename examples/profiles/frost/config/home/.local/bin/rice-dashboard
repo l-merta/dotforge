@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The eye-candy dashboard: floating terminal "cards" with a system fetch,
-# a big clock, a growing bonsai, falling code and pipes, on an empty workspace.
+# a big clock, a growing bonsai, falling code and a live system monitor, on an empty workspace.
 # Press Super+D again to close them.
 if pgrep -f 'kitty --class rice-card' >/dev/null; then
   pkill -f 'kitty --class rice-card'
@@ -18,4 +18,4 @@ card 0.03 0.07 0.45 0.42 sh -c "'fastfetch; exec \$SHELL'"
 card 0.52 0.07 0.45 0.24 tty-clock -c -C 4 -D
 card 0.52 0.34 0.45 0.30 cbonsai -l -i -t 0.04
 card 0.03 0.53 0.30 0.42 cmatrix -b -C cyan
-card 0.36 0.68 0.61 0.27 pipes.sh -p 6 -f 75 -t 1 -r 6000
+card 0.36 0.68 0.61 0.27 btop

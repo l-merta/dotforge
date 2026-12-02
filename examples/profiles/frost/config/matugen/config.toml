@@ -58,3 +58,9 @@ output_path = "~/.config/gtk-4.0/gtk.css"
 [templates.qt6ct]
 input_path = "./templates/qt6ct-colors.conf"
 output_path = "~/.config/qt6ct/colors/rice.conf"
+
+[templates.swayosd]
+input_path = "./templates/swayosd-style.css"
+output_path = "~/.config/swayosd/style.css"
+# swayosd reads its style once, so restart it with the new colors.
+post_hook = "sh -c 'pkill -x swayosd-server; setsid -f swayosd-server >/dev/null 2>&1' &"

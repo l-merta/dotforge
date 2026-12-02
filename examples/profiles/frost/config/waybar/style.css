@@ -32,8 +32,9 @@ window#waybar {
   color: @on_primary;
   background: @primary;
   font-size: 16px;
-  padding: 0 12px 0 10px;
-  margin-left: 0;
+  padding: 0 13px 0 11px;
+  margin: 4px 0;
+  border-radius: 99px;
 }
 
 #workspaces button {

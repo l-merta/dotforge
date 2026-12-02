@@ -24,3 +24,16 @@
 @define-color destructive_bg_color {{colors.error.default.hex}};
 @define-color destructive_fg_color {{colors.on_error.default.hex}};
 @define-color borders alpha({{colors.outline.default.hex}}, 0.3);
+
+/* Older names, for plain GTK apps without libadwaita (pavucontrol, Thunar). */
+@define-color theme_selected_bg_color {{colors.primary.default.hex}};
+@define-color theme_selected_fg_color {{colors.on_primary.default.hex}};
+
+/* Sliders, switches, progress bars and pressed toggle buttons use the accent. */
+scale highlight, scale trough highlight, progressbar progress, levelbar block.filled,
+switch:checked, checkbutton check:checked, radiobutton radio:checked, check:checked, radio:checked,
+button.suggested-action, button.toggle:checked, togglebutton:checked, button:checked {
+  background-color: {{colors.primary.default.hex}};
+  color: {{colors.on_primary.default.hex}};
+  border-color: {{colors.primary.default.hex}};
+}

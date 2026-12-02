@@ -14,7 +14,7 @@
   "modules-right": ["tray", "hyprland/language", "pulseaudio", "network", "cpu", "memory", "battery", "custom/notifications", "custom/power"],
 
   "custom/logo": {
-    "format": "<span size='13pt'></span>",
+    "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'></span>",
     "tooltip-format": "Apps (Super+Space)",
     "on-click": "rofi -show drun",
     "on-click-right": "rice-wallpicker"
@@ -54,32 +54,32 @@
 
   "tray": { "icon-size": 16, "spacing": 8 },
 
-  "hyprland/language": { "format": "<span size='13pt'></span>  {short}" },
+  "hyprland/language": { "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'></span>  {short}" },
 
   "pulseaudio": {
     "format": "{icon}  {volume}%",
-    "format-muted": "<span size='13pt'>󰖁</span>  muted",
-    "format-icons": { "default": ["<span size='13pt'>󰕿</span>", "<span size='13pt'>󰖀</span>", "<span size='13pt'>󰕾</span>"] },
+    "format-muted": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰖁</span>  muted",
+    "format-icons": { "default": ["<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰕿</span>", "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰖀</span>", "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰕾</span>"] },
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
   "network": {
-    "format-wifi": "<span size='13pt'>󰖩</span>  {essid}",
-    "format-ethernet": "<span size='13pt'>󰈀</span>  wired",
-    "format-disconnected": "<span size='13pt'>󰖪</span>  offline",
+    "format-wifi": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰖩</span>  {essid}",
+    "format-ethernet": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰈀</span>  wired",
+    "format-disconnected": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰖪</span>  offline",
     "tooltip-format": "{ifname} · {ipaddr}",
     "on-click": "nm-connection-editor"
   },
 
-  "cpu": { "format": "<span size='13pt'>󰻠</span>  {usage}%", "interval": 3 },
-  "memory": { "format": "<span size='13pt'>󰍛</span>  {percentage}%", "interval": 5 },
+  "cpu": { "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰻠</span>  {usage}%", "interval": 3 },
+  "memory": { "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰍛</span>  {percentage}%", "interval": 5 },
 
   "battery": {
     "states": { "warning": 25, "critical": 12 },
     "format": "{icon}  {capacity}%",
-    "format-charging": "<span size='13pt'>󰂄</span>  {capacity}%",
-    "format-icons": ["<span size='13pt'>󰁺</span>", "<span size='13pt'>󰁼</span>", "<span size='13pt'>󰁾</span>", "<span size='13pt'>󰂀</span>", "<span size='13pt'>󰁹</span>"]
+    "format-charging": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰂄</span>  {capacity}%",
+    "format-icons": ["<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰁺</span>", "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰁼</span>", "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰁾</span>", "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰂀</span>", "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰁹</span>"]
   },
 
   "custom/notifications": {
@@ -99,7 +99,7 @@
   },
 
   "custom/power": {
-    "format": "<span size='13pt'>󰐥</span>",
+    "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰐥</span>",
     "tooltip-format": "Power menu (Super+Escape)",
     "on-click": "rice-power"
   }

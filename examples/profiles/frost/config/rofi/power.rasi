@@ -8,7 +8,7 @@ configuration { show-icons: false; font: "Inter 10"; }
 
 window {
   location: center;
-  width: 640px;
+  width: 700px;
   border: 1px;
   border-color: @outline;
   border-radius: 20px;
@@ -44,5 +44,6 @@ element-text {
   horizontal-align: 0.5;
   vertical-align: 0.5;
   text-color: inherit;
-  font: "JetBrainsMono Nerd Font 11";
+  font: "Inter Medium 11";
+  padding: 0px 0px 6px 0px;
 }
