@@ -443,6 +443,56 @@ fn points_to(link: &Path, source: &Path) -> bool {
 /// Makes one link: creates the parent folders, moves anything in the way
 /// to its backup, then creates the symlink.
 pub fn make(step: &LinkStep) -> Result<(), String> {
+  make_link(step).map_err(|problem| {
+    if !problem.contains("Permission denied") {
+      return problem;
+    }
+    let owner_hint = [&step.link.target, &step.link.source]
+      .into_iter()
+      .find_map(|path| not_yours(path, &std::env::var_os("HOME").map(PathBuf::from)?));
+    match owner_hint {
+      Some(folder) => format!(
+        "{problem}\n  {} belongs to another user (usually root, after a command ran with sudo). \
+         Give it back to yourself with: sudo chown -R \"$USER:\" {}",
+        folder.display(),
+        folder.display()
+      ),
+      None => problem,
+    }
+  })
+}
+
+/// The nearest existing folder above `path` (or `path` itself) when it is
+/// owned by someone other than the owner of your home folder.
+fn not_yours(path: &Path, home: &Path) -> Option<PathBuf> {
+  use std::os::unix::fs::MetadataExt;
+  let you = fs::metadata(home).ok()?.uid();
+  let mut current = Some(path);
+  while let Some(dir) = current {
+    if let Ok(meta) = fs::symlink_metadata(dir)
+      && (meta.is_dir() || dir != path)
+    {
+      // The highest folder that isn't yours, so one chown fixes everything.
+      let mut found = (meta.uid() != you).then(|| dir.to_path_buf());
+      let mut up = dir.parent();
+      while let Some(parent) = up {
+        if !parent.starts_with(home) {
+          break;
+        }
+        match fs::metadata(parent) {
+          Ok(m) if m.uid() != you => found = Some(parent.to_path_buf()),
+          _ => break,
+        }
+        up = parent.parent();
+      }
+      return found;
+    }
+    current = dir.parent();
+  }
+  None
+}
+
+fn make_link(step: &LinkStep) -> Result<(), String> {
   let target = &step.link.target;
   if let Some(parent) = target.parent() {
     fs::create_dir_all(parent).map_err(|e| format!("can't create {}: {e}", parent.display()))?;
@@ -794,5 +844,29 @@ mod tests {
     assert!(fs::read_link(&ours).is_err());
     assert!(ours.is_dir());
     assert!(replaced.exists());
+  }
+
+  #[test]
+  fn a_folder_owned_by_root_is_named_in_the_hint() {
+    use std::os::unix::fs::MetadataExt;
+    let dir = tempfile::tempdir().unwrap();
+    let home = dir.path().join("home");
+    fs::create_dir_all(home.join(".config/dotforge")).unwrap();
+    if fs::metadata(&home).unwrap().uid() != 0 {
+      return; // needs root to make folders owned by someone else
+    }
+    // Home belongs to "you" (uid 1000); .config and below stay root's.
+    std::os::unix::fs::chown(&home, Some(1000), Some(1000)).unwrap();
+    assert_eq!(
+      not_yours(&home.join(".config/cava"), &home),
+      Some(home.join(".config"))
+    );
+    assert_eq!(
+      not_yours(&home.join(".config/dotforge/profiles/x"), &home),
+      Some(home.join(".config"))
+    );
+    std::os::unix::fs::chown(home.join(".config"), Some(1000), Some(1000)).unwrap();
+    std::os::unix::fs::chown(home.join(".config/dotforge"), Some(1000), Some(1000)).unwrap();
+    assert_eq!(not_yours(&home.join(".config/cava"), &home), None);
   }
 }
