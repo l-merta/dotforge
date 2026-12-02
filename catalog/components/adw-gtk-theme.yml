@@ -1,0 +1,13 @@
+id: adw-gtk-theme
+name: adw-gtk3
+description: The modern GNOME look for older GTK3 apps; color tools like matugen can recolor it
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [adw-gtk-theme]
+
+capabilities: [theme]

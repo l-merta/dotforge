@@ -28,8 +28,7 @@ rice:
     lockscreen: hyprlock
     wallpaper: awww
     idle: hypridle
-    logout: wlogout
-  extras: [waypaper, matugen, cliphist, grim, swappy, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
+  extras: [waypaper, matugen, swayosd, cliphist, grim, swappy, adw-gtk-theme, qt6ct, inter-font, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
   login_screen:
     theme: sddm-astronaut
     background: assets/wallpapers/frost-night.jpg

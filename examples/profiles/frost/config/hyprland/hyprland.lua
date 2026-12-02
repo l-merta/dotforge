@@ -24,7 +24,8 @@ local function rgba(hex, alpha) return "rgba(" .. hex .. (alpha or "ff") .. ")" 
 ------------------
 ---- MONITORS ----
 ------------------
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Scale 1: "auto" picks 1.5x or 2x in some VMs and everything gets huge.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -42,7 +43,6 @@ hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("GTK_THEME", "Adwaita:dark")
 
 -------------------
 ---- AUTOSTART ----
@@ -51,6 +51,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("rice-wallpaper --restore")    -- starts the wallpaper daemon and the last wallpaper
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync")
+    hl.exec_cmd("swayosd-server")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -58,7 +59,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Ice")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface font-name 'Noto Sans 11'")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface font-name 'Inter 10'")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 10'")
 end)
 
 -----------------------
@@ -161,7 +164,7 @@ hl.bind(mainMod .. " + SHIFT + W",    hl.dsp.exec_cmd("waypaper"))
 hl.bind(mainMod .. " + V",            hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p 'clipboard' | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + N",            hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + L",            hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + Escape",       hl.dsp.exec_cmd("wlogout -b 5 -T 400 -B 400"))
+hl.bind(mainMod .. " + Escape",       hl.dsp.exec_cmd("rice-power"))
 hl.bind(mainMod .. " + D",            hl.dsp.exec_cmd("rice-dashboard"))
 hl.bind(mainMod .. " + SHIFT + C",    hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind("Print",                      hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | swappy -f -"))
@@ -185,11 +188,11 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),     { locked = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("swayosd-client --brightness raise"),                  { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("swayosd-client --brightness lower"),                  { locked = true, repeating = true })
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
@@ -219,4 +222,4 @@ hl.layer_rule({ match = { namespace = "waybar" },               blur = true, ign
 hl.layer_rule({ match = { namespace = "rofi" },                 blur = true, ignore_alpha = 0.3, dim_around = true })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true, ignore_alpha = 0.3 })
-hl.layer_rule({ match = { namespace = "logout_dialog" },        blur = true })
+hl.layer_rule({ match = { namespace = "swayosd" },              blur = true, ignore_alpha = 0.3 })

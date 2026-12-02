@@ -34,10 +34,6 @@ post_hook = "swaync-client -rs >/dev/null 2>&1 &"
 input_path = "./templates/rofi-colors.rasi"
 output_path = "~/.config/rofi/colors.rasi"
 
-[templates.wlogout]
-input_path = "./templates/gtk-colors.css"
-output_path = "~/.config/wlogout/colors.css"
-
 [templates.kitty]
 input_path = "./templates/kitty-colors.conf"
 output_path = "~/.config/kitty/colors.conf"
@@ -47,3 +43,18 @@ post_hook = "pkill -SIGUSR1 kitty &"
 input_path = "./templates/cava-colors"
 output_path = "~/.config/cava/themes/rice"
 post_hook = "pkill -USR2 cava &"
+
+# GTK apps (Thunar, settings windows, GNOME apps) use the adw-gtk3 theme
+# with these colors.
+[templates.gtk3]
+input_path = "./templates/gtk-app-colors.css"
+output_path = "~/.config/gtk-3.0/gtk.css"
+
+[templates.gtk4]
+input_path = "./templates/gtk-app-colors.css"
+output_path = "~/.config/gtk-4.0/gtk.css"
+
+# Qt apps use qt6ct's Fusion style with this palette.
+[templates.qt6ct]
+input_path = "./templates/qt6ct-colors.conf"
+output_path = "~/.config/qt6ct/colors/rice.conf"

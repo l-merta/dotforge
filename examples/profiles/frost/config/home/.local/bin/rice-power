@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Power menu (Super+Escape): five tiles in rofi. Arrow keys or the first
+# letter, then Enter.
+uptime_text="Up $(uptime -p | sed 's/^up //')"
+choice=$(printf '%s\n' \
+    $'\n\nLock' $'󰍃\n\nLog out' $'󰤄\n\nSleep' $'\n\nRestart' $'⏻\n\nShut down' \
+  | rofi -dmenu -i -sep '|' -eh 3 -no-custom -selected-row 0 \
+      -mesg "$uptime_text" -p '' -theme "$HOME/.config/rofi/power.rasi" 2>/dev/null)
+case "$choice" in
+  *Lock)        hyprlock ;;
+  *"Log out")   hyprctl dispatch 'hl.dsp.exit()' ;;
+  *Sleep)       systemctl suspend ;;
+  *Restart)     systemctl reboot ;;
+  *"Shut down") systemctl poweroff ;;
+esac

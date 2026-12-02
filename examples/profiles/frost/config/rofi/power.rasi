@@ -1,0 +1,40 @@
+/* Frost power menu (Super+Escape): a row of five tiles, icon above label. */
+configuration { show-icons: false; font: "Inter 10"; }
+
+@import "colors.rasi"
+
+* { background-color: transparent; text-color: @on-surface; }
+
+window {
+  location: center;
+  width: 640px;
+  border: 1px;
+  border-color: @outline;
+  border-radius: 20px;
+  background-color: @surface;
+}
+
+mainbox { padding: 16px; spacing: 12px; children: [ "message", "listview" ]; }
+
+message {
+  padding: 4px 6px;
+  background-color: transparent;
+}
+textbox { text-color: @on-surface; horizontal-align: 0.0; font: "Inter SemiBold 10"; }
+
+listview { layout: horizontal; columns: 5; lines: 1; spacing: 10px; fixed-columns: true; scrollbar: false; }
+
+element {
+  orientation: vertical;
+  padding: 18px 0px 14px 0px;
+  border-radius: 14px;
+  background-color: @surface-container;
+  cursor: pointer;
+}
+element selected.normal { background-color: @primary; text-color: @on-primary; }
+element-text {
+  horizontal-align: 0.5;
+  vertical-align: 0.5;
+  text-color: inherit;
+  font: "JetBrainsMono Nerd Font 10";
+}

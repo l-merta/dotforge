@@ -7,7 +7,7 @@ configuration {
   display-run: "";
   display-window: "";
   drun-display-format: "{name}";
-  font: "JetBrainsMono Nerd Font 11";
+  font: "Inter 10.5";
 }
 
 @import "colors.rasi"

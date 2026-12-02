@@ -1,6 +1,6 @@
 @import "colors.css";
 
-* { font-family: "JetBrainsMono Nerd Font", sans-serif; font-size: 13px; }
+* { font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif; font-size: 12px; }
 
 .control-center {
   background: alpha(@surface, 0.78);
