@@ -100,13 +100,7 @@ pub fn validate(profile: &Profile, catalog: &Catalog) -> Vec<Issue> {
   let mut seen_extras = HashSet::new();
   for (index, id) in rice.extras.iter().enumerate() {
     let location = format!("rice.extras[{index}]");
-    check_id(
-      catalog,
-      &location,
-      id,
-      &[Category::Component],
-      &mut issues,
-    );
+    check_id(catalog, &location, id, &[Category::Component], &mut issues);
     if !seen_extras.insert(id.as_str()) {
       issues.push(Issue::warning(
         location,
@@ -166,11 +160,7 @@ fn check_capabilities(profile: &Profile, catalog: &Catalog, issues: &mut Vec<Iss
       &components.wallpaper,
       Capability::Wallpaper,
     ),
-    (
-      "rice.components.idle",
-      &components.idle,
-      Capability::Idle,
-    ),
+    ("rice.components.idle", &components.idle, Capability::Idle),
     (
       "rice.components.logout",
       &components.logout,

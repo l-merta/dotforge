@@ -25,10 +25,28 @@ for summary in entries:
 
 problems, notes = [], []
 
+def in_repos(package):
+    """A package or a package group (like 'gnome') in the enabled repositories."""
+    if subprocess.run(["pacman", "-Si", package], capture_output=True).returncode == 0:
+        return True
+    return subprocess.run(["pacman", "-Sg", package], capture_output=True).returncode == 0
+
+def suggestions(package):
+    """Similar names in the repositories and the AUR, to make fixing easy."""
+    words = package.replace("-bin", "").replace("-git", "")
+    found = subprocess.run(["pacman", "-Ssq", f"^{words}"], capture_output=True, text=True).stdout.split()
+    try:
+        url = "https://aur.archlinux.org/rpc/v5/search/" + urllib.parse.quote(words) + "?by=name"
+        with urllib.request.urlopen(url, timeout=60) as reply:
+            results = sorted(json.load(reply)["results"], key=lambda r: -r.get("NumVotes", 0))
+            found += ["aur/" + r["Name"] for r in results[:6]]
+    except Exception as error:  # the hint is optional
+        found.append(f"(AUR search failed: {error})")
+    return ", ".join(found[:12]) or "nothing similar"
+
 for package, ids in sorted(repo.items()):
-    found = subprocess.run(["pacman", "-Si", package], capture_output=True).returncode == 0
-    if not found:
-        problems.append(f"{', '.join(ids)}: '{package}' is not in the official repositories")
+    if not in_repos(package):
+        problems.append(f"{', '.join(ids)}: '{package}' is not in the official repositories; similar: {suggestions(package)}")
 
 names = sorted(aur)
 known = {}
@@ -42,7 +60,7 @@ for package in names:
     if package not in known:
         in_repo = subprocess.run(["pacman", "-Si", package], capture_output=True).returncode == 0
         hint = " (it IS in the official repositories: move it to 'packages')" if in_repo else ""
-        problems.append(f"{ids}: '{package}' is not in the AUR{hint}")
+        problems.append(f"{ids}: '{package}' is not in the AUR{hint}; similar: {suggestions(package)}")
     elif known[package].get("OutOfDate"):
         notes.append(f"{ids}: AUR package '{package}' is flagged out of date")
     if package in known and subprocess.run(["pacman", "-Si", package], capture_output=True).returncode == 0:

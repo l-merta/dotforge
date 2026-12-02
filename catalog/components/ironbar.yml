@@ -8,7 +8,7 @@ protocols: [wayland]
 
 installation:
   arch:
-    aur: [ironbar]
+    packages: [ironbar]
 
 capabilities: [panel]
 
