@@ -8,10 +8,8 @@ caching = true
 source_color_index = 0
 prefer = "saturation"
 fallback_color = "#9fc4ff"
-
-# rice-wallpaper sets the wallpaper itself, so matugen only does colors.
-[config.wallpaper]
-set = false
+# No [config.wallpaper] section: rice-wallpaper sets the wallpaper itself,
+# so matugen only makes colors.
 
 [templates.hyprland]
 input_path = "./templates/hyprland-colors.lua"
