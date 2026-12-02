@@ -13,10 +13,10 @@ device:
 
 applications:
   terminal: kitty
-  utilities: [fastfetch, btop, cava, tty-clock, cmatrix, pipes-sh, cbonsai, yazi, imagemagick]
-  media: [spotify, sptlrx, playerctl, mpv, imv]
+  utilities: [starship, fastfetch, btop, cava, tty-clock, cmatrix, pipes-sh, cbonsai, yazi, imagemagick]
+  media: [spotify, sptlrx, playerctl, mpv, mpv-mpris, imv]
   productivity: [firefox, thunar, zathura]
-  system: [pipewire, xdg-user-dirs, pavucontrol, brightnessctl, hyprpolkitagent, nm-applet, blueman]
+  system: [pipewire, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl, hyprpolkitagent, nm-applet, blueman]
 
 rice:
   compositor: hyprland

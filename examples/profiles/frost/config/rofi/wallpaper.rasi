@@ -6,7 +6,7 @@ configuration { show-icons: true; font: "Inter 11"; }
 * { background-color: transparent; text-color: @on-surface; }
 
 window {
-  width: 1280px;
+  width: 1400px;
   location: center;
   border: 1px;
   border-color: @outline;
@@ -26,8 +26,8 @@ inputbar {
 prompt { text-color: @primary; }
 entry { placeholder: "Pick a wallpaper…"; placeholder-color: @outline; }
 
-/* One row of five equal cards that fill the window, so the row looks centered. */
-listview { layout: vertical; flow: horizontal; columns: 5; lines: 1; fixed-columns: true; fixed-height: true; spacing: 14px; scrollbar: false; }
+/* One row of six equal cards that fill the window, so the row looks centered. */
+listview { layout: vertical; flow: horizontal; columns: 6; lines: 1; fixed-columns: true; fixed-height: true; spacing: 14px; scrollbar: false; }
 
 element {
   expand: true;
@@ -44,5 +44,5 @@ element normal.normal, element alternate.normal, element normal.active, element 
 element normal.urgent, element alternate.urgent { background-color: transparent; text-color: @primary; }
 element selected.active, element selected.urgent { background-color: @primary; text-color: @on-primary; }
 element selected.normal { background-color: @primary; text-color: @on-primary; }
-element-icon { size: 200px; border-radius: 12px; horizontal-align: 0.5; }
+element-icon { size: 180px; border-radius: 12px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; text-color: inherit; }

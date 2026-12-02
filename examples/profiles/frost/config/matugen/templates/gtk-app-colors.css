@@ -37,3 +37,6 @@ button.suggested-action, button.toggle:checked, togglebutton:checked, button:che
   color: {{colors.on_primary.default.hex}};
   border-color: {{colors.primary.default.hex}};
 }
+
+/* The line under the selected tab. */
+notebook > header > tabs > tab:checked { box-shadow: inset 0 -3px {{colors.primary.default.hex}}; border-color: {{colors.primary.default.hex}}; }

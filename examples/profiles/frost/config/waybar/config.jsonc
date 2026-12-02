@@ -72,7 +72,7 @@
     "on-click": "nm-connection-editor"
   },
 
-  "cpu": { "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰻠</span>  {usage}%", "interval": 3 },
+  "cpu": { "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'></span>  {usage}%", "interval": 3 },
   "memory": { "format": "<span font_family='JetBrainsMono Nerd Font Propo' size='13pt'>󰍛</span>  {percentage}%", "interval": 5 },
 
   "battery": {

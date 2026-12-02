@@ -14,8 +14,8 @@ card() { # card <x%> <y%> <w%> <h%> <command...>
   sleep 0.15
 }
 
-card 0.03 0.07 0.45 0.42 sh -c "'fastfetch; exec \$SHELL'"
-card 0.52 0.07 0.45 0.24 tty-clock -c -C 4 -D
-card 0.52 0.34 0.45 0.30 cbonsai -l -i -t 0.04
-card 0.03 0.53 0.30 0.42 cmatrix -b -C cyan
-card 0.36 0.68 0.61 0.27 btop
+card 0.03 0.07 0.40 0.42 sh -c "'fastfetch; exec \$SHELL'"
+card 0.03 0.53 0.19 0.42 cbonsai -l -i -t 0.04
+card 0.24 0.53 0.19 0.42 cmatrix -b -C cyan
+card 0.46 0.07 0.51 0.22 tty-clock -c -C 4 -D
+card 0.46 0.33 0.51 0.62 btop

@@ -20,6 +20,7 @@
   "widgets": [
     "title",
     "buttons-grid",
+    "mpris",
     "volume",
     "dnd",
     "notifications"
@@ -66,7 +67,7 @@
           "command": "nm-connection-editor"
         },
         {
-          "label": "󰂯\nDevices",
+          "label": "󰋋\nDevices",
           "tooltip": "Bluetooth devices",
           "command": "blueman-manager"
         },
@@ -86,8 +87,12 @@
           "command": "hyprlock"
         }
       ],
-      "buttons-per-row": 3
+      "buttons-per-row": 4
     },
-    "notifications": {}
+    "notifications": {},
+    "mpris": {
+      "image-size": 64,
+      "image-radius": 12
+    }
   }
 }

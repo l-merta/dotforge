@@ -64,3 +64,7 @@ input_path = "./templates/swayosd-style.css"
 output_path = "~/.config/swayosd/style.css"
 # swayosd reads its style once, so restart it with the new colors.
 post_hook = "sh -c 'pkill -x swayosd-server; setsid -f swayosd-server >/dev/null 2>&1' &"
+
+[templates.starship]
+input_path = "./templates/starship.toml"
+output_path = "~/.config/starship.toml"

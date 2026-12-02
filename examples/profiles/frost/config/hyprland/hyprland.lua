@@ -56,6 +56,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("rice-session-setup")        -- home folders + file manager sidebar
     hl.exec_cmd("hypridle")
+    hl.exec_cmd("nm-applet --indicator")      -- Wi-Fi icon in the tray
+    hl.exec_cmd("blueman-applet")              -- Bluetooth icon in the tray
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")

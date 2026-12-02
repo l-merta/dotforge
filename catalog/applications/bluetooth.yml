@@ -1,0 +1,15 @@
+id: bluetooth
+name: Bluetooth
+description: The Bluetooth service and its tools (bluez), turned on so Bluetooth menus and toggles work
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [bluez, bluez-utils]
+
+setup:
+  - action: enable_service
+    service: bluetooth.service
