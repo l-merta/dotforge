@@ -5,7 +5,7 @@
   "display": {
     "separator": "  ",
     "color": { "keys": "blue", "title": "magenta" },
-    "key": { "width": 6 }
+    "key": { "width": 9 }
   },
   "modules": [
     { "type": "title", "format": "{user-name}@{host-name}" },
@@ -13,10 +13,10 @@
     { "type": "os", "key": "  os" },
     { "type": "kernel", "key": "󰘤  kr" },
     { "type": "wm", "key": "󰕩  wm" },
-    { "type": "packages", "key": "󰏖 pk" },
+    { "type": "packages", "key": "󰏖  pk" },
     { "type": "shell", "key": "󰆍  sh" },
     { "type": "terminal", "key": "󰞷  tm" },
-    { "type": "uptime", "key": "󰅐 up" },
+    { "type": "uptime", "key": "󰅐  up" },
     { "type": "memory", "key": "󰍛  mem" },
     "break",
     { "type": "colors", "symbol": "circle" }

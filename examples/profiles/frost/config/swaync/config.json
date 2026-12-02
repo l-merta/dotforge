@@ -69,7 +69,9 @@
           "tooltip": "Lock",
           "command": "hyprlock"
         }
-      ]
-    }
+      ],
+      "buttons-per-row": 3
+    },
+    "notifications": {}
   }
 }

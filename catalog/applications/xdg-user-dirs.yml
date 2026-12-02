@@ -1,0 +1,11 @@
+id: xdg-user-dirs
+name: XDG user folders
+description: Makes the usual Documents, Downloads, Pictures and Music folders, which file managers show in their sidebar
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [xdg-user-dirs]

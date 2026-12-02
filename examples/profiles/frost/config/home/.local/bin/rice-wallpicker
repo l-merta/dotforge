@@ -1,21 +1,28 @@
 #!/usr/bin/env bash
 # A strip of wallpaper thumbnails (rofi). Pick one with the arrows + Enter.
 walls="$HOME/.local/share/dotforge/wallpapers"
-thumbs="$HOME/.cache/rice/thumbs"
+thumbs="$HOME/.cache/rice/thumbs-square"
 mkdir -p "$thumbs"
 
+mapfile -t files < <(find "$walls/" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort)
+[ "${#files[@]}" -gt 0 ] || { notify-send "Wallpapers" "No wallpapers in $walls"; exit 0; }
+
 entries() {
-  find "$walls/" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort |
-  while read -r file; do
+  for file in "${files[@]}"; do
     name=$(basename "$file")
-    thumb="$thumbs/${name%.*}.png"
+    name=${name%.*}
+    # Square thumbnails, so every card in the strip is the same size.
+    thumb="$thumbs/$name.png"
     if [ ! -f "$thumb" ] && command -v magick >/dev/null; then
-      magick "$file" -resize 480x270^ -gravity center -extent 480x270 "$thumb" 2>/dev/null
+      magick "$file" -resize 400x400^ -gravity center -extent 400x400 "$thumb" 2>/dev/null
     fi
     [ -f "$thumb" ] || thumb="$file"
-    printf '%s\0icon\x1f%s\n' "$name" "$thumb"
+    # "aurora-night" is shown as "Aurora night".
+    label=${name//[-_]/ }
+    label="${label^}"
+    printf '%s\0icon\x1f%s\n' "$label" "$thumb"
   done
 }
 
-choice=$(entries | rofi -dmenu -i -show-icons -p "wallpaper" -theme "$HOME/.config/rofi/wallpaper.rasi")
-[ -n "$choice" ] && exec rice-wallpaper "$walls/$choice"
+index=$(entries | rofi -dmenu -i -show-icons -format i -p "wallpaper" -theme "$HOME/.config/rofi/wallpaper.rasi")
+[ -n "$index" ] && exec rice-wallpaper "${files[$index]}"

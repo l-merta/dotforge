@@ -42,8 +42,8 @@ window#waybar {
   background: transparent;
   transition: all 0.25s ease;
 }
-#workspaces button.active { color: @primary; }
 #workspaces button.empty { color: alpha(@on_surface, 0.25); }
+#workspaces button.active { color: @primary; }
 #workspaces button:hover { background: alpha(@primary, 0.12); color: @on_surface; }
 
 #mpris { color: @tertiary; }

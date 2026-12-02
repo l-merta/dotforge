@@ -15,7 +15,7 @@ applications:
   terminal: kitty
   utilities: [fastfetch, btop, cava, cmatrix, pipes-sh, tty-clock, cbonsai, asciiquarium, yazi, neovim, lazygit]
   media: [spotify, sptlrx, spotify-player, playerctl, mpv, imv]
-  system: [pavucontrol, brightnessctl]
+  system: [pipewire, xdg-user-dirs, pavucontrol, brightnessctl]
 
 rice:
   compositor: niri

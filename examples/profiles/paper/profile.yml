@@ -16,7 +16,7 @@ applications:
   utilities: [fastfetch, btop, cbonsai, tty-clock, cava]
   media: [spotify, sptlrx, playerctl, mpv, imv]
   productivity: [nautilus, obsidian]
-  system: [pavucontrol, brightnessctl]
+  system: [pipewire, xdg-user-dirs, pavucontrol, brightnessctl]
 
 rice:
   compositor: hyprland

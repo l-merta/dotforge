@@ -23,9 +23,10 @@ message {
 }
 textbox { text-color: @on-surface; horizontal-align: 0.0; font: "Inter SemiBold 10"; }
 
-listview { layout: horizontal; columns: 5; lines: 1; spacing: 10px; fixed-columns: true; scrollbar: false; }
+listview { layout: vertical; flow: horizontal; columns: 5; lines: 1; spacing: 10px; fixed-columns: true; fixed-height: true; scrollbar: false; }
 
 element {
+  expand: true;
   orientation: vertical;
   padding: 18px 0px 14px 0px;
   border-radius: 14px;
