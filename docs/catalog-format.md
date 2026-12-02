@@ -120,7 +120,10 @@ and circular dependencies (`a → b → a`).
 
 `compositor`, `window-management`, `keybindings`, `workspaces`,
 `animations`, `notifications`, `launcher`, `panel`, `wallpaper`, `theme`,
-`terminal`, `display-manager`, `portal`, `lockscreen`.
+`terminal`, `display-manager`, `portal`, `lockscreen`, `idle` (locks or
+dims the screen when you're away), `logout` (a power menu), `colors`
+(makes a color scheme, usually from the wallpaper), `clipboard`
+(clipboard history), `screenshot`.
 
 Profiles use them to check that an entry fits its slot:
 
@@ -132,6 +135,9 @@ Profiles use them to check that an entry fits its slot:
 | `rice.components.notifications` | `notifications` |
 | `rice.components.display_manager` | `display-manager` |
 | `rice.components.lockscreen` | `lockscreen` |
+| `rice.components.wallpaper` | `wallpaper` |
+| `rice.components.idle` | `idle` |
+| `rice.components.logout` | `logout` |
 
 A mismatch is a warning in `profile validate`, not an error.
 
@@ -173,6 +179,7 @@ before doing it (Milestone 5). Any other `action` is rejected.
 | `enable_service` | `service` (a systemd unit: `.service`, `.socket`, `.timer` or `.path`), `user` (optional, `true` for a user service) | Start the service now and at every boot. |
 | `add_user_to_group` | `group` | Add you to a Linux group, e.g. `docker` or `input`. |
 | `set_default_shell` | `shell` (full path, e.g. `/usr/bin/zsh`) | Make it your login shell. |
+| `set_login_theme` | `theme` (the folder name in `/usr/share/sddm/themes`), `background_key` (optional, the theme's setting for its background picture; `Background` if left out) | Use this SDDM login screen theme. A profile can add its own background picture and theme settings with `rice.login_screen` (see [profile-format.md](profile-format.md#login-screen)). |
 
 ```yaml
 setup:
@@ -180,6 +187,16 @@ setup:
     service: sddm.service
   - action: set_default_shell
     shell: /usr/bin/zsh
+```
+
+A login screen theme (from `catalog/components/where-is-my-sddm-theme.yml`):
+
+```yaml
+dependencies: [sddm]
+setup:
+  - action: set_login_theme
+    theme: where_is_my_sddm_theme
+    background_key: background
 ```
 
 ## Conventions

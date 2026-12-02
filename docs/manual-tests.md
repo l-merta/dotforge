@@ -1221,3 +1221,109 @@ Open the repository on GitHub (switch to the
 worth fixing before the release.
 
 When you're done, revert the VM to `clean-baseline` again.
+
+## After Milestone 8: the bigger catalog and the showcase desktops
+
+Part one runs on the server VM `arch-test` (no screen needed). Part two
+needs a screen, so it runs in the **VMware VM** on your PC with 3D
+acceleration on.
+
+On either VM, get the branch first:
+
+```sh
+cd ~/dotforge
+git fetch && git checkout catalog-expansion-and-showcases && git pull
+cargo build --release
+```
+
+### 9.1 The new catalog entries
+
+```sh
+dotforge catalog list | head -n 1           # Catalog entries: 160
+dotforge catalog list | grep -i spotify    # spotify, spotify-player (and more in the descriptions)
+dotforge catalog show sptlrx               # Spotify lyrics in the terminal
+dotforge catalog show cmatrix
+dotforge catalog show awww             # the wallpaper tool formerly called swww
+```
+
+Then install a few of the little terminal toys with a throwaway profile
+(`dotforge profile create toys`, add
+`utilities: [cmatrix, pipes-sh, tty-clock, cbonsai, cava]` under
+`applications`, then `dotforge profile apply toys`). Try each one:
+`cmatrix`, `pipes.sh`, `tty-clock -c`, `cbonsai -l`, `cava` (cava needs
+sound playing to move). Press `q` or Ctrl+C to leave each.
+
+### 9.2 The showcases are valid
+
+```sh
+cp -r examples/profiles/* ~/.config/dotforge/profiles/
+dotforge profile validate frost
+dotforge profile validate paper
+dotforge profile validate matrix
+```
+
+Each says `0 error(s), 0 warning(s)`.
+
+### 9.3 Frost (VMware VM)
+
+Take a snapshot first (for example `before-showcases`), then:
+
+```sh
+dotforge profile apply frost
+```
+
+Read the plan: it lists the packages, the configs it links, and
+"use the login screen theme sddm-astronaut-theme with the background
+frost-night.jpg". Say yes, then reboot.
+
+1. **Login screen:** the snowy night wallpaper with the login form on the
+   left. Pick the Hyprland session and log in.
+2. **Desktop:** the floating bar at the top (three pills), the mountain
+   wallpaper.
+3. **Super+Enter:** a see-through terminal with blur behind it.
+4. **Super+W:** a strip of wallpaper thumbnails. Pick `frost-aurora` with
+   Enter. The wallpaper grows in from the corner, and a moment later the
+   bar, borders and terminal turn teal/green. Try `frost-dusk` (orange).
+5. **Super+Shift+W:** the Waypaper window does the same thing.
+6. **Super+D:** the dashboard cards (fastfetch, clock, cava, cmatrix,
+   pipes) float over the desktop. Super+D again closes them.
+7. **Super+Space** (launcher), **Super+N** (notification panel),
+   **Super+Escape** (power menu), **Super+L** (lock screen with a big
+   clock on your blurred wallpaper; type your password to get back).
+8. Open a terminal and run `sptlrx --help` and `spotify-launcher` to check
+   they're installed (logging in to Spotify is optional).
+
+### 9.4 Paper (VMware VM)
+
+Revert to `before-showcases`, then `dotforge profile apply paper` and
+reboot.
+
+1. The login screen is light pink with the form in the middle.
+2. The desktop has a floating bar at the top and a dock at the bottom.
+3. **Super+W** opens Noctalia's wallpaper picker. Pick `paper-mint`; the
+   bar, dock and window borders turn mint.
+4. **Super+Space** (launcher; type `/calc 2+2`), **Super+A** (control
+   center), **Super+Escape** (power menu), **Super+L** (lock),
+   **Super+comma** (Noctalia's settings).
+
+### 9.5 Matrix (VMware VM)
+
+Revert to `before-showcases`, then `dotforge profile apply matrix` and
+reboot.
+
+1. The login screen is the green "rain" wallpaper with only a big
+   password field. Pick the niri session.
+2. The thin bar starts with `root@matrix:~$` and the clock ticks seconds.
+3. Open three terminals with **Super+Enter**. They open side by side and
+   the strip scrolls. **Super+Left/Right** moves between them,
+   **Super+Tab** shows the overview.
+4. **Super+D:** the hack wall opens on a new workspace. Scroll through it
+   with Super+Left/Right. Super+D again closes it.
+5. **Super+W** (Waypaper): pick `matrix-circuit`. The colors shift to
+   match.
+6. **Super+Escape** (power menu in the launcher), **Super+L** (lock).
+
+### 9.6 Report back
+
+For each showcase: did it start, did anything look broken, and how slow
+did it feel in the VM? Screenshots of anything odd help most.
