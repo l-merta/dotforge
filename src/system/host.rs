@@ -35,7 +35,18 @@ pub fn system_root() -> PathBuf {
 
 impl Host {
   pub fn detect() -> Self {
-    Self::detect_at(&system_root())
+    let host = Self::detect_at(&system_root());
+    let summary = host.summary();
+    crate::verbose::note(format!(
+      "system: {} (family {}), root {}, package manager {}, AUR helper {}, systemd running: {}",
+      summary.name.as_deref().unwrap_or("unknown"),
+      summary.family.map_or("none".to_string(), |f| f.to_string()),
+      summary.root,
+      summary.package_manager.as_deref().unwrap_or("none"),
+      summary.aur_helper.as_deref().unwrap_or("none"),
+      summary.systemd,
+    ));
+    host
   }
 
   pub fn detect_at(root: &Path) -> Self {

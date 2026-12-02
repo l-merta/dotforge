@@ -913,18 +913,21 @@ dotforge profile apply vm
 
 `This machine already matches the profile. Nothing to do.`
 
-### 6.5 Removing something from the profile removes its link
+### 6.5 Removing a home file from the profile removes its link
 
 ```sh
-mv $P/config/fastfetch /tmp/fastfetch-config
+mv $P/config/home/.bashrc /tmp/my-bashrc
 dotforge profile apply vm --dry-run
 ```
 
-The plan says `~/.config/fastfetch: no longer in the profile; the link
-will be removed`. Apply it with `--yes`, then `ls -l ~/.config/fastfetch`
-says no such file: only the link was removed. Your file is safe in
-`/tmp/fastfetch-config`. Put it back with
-`mv /tmp/fastfetch-config $P/config/fastfetch` and apply again to re-link.
+The plan says `~/.bashrc: no longer in the profile; the link will be
+removed`. Apply it with `--yes`. Now `~/.bashrc` doesn't exist (only the
+link was removed), and your file is safe in `/tmp/my-bashrc`. Put it back
+with `mv /tmp/my-bashrc $P/config/home/.bashrc` and apply again to re-link.
+
+(Since Milestone 8, removing `config/fastfetch/` the same way makes
+DotForge start a new, empty config for fastfetch, because fastfetch is
+still in the profile. See test 8.1.)
 
 ### 6.6 Mistakes in config/ are caught
 
@@ -1062,7 +1065,30 @@ sudo reboot
 the reboot you get the SDDM login screen. Log in as `arch` with the
 **Hyprland** session: you get a Hyprland desktop. Press Super+Q for a
 kitty terminal (the default Hyprland config's shortcut) and run `waybar &`
-to see the bar.
+to see the bar. Super+M exits Hyprland.
+
+If Super+Q does nothing, click inside the VM window first so it gets the
+keyboard (otherwise your own computer may keep the Super key). To check
+from a text login (Ctrl+Alt+F3) whether Hyprland can start kitty at all:
+
+```sh
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export HYPRLAND_INSTANCE_SIGNATURE=$(ls $XDG_RUNTIME_DIR/hypr/)
+hyprctl dispatch 'hl.dsp.exec_cmd("kitty")'
+pgrep -a kitty
+```
+
+Then go back with Ctrl+Alt+F1 (or F2). If kitty is running but you see no
+window, it is a graphics problem in the VM, not DotForge.
+
+**VMware: kitty opens and closes right away.** VMware's 3D driver breaks
+kitty (`Wayland: fatal display error: Broken pipe ... wl_surface.attach`).
+Let kitty draw without the graphics card: in `~/.config/hypr/hyprland.lua`
+change `local terminal = "kitty"` to
+`local terminal = "env LIBGL_ALWAYS_SOFTWARE=1 kitty"`, save, and press
+Super+Q again (Hyprland reloads its config by itself). (Hyprland 0.57
+and newer use a Lua config, `hyprland.lua`, so the old `hyprctl dispatch
+exec kitty` no longer works.)
 
 ### 7.6 Nothing to do
 
@@ -1080,5 +1106,118 @@ Everything is `[ok  ]`, and apply says `Nothing to do`.
 Tell me which steps worked and anything that looked wrong or confusing,
 for example a message you had to read twice. That's what Milestone 8
 (polish before the release) will fix.
+
+When you're done, revert the VM to `clean-baseline` again.
+
+## Milestone 8: adopting configs, help, and the release
+
+Revert `arch-test` to `clean-baseline`, log in as `arch`, then:
+
+```sh
+cd ~/dotforge
+git fetch && git checkout milestone-8-polish-and-release && git pull
+cargo build --release
+```
+
+### 8.1 Your existing config is adopted into the profile
+
+Make fastfetch write its own config first, like a user who already
+configured it:
+
+```sh
+sudo pacman -S --noconfirm fastfetch
+fastfetch --gen-config
+ls ~/.config/fastfetch/
+```
+
+You see `config.jsonc`. Now make a profile with fastfetch and Waybar, but
+**without** a `config/` folder of your own:
+
+```sh
+dotforge profile create vm --device virtual-machine
+cat >> ~/.config/dotforge/profiles/vm/profile.yml <<'YAML'
+applications:
+  utilities: [fastfetch]
+rice:
+  components:
+    taskbar: waybar
+YAML
+dotforge profile apply vm --dry-run
+```
+
+Under `Config files and assets` you see two lines:
+
+- for `~/.config/fastfetch`: `adopt: your folder moves into the profile and is linked back`
+- for `~/.config/waybar`: `new: starts from the default config /etc/xdg/waybar once it's installed ...` (Waybar isn't installed yet; its default config comes with it)
+
+Apply it:
+
+```sh
+dotforge profile apply vm --yes
+ls -l ~/.config/fastfetch ~/.config/waybar
+ls ~/.config/dotforge/profiles/vm/config/*
+```
+
+Both are links into the profile. `config/fastfetch/` has **your**
+`config.jsonc`, and `config/waybar/` has Waybar's default `config.jsonc`
+and `style.css`, ready to edit.
+
+### 8.2 `profile adopt`, and turning automatic adopting off
+
+```sh
+dotforge config edit
+```
+
+Set `adopt_configs: false`, save and close. Add kitty to the profile
+(`utilities: [fastfetch, kitty]`) and apply:
+
+```sh
+sed -i 's/utilities: \[fastfetch\]/utilities: [fastfetch, kitty]/' ~/.config/dotforge/profiles/vm/profile.yml
+dotforge profile apply vm --yes
+ls -l ~/.config/kitty
+```
+
+kitty is installed but its config isn't adopted (`ls` says no such file).
+Now collect it by hand:
+
+```sh
+dotforge profile adopt vm
+```
+
+The plan has no installs. fastfetch and Waybar say `already linked`, and
+kitty says `new: an empty folder; kitty writes its config there on first
+start`. Type `y`, and
+`~/.config/kitty` is now a link into the profile. Set `adopt_configs` back
+to `true` with `dotforge config edit`.
+
+### 8.3 Removing an app keeps its config working
+
+```sh
+sed -i 's/utilities: \[fastfetch, kitty\]/utilities: [kitty]/' ~/.config/dotforge/profiles/vm/profile.yml
+dotforge profile apply vm
+```
+
+The plan says `~/.config/fastfetch: no longer in the profile; the link is
+replaced by a copy of the files`. Type `y`, then press Enter (keep) when
+asked about fastfetch. `ls -l ~/.config/fastfetch` now shows a normal
+folder (no `->` arrow), and `fastfetch` still uses your config.
+
+### 8.4 Help and `--verbose`
+
+```sh
+dotforge --help
+dotforge -v system show
+```
+
+`--help` ends with a short "Get started" and a link to the docs. `-v`
+prints `[verbose]` lines first: the folders DotForge uses and what it
+detected (`system: Arch Linux (family arch), ... AUR helper paru, ...`).
+
+### 8.5 Read the new guides
+
+Open the repository on GitHub (switch to the
+`milestone-8-polish-and-release` branch) and read `README.md` and
+`docs/quick-start.md` as if you were new to DotForge. Anything unclear is
+worth fixing before the release.
 
 When you're done, revert the VM to `clean-baseline` again.

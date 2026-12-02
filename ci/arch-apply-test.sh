@@ -13,6 +13,11 @@ echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
 
 as_tester() { sudo -u tester -H env USER=tester "$@"; }
 
+# This script tests plain linking and backups, so automatic config adopting
+# (tested in ci/arch-workflow-test.sh) is turned off.
+as_tester mkdir -p /home/tester/.config/dotforge
+echo 'adopt_configs: false' | as_tester tee /home/tester/.config/dotforge/config.yml > /dev/null
+
 profile_with() {
   as_tester mkdir -p /home/tester/.config/dotforge/profiles/ci
   as_tester tee /home/tester/.config/dotforge/profiles/ci/profile.yml > /dev/null <<YAML

@@ -65,6 +65,20 @@ pub enum ProfileCommands {
     profile: String,
   },
 
+  /// Collect the configs of the profile's apps into the profile (installs nothing)
+  Adopt {
+    /// A profile name, or a path to a profile folder or profile.yml
+    profile: String,
+
+    /// Only show what would be done; change nothing
+    #[arg(long)]
+    dry_run: bool,
+
+    /// Don't ask first
+    #[arg(long, short = 'y')]
+    yes: bool,
+  },
+
   /// Make this machine match a profile: shows a plan, asks, then installs
   Apply {
     /// A profile name, or a path to a profile folder or profile.yml
@@ -111,7 +125,27 @@ pub fn handle(command: ProfileCommands) -> Result<Report, AppError> {
       profile,
       dry_run,
       yes,
-    } => crate::cli::apply::apply(&profile, crate::cli::apply::Options { dry_run, yes }),
+    } => crate::cli::apply::apply(
+      &profile,
+      crate::cli::apply::Options {
+        dry_run,
+        yes,
+        configs_only: false,
+      },
+    ),
+
+    ProfileCommands::Adopt {
+      profile,
+      dry_run,
+      yes,
+    } => crate::cli::apply::apply(
+      &profile,
+      crate::cli::apply::Options {
+        dry_run,
+        yes,
+        configs_only: true,
+      },
+    ),
   }
 }
 

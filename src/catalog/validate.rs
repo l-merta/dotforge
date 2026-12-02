@@ -257,6 +257,14 @@ fn check_configuration(r: &mut Report) {
         format!("'{directory}' must be a full path starting with '~/' or '/'"),
       );
     }
+    if let Some(defaults) = &configuration.defaults
+      && !defaults.starts_with('/')
+    {
+      r.error(
+        Some("configuration.defaults"),
+        format!("'{defaults}' must be a full path starting with '/'"),
+      );
+    }
   }
 }
 

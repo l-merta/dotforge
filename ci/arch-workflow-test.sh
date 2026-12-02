@@ -82,6 +82,13 @@ id -nG tester | grep -qw docker
 # No running systemd in a container: docker.service is enabled (it would
 # start on the next boot) but not started.
 [ -e /etc/systemd/system/multi-user.target.wants/docker.service ]
+# Configs were adopted: Hyprland and Waybar start from the defaults their
+# packages ship, kitty (no shipped default) gets an empty folder.
+[ "$(readlink /home/tester/.config/hypr)" = "$P/desk/config/hyprland" ]
+[ -f $P/desk/config/hyprland/hyprland.lua ]
+[ "$(readlink /home/tester/.config/waybar)" = "$P/desk/config/waybar" ]
+ls $P/desk/config/waybar/ | grep -q config
+[ -d $P/desk/config/kitty ]
 # Empty folders from 'profile create' are not linked.
 [ ! -e /home/tester/.local/share/fonts/dotforge ]
 

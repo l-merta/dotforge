@@ -7,6 +7,63 @@ places apps look for them point back at the profile. Edit
 `~/.config/kitty/kitty.conf` and you are editing the file in your profile.
 The profile folder is the one place that holds your whole setup.
 
+**You don't have to fill `config/` yourself.** For every app in the
+profile whose config folder the catalog knows, `apply` collects the config
+for you (see [Adopting configs](#adopting-configs)). You only put files in
+`config/` by hand when you want to bring a config from somewhere else.
+
+## Adopting configs
+
+When an app in the profile has no `config/<id>/` in the profile yet,
+`apply` **adopts** its config. The plan shows each one first:
+
+| What is on your machine | What DotForge does | The plan says |
+|---|---|---|
+| Your own config, for example `~/.config/kitty/` | Moves it into the profile as `config/kitty/` and links it back. Nothing about your settings changes; they just live in the profile now. | `adopt: your folder moves into the profile and is linked back` |
+| Nothing yet, and the package ships a default config (Hyprland, Sway, Waybar, Dunst, foot, SwayNC) | Copies the default into `config/<id>/` and links it, so you start from the default and edit it in the profile. | `new: starts from the default config /usr/share/hypr/hyprland.lua` |
+| Nothing yet, and no default | Makes an empty `config/<id>/` and links it. When the app creates its config on first start, the file lands in the profile. | `new: an empty folder; kitty writes its config there on first start` |
+| A link made by something else (for example GNU Stow) | Leaves it alone. | `left alone: it's a link to ...` |
+
+Only apps the catalog knows a config folder for are adopted (`dotforge
+catalog show <id>` shows `Configuration:`). For everything else, use
+`config/home/`.
+
+### `dotforge profile adopt`
+
+```sh
+dotforge profile adopt desktop --dry-run   # what would be adopted
+dotforge profile adopt desktop             # adopt now (asks first)
+```
+
+Does only the adopting and linking: it installs nothing and runs no setup
+steps or scripts. Use it when:
+
+- an app put its config back as a normal folder (some apps replace their
+  config instead of editing it);
+- you turned automatic adopting off (below) and want to collect configs
+  now.
+
+### Turning it off
+
+In `~/.config/dotforge/config.yml` (`dotforge config edit`):
+
+```yaml
+adopt_configs: false
+```
+
+Then `apply` only links what the profile already has in `config/`.
+`profile adopt` still works when you run it.
+
+### Keeping your setup in git
+
+After an apply, the profile folder holds every config and asset of your
+setup, so it is a good thing to keep in git:
+
+```sh
+cd ~/.config/dotforge/profiles/desktop
+git init && git add . && git commit -m "My desktop"
+```
+
 ## Where things go
 
 ```
@@ -81,9 +138,12 @@ mv ~/.local/state/dotforge/backups/20261125-201001/.config/kitty ~/.config/kitty
 - A link that already points at the profile is left alone (`already
   linked`), so applying twice does nothing the second time.
 - If you remove a config folder or file from the profile, the next apply
-  removes the link it made. Only the link is removed; your file stays in
-  the profile folder. DotForge only removes links that still point at the
-  profile: if you replaced one with your own file, it is left alone.
+  removes the link it made.
+- If you remove an **app** from the profile, its config link is replaced
+  by a **copy** of the files, so the app keeps working if you keep it
+  installed. The originals stay in the profile folder.
+- DotForge only touches links that still point at the profile: if you
+  replaced one with your own file, it is left alone.
 
 ## Conflicts
 

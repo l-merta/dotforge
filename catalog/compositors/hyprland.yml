@@ -16,6 +16,7 @@ capabilities: [compositor, window-management, keybindings, workspaces, animation
 
 configuration:
   directory: ~/.config/hypr
+  defaults: /usr/share/hypr/hyprland.lua
 
 integration:
   themes: true

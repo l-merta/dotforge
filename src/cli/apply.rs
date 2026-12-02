@@ -24,6 +24,8 @@ use crate::validation::{Severity, count, render_issues};
 pub struct Options {
   pub dry_run: bool,
   pub yes: bool,
+  /// `profile adopt`: only collect and link configs; install nothing.
+  pub configs_only: bool,
 }
 
 #[derive(Serialize)]
@@ -49,13 +51,14 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
   let mut issues = validate::validate(&profile, &catalog);
   issues.extend(validate::validate_scripts(&profile, &profile_dir));
   let home = paths::home_dir()?;
-  let (wanted_links, link_issues) = links::collect(
-    &profile_dir,
-    &links::profile_ids(&profile, &catalog),
-    &catalog,
-    &home,
-  );
+  let ids = links::profile_ids(&profile, &catalog);
+  let (mut wanted_links, link_issues) = links::collect(&profile_dir, &ids, &catalog, &home);
   issues.extend(link_issues);
+  // `profile adopt` always adopts; `apply` does unless the setting is off.
+  if options.configs_only || crate::settings::load()?.adopt_configs() {
+    let adopt = links::adoptions(&profile_dir, &ids, &catalog, &home, &wanted_links);
+    wanted_links.extend(adopt);
+  }
   let errors = count(&issues, Severity::Error);
   if errors > 0 {
     return Err(AppError::Invalid {
@@ -94,12 +97,28 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
 
   let state_dir = paths::state_dir()?;
   let mut saved = state::load(&state_dir)?;
+  crate::verbose::note(format!(
+    "state: {} ({} profile(s) remembered); profile key {file_key}",
+    state::state_file(&state_dir).display(),
+    saved.profiles.len()
+  ));
   let previous = saved.profiles.get(&file_key);
   let mut plan = plan::build(&comparison, &host, &ctx, previous);
   plan::add_scripts(&mut plan, &profile_dir, &profile.scripts, previous);
   let backup_dir = state_dir.join("backups").join(log::file_stamp());
   (plan.links, plan.unlinks) = links::plan(wanted_links, &home, &backup_dir, previous);
   plan.home = home.display().to_string();
+  if options.configs_only {
+    // `profile adopt`: only the config links. Nothing is installed or
+    // removed, no setup steps or scripts run.
+    plan.install = None;
+    plan.aur = None;
+    plan.setup.clear();
+    plan.dropped.clear();
+    plan.scripts.clear();
+    plan.already_installed.clear();
+    plan.notes.clear();
+  }
 
   // pacman can't run while another pacman holds its lock. A lock left
   // behind by an interrupted pacman looks the same, so explain both.
@@ -186,6 +205,8 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
 
   let mut runner = RealRunner::new(&state_dir, true);
   let profile_state = saved.profiles.entry(file_key).or_default();
+  // `profile adopt` must not mark apps as managed: they weren't installed.
+  let managed_before = profile_state.entries.clone();
   let report = engine::execute(
     &plan,
     &comparison,
@@ -195,6 +216,9 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
     &ctx,
     profile_state,
   );
+  if options.configs_only {
+    profile_state.entries = managed_before;
+  }
   state::save(&state_dir, &saved)?;
 
   let nothing = plan.is_empty();
@@ -309,6 +333,24 @@ impl Render for Plan {
             "link; {found} is there now and will be moved to {}",
             links::tilde(std::path::Path::new(backup), home)
           ),
+          TargetState::Adopt { found } => {
+            format!("adopt: {found} moves into the profile and is linked back")
+          }
+          TargetState::Start {
+            defaults: Some(defaults),
+          } if std::path::Path::new(defaults).exists() => {
+            format!("new: starts from the default config {defaults}")
+          }
+          TargetState::Start {
+            defaults: Some(defaults),
+          } => format!(
+            "new: starts from the default config {defaults} once it's installed (an empty folder if the package doesn't have it)"
+          ),
+          TargetState::Start { defaults: None } => format!(
+            "new: an empty folder; {} writes its config there on first start",
+            step.link.label
+          ),
+          TargetState::Skip { reason } => format!("left alone: {reason}"),
         };
         let target = links::tilde(&step.link.target, home);
         let source = step
@@ -326,8 +368,13 @@ impl Render for Plan {
         text.push_str(&format!("    - {name}{target} -> {source}: {what}\n"));
       }
       for step in &self.unlinks {
+        let what = if step.keeps_a_copy() {
+          "no longer in the profile; the link is replaced by a copy of the files"
+        } else {
+          "no longer in the profile; the link will be removed"
+        };
         text.push_str(&format!(
-          "    - {}: no longer in the profile; the link will be removed\n",
+          "    - {}: {what}\n",
           links::tilde(&step.target, home)
         ));
       }
