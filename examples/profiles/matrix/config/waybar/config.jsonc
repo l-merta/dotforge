@@ -22,7 +22,7 @@
 
   "niri/workspaces": {
     "format": "{icon}",
-    "format-icons": { "active": "[{index}]", "default": " {index} " }
+    "format-icons": { "active": "[{index}]", "default": "{index}" }
   },
 
   "niri/window": {

@@ -1,5 +1,6 @@
 /* Frost power menu (Super+Escape): a row of five tiles, icon above label. */
 configuration { show-icons: false; font: "Inter 10"; }
+/* Tiles show a Nerd Font icon (big) and the label under it. */
 
 @import "colors.rasi"
 
@@ -31,10 +32,16 @@ element {
   background-color: @surface-container;
   cursor: pointer;
 }
+/* Every row state, so rofi's built-in light theme never shows through. */
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+  background-color: @surface-container; text-color: @on-surface;
+}
+element normal.urgent, element alternate.urgent { background-color: transparent; text-color: @primary; }
+element selected.active, element selected.urgent { background-color: @primary; text-color: @on-primary; }
 element selected.normal { background-color: @primary; text-color: @on-primary; }
 element-text {
   horizontal-align: 0.5;
   vertical-align: 0.5;
   text-color: inherit;
-  font: "JetBrainsMono Nerd Font 10";
+  font: "JetBrainsMono Nerd Font 11";
 }

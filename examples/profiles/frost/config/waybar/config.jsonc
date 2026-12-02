@@ -14,7 +14,7 @@
   "modules-right": ["tray", "hyprland/language", "pulseaudio", "network", "cpu", "memory", "battery", "custom/notifications", "custom/power"],
 
   "custom/logo": {
-    "format": "",
+    "format": "",
     "tooltip-format": "Apps (Super+Space)",
     "on-click": "rofi -show drun",
     "on-click-right": "rice-wallpicker"
@@ -22,7 +22,7 @@
 
   "hyprland/workspaces": {
     "format": "{icon}",
-    "format-icons": { "active": "", "default": "", "empty": "" },
+    "format-icons": { "active": "", "default": "", "empty": "" },
     "persistent-workspaces": { "*": 5 },
     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
@@ -31,8 +31,8 @@
   "mpris": {
     "format": "{player_icon}  {title} · {artist}",
     "format-paused": "{status_icon}  {title} · {artist}",
-    "player-icons": { "default": "", "spotify": "" },
-    "status-icons": { "paused": "" },
+    "player-icons": { "default": "", "spotify": "" },
+    "status-icons": { "paused": "" },
     "max-length": 42,
     "on-click": "playerctl play-pause",
     "on-scroll-up": "playerctl next",
@@ -54,41 +54,42 @@
 
   "tray": { "icon-size": 16, "spacing": 8 },
 
-  "hyprland/language": { "format": " {short}" },
+  "hyprland/language": { "format": "  {short}" },
 
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": " muted",
-    "format-icons": { "default": ["", "", ""] },
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰖁  muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
   "network": {
-    "format-wifi": " {essid}",
-    "format-ethernet": "󰈀 wired",
-    "format-disconnected": "󰖪 offline",
-    "tooltip-format": "{ifname} · {ipaddr}"
+    "format-wifi": "󰖩  {essid}",
+    "format-ethernet": "󰈀  wired",
+    "format-disconnected": "󰖪  offline",
+    "tooltip-format": "{ifname} · {ipaddr}",
+    "on-click": "nm-connection-editor"
   },
 
-  "cpu": { "format": " {usage}%", "interval": 3 },
-  "memory": { "format": " {percentage}%", "interval": 5 },
+  "cpu": { "format": "󰻠  {usage}%", "interval": 3 },
+  "memory": { "format": "󰍛  {percentage}%", "interval": 5 },
 
   "battery": {
     "states": { "warning": 25, "critical": 12 },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-icons": ["", "", "", "", ""]
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
   },
 
   "custom/notifications": {
     "tooltip": false,
     "format": "{icon}",
     "format-icons": {
-      "notification": "<span foreground='#ffb4ab'><sup></sup></span>",
-      "none": "",
-      "dnd-notification": "<span foreground='#ffb4ab'><sup></sup></span>",
-      "dnd-none": ""
+      "notification": "󱅫",
+      "none": "󰂚",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛"
     },
     "return-type": "json",
     "exec": "swaync-client -swb",
@@ -98,7 +99,7 @@
   },
 
   "custom/power": {
-    "format": "⏻",
+    "format": "󰐥",
     "tooltip-format": "Power menu (Super+Escape)",
     "on-click": "rice-power"
   }

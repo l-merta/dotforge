@@ -212,9 +212,14 @@ hl.window_rule({ name = "glass-terminal", match = { class = "^(kitty|rice-card)$
 -- Small tools open as centered floating windows.
 hl.window_rule({
     name  = "float-tools",
-    match = { class = "^(pavucontrol|org.pulseaudio.pavucontrol|waypaper|nwg-look|blueman-manager|nm-connection-editor|imv|swappy)$" },
+    match = { class = "^(pavucontrol|org.pulseaudio.pavucontrol|waypaper|nwg-look|blueman-manager|nm-connection-editor|imv|swappy|qt6ct|xdg-desktop-portal-gtk|hyprpolkitagent)$" },
     float = true, center = true, size = { "monitor_w * 0.5", "monitor_h * 0.55" },
 })
+-- File pickers and other dialogs open centered and floating.
+hl.window_rule({ name = "dialogs", match = { title = "^(Open File|Save File|Open Folder|Select a File|Choose Files|File Operation Progress|Confirm to replace files)(.*)$" }, float = true, center = true })
+-- Spotify gets a sensible size on its own workspace look.
+hl.window_rule({ name = "spotify", match = { class = "^[Ss]potify$" }, opacity = "0.97 override 0.92 override" })
+
 -- The eye-candy dashboard cards (rice-dashboard) float where it puts them.
 hl.window_rule({ name = "cards", match = { class = "^rice-card$" }, float = true })
 

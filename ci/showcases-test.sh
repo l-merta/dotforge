@@ -42,6 +42,23 @@ for path in glob.glob("examples/profiles/*/config/**/*.toml", recursive=True):
     print("ok", path)
 PY
 
+echo "== No lost icons (a Nerd Font icon saved as an empty string)"
+python3 - <<'PY'
+import glob, re, sys
+bad = []
+for path in glob.glob("examples/profiles/*/config/**/*", recursive=True):
+    if not path.endswith((".json", ".jsonc", ".rasi")):
+        continue
+    for n, line in enumerate(open(path, encoding="utf-8"), 1):
+        # "format": "" / "active": "" / "format": " {x}" / display-drun: "";
+        if re.search(r'"(format[a-z-]*|active|default|empty|paused|none|notification|dnd-[a-z]+|label|key)"\s*:\s*"(\s[^"]*)?"', line) \
+           or re.search(r'display-[a-z]+:\s*""', line):
+            bad.append(f"{path}:{n}: {line.strip()}")
+for b in bad:
+    print("lost icon?", b)
+sys.exit(1 if bad else 0)
+PY
+
 echo "== Hyprland Lua configs compile"
 for file in examples/profiles/*/config/hyprland/*.lua; do
   luac -p "$file" && echo "ok $file"

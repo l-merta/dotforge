@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Starts Spotify. The first start downloads Spotify itself (about 180 MB)
+# and shows nothing for a minute, so say so.
+if [ ! -d "$HOME/.local/share/spotify-launcher/install" ]; then
+  notify-send -a Spotify -i spotify-launcher "Getting Spotify ready" \
+    "The first start downloads Spotify (about a minute). It opens by itself."
+fi
+exec spotify-launcher "$@"

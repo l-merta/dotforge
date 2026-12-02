@@ -18,7 +18,7 @@ window#waybar {
 
 #custom-prompt { color: @bg; background: @accent; padding: 0 10px; font-weight: 800; border-radius: 5px 0 0 5px; }
 
-#workspaces button { color: @dim; padding: 0 2px; background: transparent; }
+#workspaces button { color: @dim; padding: 0 6px; background: transparent; }
 #workspaces button.active { color: @accent; font-weight: 800; }
 #workspaces button:hover { color: @fg; background: alpha(@accent, 0.1); }
 
