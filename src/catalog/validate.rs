@@ -302,6 +302,38 @@ fn check_setup(r: &mut Report) {
           );
         }
       }
+      SetupAction::SetLoginTheme {
+        theme,
+        background_key,
+        background,
+        settings,
+      } => {
+        if let Some(key) = background_key
+          && (key.is_empty() || !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
+        {
+          r.error(
+            Some(&field),
+            format!("'{key}' should be a setting name like 'Background'"),
+          );
+        }
+        let valid = !theme.is_empty()
+          && theme
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c))
+          && !theme.starts_with('.');
+        if !valid {
+          r.error(
+            Some(&field),
+            format!("'{theme}' should be the theme's folder name in /usr/share/sddm/themes"),
+          );
+        }
+        if background.is_some() || !settings.is_empty() {
+          r.error(
+            Some(&field),
+            "a background and settings come from the profile (rice.login_screen), not the catalog",
+          );
+        }
+      }
     }
 
     if seen.contains(action) {

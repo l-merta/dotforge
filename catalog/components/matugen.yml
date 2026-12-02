@@ -1,0 +1,16 @@
+id: matugen
+name: matugen
+description: Makes a Material You color scheme from your wallpaper and writes it into your app configs
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [matugen-bin]
+
+capabilities: [colors, theme]
+
+configuration:
+  directory: ~/.config/matugen

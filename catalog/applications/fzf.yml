@@ -1,0 +1,10 @@
+id: fzf
+name: fzf
+description: Fuzzy finder for the command line
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [fzf]

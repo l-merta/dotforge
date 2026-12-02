@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# The eye-candy dashboard: floating terminal "cards" with a system fetch,
+# a big clock, music bars, falling code and pipes, on an empty workspace.
+# Press Super+D again to close them.
+if pgrep -f 'kitty --class rice-card' >/dev/null; then
+  pkill -f 'kitty --class rice-card'
+  exit 0
+fi
+hyprctl dispatch 'hl.dsp.focus({ workspace = "empty" })' >/dev/null
+
+card() { # card <x%> <y%> <w%> <h%> <command...>
+  local x=$1 y=$2 w=$3 h=$4; shift 4
+  hyprctl dispatch "hl.dsp.exec_cmd(\"rice-term --class rice-card -e $*\", { float = true, move = \"monitor_w*$x monitor_h*$y\", size = \"monitor_w*$w monitor_h*$h\" })" >/dev/null
+  sleep 0.15
+}
+
+card 0.03 0.07 0.45 0.42 sh -c "'fastfetch; exec \$SHELL'"
+card 0.52 0.07 0.45 0.24 tty-clock -c -C 4 -s -B
+card 0.52 0.34 0.45 0.30 cava
+card 0.03 0.53 0.30 0.42 cmatrix -b -C cyan
+card 0.36 0.68 0.61 0.27 pipes.sh -t 1 -r 4000

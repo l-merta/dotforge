@@ -1,0 +1,11 @@
+id: dolphin
+name: Dolphin
+description: KDE's file manager
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [dolphin]

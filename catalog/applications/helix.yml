@@ -1,0 +1,13 @@
+id: helix
+name: Helix
+description: Modal text editor with batteries included
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [helix]
+
+configuration:
+  directory: ~/.config/helix

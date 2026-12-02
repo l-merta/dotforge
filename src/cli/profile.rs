@@ -264,6 +264,7 @@ impl Render for ShownProfile {
     for (slot, id) in p.rice.components.all() {
       line(&mut text, slot, id.clone());
     }
+    line(&mut text, "extras", list(&p.rice.extras));
 
     text
   }

@@ -1,0 +1,13 @@
+id: cava
+name: cava
+description: Audio visualizer bars for the terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [cava]
+
+configuration:
+  directory: ~/.config/cava

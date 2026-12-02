@@ -1,0 +1,10 @@
+id: cbonsai
+name: cbonsai
+description: Grows a bonsai tree in your terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [cbonsai]

@@ -1,0 +1,13 @@
+id: spicetify
+name: Spicetify
+description: Themes and extensions for the Spotify app
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [spicetify-cli]
+
+configuration:
+  directory: ~/.config/spicetify

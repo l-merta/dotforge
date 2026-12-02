@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Power menu in the launcher (Super+Escape).
+choice=$(printf '%s\n' "  lock" "󰍃  log out" "󰤄  sleep" "  restart" "⏻  shut down" \
+  | fuzzel --dmenu --prompt 'power> ' --lines 5 --width 24)
+case "$choice" in
+  *lock)      swaylock ;;
+  *"log out") niri msg action quit --skip-confirmation ;;
+  *sleep)     systemctl suspend ;;
+  *restart)   systemctl reboot ;;
+  *"shut down") systemctl poweroff ;;
+esac

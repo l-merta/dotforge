@@ -1,0 +1,7 @@
+// niri colors. wallust rewrites this file when you change the wallpaper.
+layout {
+    focus-ring {
+        active-color "#3dff8a"
+        inactive-color "#0f2a1c"
+    }
+}

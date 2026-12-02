@@ -1,0 +1,16 @@
+id: walker
+name: Walker
+description: Fast, modern app launcher with plugins
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [walker-bin]
+
+capabilities: [launcher]
+
+configuration:
+  directory: ~/.config/walker

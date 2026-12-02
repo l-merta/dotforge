@@ -1,0 +1,11 @@
+id: nautilus
+name: Files (Nautilus)
+description: GNOME's file manager
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [nautilus]

@@ -1796,6 +1796,76 @@ fn a_default_config_installed_in_the_same_apply_is_used() {
 }
 
 #[test]
+fn a_login_screen_theme_gets_the_profiles_background() {
+  let env = ApplyEnv::new(&[]);
+  // The theme package ships its folder, with a settings file named in metadata.desktop.
+  let shipped = env
+    .system
+    .path()
+    .join("ships/moon-theme/usr/share/sddm/themes/moon");
+  fs::create_dir_all(shipped.join("Themes")).unwrap();
+  fs::write(
+    shipped.join("metadata.desktop"),
+    "[SddmGreeterTheme]\nConfigFile=Themes/moon.conf\n",
+  )
+  .unwrap();
+  let catalog = env.config.path().join("catalog/components");
+  fs::create_dir_all(&catalog).unwrap();
+  fs::write(
+    catalog.join("moon.yml"),
+    "id: moon\nname: Moon\ndescription: Login theme\ncategory: component\nplatforms: [linux]\ncapabilities: [theme]\ninstallation:\n  arch:\n    packages: [moon-theme]\nsetup:\n  - action: set_login_theme\n    theme: moon\n",
+  )
+  .unwrap();
+  let dir = env.profile_with_files(&[("assets/wallpapers/night.jpg", "JPEG")]);
+  let yml = dir.join("profile.yml");
+  let text = fs::read_to_string(&yml).unwrap();
+  fs::write(
+    &yml,
+    text.replace("applications:\n  terminal: kitty\n", "")
+      + "rice:\n  components:\n    display_manager: sddm\n  login_screen:\n    theme: moon\n    background: assets/wallpapers/night.jpg\n    settings:\n      AccentColor: \"#8fb4ff\"\n",
+  )
+  .unwrap();
+
+  let output = env.run(&["profile", "apply", "box", "--dry-run"], "");
+  let stdout = String::from_utf8_lossy(&output.stdout);
+  assert!(
+    stdout.contains("use the login screen theme moon with the background night.jpg"),
+    "{stdout}"
+  );
+
+  let output = env.run(&["profile", "apply", "box", "--yes"], "");
+  assert_eq!(
+    output.status.code(),
+    Some(0),
+    "{}",
+    String::from_utf8_lossy(&output.stdout)
+  );
+  let root = env.system.path();
+  assert!(
+    fs::read_to_string(root.join("etc/sddm.conf.d/50-dotforge.conf"))
+      .unwrap()
+      .contains("Current=moon")
+  );
+  let user =
+    fs::read_to_string(root.join("usr/share/sddm/themes/moon/Themes/moon.conf.user")).unwrap();
+  assert!(
+    user.contains("Background=\"/usr/local/share/dotforge/login/night.jpg\""),
+    "{user}"
+  );
+  assert!(user.contains("AccentColor=\"#8fb4ff\""), "{user}");
+  assert_eq!(
+    fs::read_to_string(root.join("usr/local/share/dotforge/login/night.jpg")).unwrap(),
+    "JPEG"
+  );
+
+  // Applying again finds it done. (The fake systemctl always says sddm is
+  // disabled, so only the theme step is checked here.)
+  let output = env.run(&["profile", "apply", "box", "--yes"], "");
+  let stdout = String::from_utf8_lossy(&output.stdout);
+  assert!(!stdout.contains("login screen theme"), "{stdout}");
+}
+
+#[test]
 fn adopting_can_be_turned_off_in_the_settings() {
   let env = ApplyEnv::new(&["kitty"]);
   fs::write(

@@ -1,0 +1,16 @@
+id: hyprpanel
+name: HyprPanel
+description: All-in-one bar and panel for Hyprland with notifications and a settings dialog
+category: shell
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [ags-hyprpanel-git]
+
+capabilities: [panel, notifications, wallpaper, theme]
+
+configuration:
+  directory: ~/.config/hyprpanel

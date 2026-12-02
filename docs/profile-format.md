@@ -95,6 +95,7 @@ applications:
   productivity: []
   utilities: []
   development: [git]
+  media: [spotify, sptlrx]
   system: [zsh]
 
 rice:
@@ -106,7 +107,21 @@ rice:
     status: waybar
     launcher: rofi
     notifications: dunst
+    lockscreen: hyprlock
+    wallpaper: awww
+    idle: hypridle
+    logout: wlogout
+  extras: [matugen, cliphist, jetbrains-mono-nerd]
+  login_screen:
+    theme: sddm-astronaut
+    background: assets/wallpapers/night.jpg
+    settings:
+      HeaderText: "Welcome back"
 ```
+
+For complete, working examples see the showcase desktops in
+[`examples/profiles/`](../examples/profiles/) and
+[showcases.md](showcases.md).
 
 ## Fields
 
@@ -127,12 +142,39 @@ reported instead of being silently ignored.
 | `system.graphics.api` | no | List, for example `[vulkan]`. Not checked yet. |
 | `system.hardware.drivers` | no | List, for example `[nvidia]`. Not checked yet. |
 | `applications.terminal` | no | One catalog ID of category `application`. |
-| `applications.gaming`, `social`, `productivity`, `utilities`, `development`, `system` | no | Lists of catalog IDs of category `application`. The groups are only for your own overview. |
+| `applications.gaming`, `social`, `productivity`, `utilities`, `development`, `media`, `system` | no | Lists of catalog IDs of category `application`. The groups are only for your own overview. |
 | `rice.desktop` | no | Catalog ID of category `desktop`. |
 | `rice.compositor` | no | Catalog ID of category `compositor`. |
 | `rice.shell` | no | Catalog ID of category `shell`. |
-| `rice.components.taskbar`, `status`, `launcher`, `notifications`, `display_manager` (login screen), `lockscreen` | no | Catalog ID of category `component` or `shell` (a desktop shell can provide these itself). |
+| `rice.components.taskbar`, `status`, `launcher`, `notifications`, `display_manager` (login screen), `lockscreen`, `wallpaper` (what draws the wallpaper), `idle` (locks the screen when you're away), `logout` (power menu) | no | Catalog ID of category `component` or `shell` (a desktop shell can provide these itself). |
+| `rice.extras` | no | List of other components the rice needs that don't fill a slot: color tools (`matugen`, `wallust`), a wallpaper picker (`waypaper`), fonts, icon and cursor themes, clipboard and screenshot tools. Catalog IDs of category `component`. |
+| `rice.login_screen` | no | The login screen's look. See [Login screen](#login-screen). |
 | `scripts` | no | List of your own scripts, relative to the profile folder, for example `[scripts/tweaks.sh]`. An escape hatch: see [Custom scripts](apply.md#custom-scripts). |
+
+## Login screen
+
+```yaml
+rice:
+  components:
+    display_manager: sddm
+  login_screen:
+    theme: sddm-astronaut              # a catalog entry with a set_login_theme step
+    background: assets/wallpapers/night.jpg   # optional, a picture in the profile
+    settings:                          # optional, the theme's own settings
+      HeaderText: "Welcome back"
+      FormPosition: left
+```
+
+`apply` installs the theme, copies the background to
+`/usr/local/share/dotforge/login/`, writes the settings into the theme's
+`.user` settings file (so the theme's own files stay untouched) and selects
+the theme in `/etc/sddm.conf.d/50-dotforge.conf`. You see it the next time
+the login screen shows. Which settings a theme has is up to the theme;
+look at its `theme.conf` in `/usr/share/sddm/themes/<theme>/`.
+
+`validate` checks that the theme is a catalog entry with a
+`set_login_theme` step, that the background exists inside the profile, and
+warns when the display manager isn't `sddm`.
 
 ## What `validate` checks
 

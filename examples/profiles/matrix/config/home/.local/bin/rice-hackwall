@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# The "hack wall": opens a new workspace full of eye candy, side by side
+# (fastfetch, cmatrix, a clock, cava and pipes). Scroll through it with
+# Super+Left/Right. Run it again to close all of it.
+term=("$HOME/.local/bin/rice-term" --class rice-card)
+if pgrep -f -- "--class rice-card" >/dev/null; then
+  pkill -f -- "--class rice-card"
+  exit 0
+fi
+niri msg action focus-workspace-down
+"${term[@]}" --hold sh -c 'fastfetch' &
+sleep 0.3
+"${term[@]}" sh -c 'cmatrix -ab -C green' &
+sleep 0.3
+"${term[@]}" sh -c 'tty-clock -c -C 2 -s -B' &
+sleep 0.3
+"${term[@]}" sh -c 'cava' &
+sleep 0.3
+"${term[@]}" sh -c 'pipes.sh -t 0 -c 2 -c 6 -r 0 -R' &
+wait

@@ -1,0 +1,132 @@
+# Paper: Noctalia settings. Only the settings that differ from Noctalia's
+# defaults are here. Changes you make in Noctalia's Settings window
+# (Super+comma) are saved separately in ~/.local/state/noctalia/settings.toml
+# and win over this file.
+
+[shell]
+corner_radius_scale = 1.6            # extra round: soft "paper card" look
+font_family         = "Noto Sans"
+
+[shell.animation]
+speed = 0.9
+
+[shell.shadow]
+direction = "down"
+alpha     = 0.25                     # soft shadows on a light desktop
+
+[shell.panel]
+transparency_mode        = "glass"   # see-through cards with blur behind them
+launcher_placement       = "floating"
+control_center_placement = "floating"
+wallpaper_placement      = "floating"
+session_placement        = "floating"
+clipboard_placement      = "floating"
+
+[shell.launcher]
+layout   = "full"
+width    = 820
+app_grid = true
+
+[shell.window_switcher]
+style = "carousel"
+
+# Wallpapers come from the profile (assets/wallpapers is linked here).
+[wallpaper]
+fill_mode           = "crop"
+transition          = ["disc", "honeycomb", "golden", "wipe"]
+transition_duration = 1400
+directory           = "~/.local/share/dotforge/wallpapers"
+
+[wallpaper.default]
+path = "~/.local/share/dotforge/wallpapers/paper-blush.jpg"
+
+# Light pastel colors made from the wallpaper.
+[theme]
+mode             = "light"
+source           = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+terminal_colors  = "standard"
+
+[theme.templates]
+enable_builtin_templates   = true
+enable_community_templates = false
+
+# Our own templates: Hyprland window borders and the kitty terminal.
+[theme.templates.user.hyprland]
+input_path  = "templates/hyprland-colors.lua"
+output_path = "$XDG_CONFIG_HOME/hypr/colors.lua"
+post_hook   = "hyprctl reload"
+
+[theme.templates.user.kitty]
+input_path  = "templates/kitty-colors.conf"
+output_path = "$XDG_CONFIG_HOME/kitty/colors.conf"
+post_hook   = "pkill -SIGUSR1 kitty"
+
+[notification]
+background_opacity = 0.9
+offset_x           = 18
+offset_y           = 12
+
+[osd]
+position           = "bottom_center"
+background_opacity = 0.9
+
+[lockscreen]
+enabled         = true
+blur_intensity  = 0.7
+tint_intensity  = 0.2
+transition      = ["disc"]
+
+[idle.behavior.lock]
+timeout = 300
+action  = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 600
+action  = "screen_off"
+enabled = true
+
+# The bar floats as one rounded card with each widget in its own pill.
+[bar.main]
+position           = "top"
+thickness          = 40
+background_opacity = 0.55
+compositor_blur    = true
+radius             = 20
+margin_ends        = 260
+margin_edge        = 12
+padding            = 10
+widget_spacing     = 6
+shadow             = true
+capsule            = true
+capsule_fill       = "surface_container"
+capsule_opacity    = 0.85
+
+start  = ["launcher", "workspaces", "media"]
+center = ["clock"]
+end    = ["tray", "notifications", "network", "volume", "battery", "wallpaper", "control-center", "session"]
+
+[widget.clock]
+format         = "{:%H:%M  ·  %a %d %b}"
+tooltip_format = "{:%A, %B %d, %Y}"
+font_weight    = 700
+
+# A dock at the bottom that grows icons under the mouse.
+[dock]
+enabled             = true
+position            = "bottom"
+icon_size           = 44
+background_opacity  = 0.55
+compositor_blur     = true
+radius              = 22
+margin_edge         = 12
+auto_hide           = false
+magnification       = true
+magnification_scale = 1.4
+show_dots           = true
+launcher_position   = "start"
+pinned              = ["kitty", "org.gnome.Nautilus", "spotify", "obsidian"]
+
+[control_center.media]
+show_visualizer = true

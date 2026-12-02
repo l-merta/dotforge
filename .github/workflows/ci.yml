@@ -57,3 +57,34 @@ jobs:
         run: cargo build --release
       - name: Build and install the AUR package
         run: bash ci/aur-package-test.sh
+
+  catalog-packages:
+    name: Catalog packages exist (Arch container)
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install build tools
+        run: pacman -Syu --noconfirm --needed base-devel rust git
+      - uses: actions/checkout@v4
+      - name: Build DotForge
+        run: cargo build --release
+      - name: Check every package name
+        run: bash ci/catalog-packages-test.sh
+
+  showcases:
+    name: Showcase desktops (Arch container)
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install build tools and the rice tools
+        run: |
+          pacman -Syu --noconfirm --needed base-devel rust git python lua niri noctalia
+          # matugen and wallust: from the repos if they're there, otherwise from crates.io.
+          pacman -S --noconfirm --needed matugen || cargo install --locked matugen
+          pacman -S --noconfirm --needed wallust || cargo install --locked wallust
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+      - name: Build DotForge
+        run: cargo build --release
+      - name: Check the showcase profiles
+        run: bash ci/showcases-test.sh

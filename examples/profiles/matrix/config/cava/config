@@ -1,0 +1,22 @@
+# Matrix audio visualizer. The colors come from themes/rice, which wallust
+# rewrites when you change the wallpaper.
+[general]
+framerate = 60
+bars = 0
+bar_width = 2
+bar_spacing = 1
+sleep_timer = 5
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = noncurses
+
+[color]
+theme = 'rice'
+
+[smoothing]
+monstercat = 1
+noise_reduction = 77

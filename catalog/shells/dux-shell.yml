@@ -1,0 +1,13 @@
+id: dux-shell
+name: Dux Modular Shell (formerly DankMaterialShell)
+description: "Material-style desktop shell for niri and Hyprland: bar, launcher, notifications, lock screen, wallpapers and dynamic colors"
+category: shell
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [dux-shell]
+
+capabilities: [panel, launcher, notifications, wallpaper, lockscreen, idle, theme, colors]

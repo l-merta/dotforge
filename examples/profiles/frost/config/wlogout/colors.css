@@ -1,0 +1,7 @@
+/* Notification colors. matugen rewrites this file when you change the wallpaper. */
+@define-color primary #9fc4ff;
+@define-color on_primary #00315d;
+@define-color surface #11131a;
+@define-color surface_container #1d2028;
+@define-color on_surface #e2e2e9;
+@define-color outline #8d9199;

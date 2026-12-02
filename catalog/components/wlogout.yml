@@ -1,0 +1,17 @@
+id: wlogout
+name: wlogout
+description: Full-screen logout menu with lock, logout, reboot and shutdown buttons
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [wlogout]
+
+capabilities: [logout]
+
+configuration:
+  directory: ~/.config/wlogout
+  defaults: /etc/wlogout

@@ -1,0 +1,13 @@
+id: lazygit
+name: lazygit
+description: Simple terminal UI for git
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [lazygit]
+
+configuration:
+  directory: ~/.config/lazygit

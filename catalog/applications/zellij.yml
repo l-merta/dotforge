@@ -1,0 +1,13 @@
+id: zellij
+name: Zellij
+description: Friendly terminal workspace with panes, tabs and layouts
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [zellij]
+
+configuration:
+  directory: ~/.config/zellij

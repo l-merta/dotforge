@@ -1,0 +1,18 @@
+# Notifications, colors made from your wallpaper by wallust.
+font=JetBrainsMono Nerd Font 11
+background-color={{background}}e6
+text-color={{foreground}}
+border-color={{color10}}
+progress-color=over {{color10}}55
+border-size=1
+border-radius=8
+padding=14
+margin=12
+width=380
+default-timeout=6000
+anchor=top-right
+format=<b>&gt; %s</b>\n%b
+
+[urgency=critical]
+border-color=#ff5f5f
+default-timeout=0

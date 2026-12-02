@@ -35,9 +35,15 @@ dotforge profile apply desktop
 
 - **Profiles:** create, edit, validate and compare them with your machine.
   Mistakes are caught early, with "did you mean" tips.
-- **A catalog of about 40 components and apps** (Hyprland, Sway, Niri,
-  GNOME, KDE Plasma, Waybar, kitty, Firefox, Steam, Docker, ...). You can
-  add your own entries.
+- **A catalog of about 160 components and apps:** compositors and shells
+  (Hyprland, niri, Sway, GNOME, KDE Plasma, Noctalia, ...), ricing tools
+  (Waybar, rofi, matugen, wallust, Waypaper, awww, hyprlock, wlogout, ...),
+  terminal eye candy (cmatrix, pipes.sh, cava, tty-clock, cbonsai, ...)
+  and everyday apps (Spotify, Discord, Obsidian, Steam, Docker, ...). You
+  can add your own entries.
+- **Three showcase desktops** you can apply as they are: Frost, Paper and
+  Matrix, with wallpapers, colors that follow the wallpaper and themed
+  login screens. See [showcases](docs/showcases.md).
 - **Safe installs:** a plan first, then one confirmation. Packages come
   from pacman and the AUR (through paru or yay), and setup steps cover
   services, groups and your login shell. Running it twice does nothing the
@@ -110,6 +116,7 @@ careful, but it really installs things.
 - [Profile format](docs/profile-format.md)
 - [Applying a profile](docs/apply.md)
 - [Config files and assets](docs/config-and-assets.md)
+- [Showcase desktops](docs/showcases.md)
 - [Catalog format](docs/catalog-format.md) and [adding a catalog entry](docs/adding-catalog-entries.md)
 - [System detection and profile status](docs/system-and-status.md)
 - [Command line conventions: `--json`, exit codes, settings, file locations](docs/cli.md)

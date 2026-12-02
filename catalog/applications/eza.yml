@@ -1,0 +1,10 @@
+id: eza
+name: eza
+description: Modern ls with colors and icons
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [eza]

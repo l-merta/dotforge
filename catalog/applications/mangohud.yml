@@ -1,0 +1,13 @@
+id: mangohud
+name: MangoHud
+description: FPS and hardware overlay for games
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [mangohud]
+
+configuration:
+  directory: ~/.config/MangoHud

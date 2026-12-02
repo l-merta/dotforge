@@ -1,0 +1,10 @@
+id: zoxide
+name: zoxide
+description: Smarter cd that remembers your folders
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [zoxide]

@@ -1,0 +1,10 @@
+id: pfetch
+name: pfetch
+description: Tiny, pretty system information tool
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [pfetch]

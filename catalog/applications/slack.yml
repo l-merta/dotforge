@@ -1,0 +1,11 @@
+id: slack
+name: Slack
+description: Team chat
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [slack-desktop]

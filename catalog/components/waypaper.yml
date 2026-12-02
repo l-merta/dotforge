@@ -1,0 +1,16 @@
+id: waypaper
+name: Waypaper
+description: Wallpaper picker with a window of thumbnails; works with awww (swww), hyprpaper, swaybg and mpvpaper
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [waypaper]
+
+capabilities: [wallpaper]
+
+configuration:
+  directory: ~/.config/waypaper

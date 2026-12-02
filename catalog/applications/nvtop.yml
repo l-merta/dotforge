@@ -1,0 +1,10 @@
+id: nvtop
+name: nvtop
+description: GPU usage monitor for the terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [nvtop]

@@ -1,0 +1,11 @@
+id: librewolf
+name: LibreWolf
+description: Firefox with privacy settings turned on
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [librewolf]

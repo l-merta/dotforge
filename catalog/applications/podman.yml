@@ -1,0 +1,10 @@
+id: podman
+name: Podman
+description: Runs containers without a background daemon
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [podman]

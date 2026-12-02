@@ -1,0 +1,13 @@
+id: ncspot
+name: ncspot
+description: Lightweight Spotify client for the terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [ncspot]
+
+configuration:
+  directory: ~/.config/ncspot

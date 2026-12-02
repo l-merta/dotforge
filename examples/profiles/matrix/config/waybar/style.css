@@ -1,0 +1,38 @@
+/* Matrix bar style. Colors come from colors.css (they follow the wallpaper). */
+@import "colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 12px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: alpha(@bg, 0.78);
+  border: 1px solid alpha(@accent, 0.35);
+  border-radius: 6px;
+  color: @fg;
+}
+
+#custom-prompt { color: @bg; background: @accent; padding: 0 10px; font-weight: 800; border-radius: 5px 0 0 5px; }
+
+#workspaces button { color: @dim; padding: 0 2px; background: transparent; }
+#workspaces button.active { color: @accent; font-weight: 800; }
+#workspaces button:hover { color: @fg; background: alpha(@accent, 0.1); }
+
+#window { color: alpha(@fg, 0.7); padding: 0 10px; }
+#mpris { color: @accent; }
+#mpris.paused { color: @dim; }
+
+#cpu, #memory, #pulseaudio, #network, #language, #battery, #clock, #tray {
+  padding: 0 10px;
+  border-left: 1px solid alpha(@accent, 0.25);
+}
+#clock { color: @bg; background: @accent; font-weight: 800; border-radius: 0 5px 5px 0; }
+#pulseaudio.muted, #network.disconnected { color: @dim; }
+#battery.critical { color: @alert; }
+
+tooltip { background: @bg; border: 1px solid @accent; }
+tooltip label { color: @fg; }

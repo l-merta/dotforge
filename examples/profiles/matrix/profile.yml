@@ -1,0 +1,45 @@
+# Matrix: a dark green "hacker" rice on niri, a scrolling window manager
+# (windows sit side by side on an endless strip you scroll through).
+# See README.md in this folder.
+format_version: 1
+name: Matrix
+description: "niri rice: scrolling windows, terminal-green hacker look, eye-candy wall, wallpapers with automatic colors (wallust)"
+
+device:
+  type: desktop
+  os:
+    family: arch
+    distribution: arch
+
+applications:
+  terminal: kitty
+  utilities: [fastfetch, btop, cava, cmatrix, pipes-sh, tty-clock, cbonsai, asciiquarium, yazi, neovim, lazygit]
+  media: [spotify, sptlrx, spotify-player, playerctl, mpv, imv]
+  system: [pavucontrol, brightnessctl]
+
+rice:
+  compositor: niri
+  components:
+    taskbar: waybar
+    launcher: fuzzel
+    notifications: mako
+    display_manager: sddm
+    lockscreen: swaylock
+    wallpaper: awww
+    idle: swayidle
+  extras: [waypaper, wallust, cliphist, jetbrains-mono-nerd, papirus-icons, bibata-cursor]
+  login_screen:
+    theme: where-is-my-sddm-theme
+    background: assets/wallpapers/matrix-rain.jpg
+    settings:
+      font: "JetBrainsMono Nerd Font"
+      passwordFontSize: "36"
+      passwordCursorColor: "#3dff8a"
+      passwordTextColor: "#3dff8a"
+      passwordCharacter: "▮"
+      passwordInputWidth: "0.4"
+      showSessionsByDefault: "true"
+      showUsersByDefault: "true"
+      usersFontSize: "22"
+      sessionsFontSize: "18"
+      helpFont: "JetBrainsMono Nerd Font"

@@ -1,0 +1,11 @@
+id: vesktop
+name: Vesktop
+description: "Discord app with Vencord: themes, plugins and better Wayland screen sharing"
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [vesktop-bin]

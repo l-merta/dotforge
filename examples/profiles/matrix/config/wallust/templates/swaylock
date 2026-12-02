@@ -1,0 +1,28 @@
+# Lock screen, colors made from your wallpaper by wallust.
+image=~/.cache/rice/current-wallpaper
+scaling=fill
+font=JetBrainsMono Nerd Font
+indicator-radius=110
+indicator-thickness=8
+show-failed-attempts
+ignore-empty-password
+color={{background | strip}}
+inside-color={{background | strip}}cc
+inside-clear-color={{background | strip}}cc
+inside-ver-color={{background | strip}}cc
+inside-wrong-color={{background | strip}}cc
+ring-color={{color8 | strip}}
+ring-clear-color={{foreground | strip}}
+ring-ver-color={{color10 | strip}}
+ring-wrong-color=ff5f5f
+key-hl-color={{color10 | strip}}
+bs-hl-color=ff5f5f
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+text-color={{foreground | strip}}
+text-clear-color={{foreground | strip}}
+text-ver-color={{color10 | strip}}
+text-wrong-color=ff5f5f

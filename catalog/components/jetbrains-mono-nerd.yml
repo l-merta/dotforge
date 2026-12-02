@@ -1,0 +1,13 @@
+id: jetbrains-mono-nerd
+name: JetBrains Mono Nerd Font
+description: Coding font with thousands of icons, used by most rices for bars and terminals
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [ttf-jetbrains-mono-nerd]
+
+capabilities: [theme]

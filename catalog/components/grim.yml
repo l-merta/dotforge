@@ -1,0 +1,13 @@
+id: grim
+name: grim + slurp
+description: Takes screenshots of the whole screen or an area you select
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [grim, slurp]
+
+capabilities: [screenshot]

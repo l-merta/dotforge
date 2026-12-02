@@ -1,0 +1,16 @@
+id: pywal16
+name: pywal16
+description: "The classic pywal: generates a color scheme from your wallpaper"
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [python-pywal16]
+
+capabilities: [colors, theme]
+
+configuration:
+  directory: ~/.config/wal

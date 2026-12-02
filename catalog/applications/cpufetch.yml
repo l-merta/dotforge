@@ -1,0 +1,10 @@
+id: cpufetch
+name: cpufetch
+description: Shows your CPU with a big logo
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [cpufetch]

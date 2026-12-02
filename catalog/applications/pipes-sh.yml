@@ -1,0 +1,10 @@
+id: pipes-sh
+name: pipes.sh
+description: Animated pipes growing across your terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    aur: [pipes.sh]

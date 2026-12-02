@@ -1,0 +1,10 @@
+id: rustup
+name: rustup
+description: Installs and updates Rust
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [rustup]

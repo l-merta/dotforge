@@ -1,0 +1,11 @@
+id: thunderbird
+name: Thunderbird
+description: Email client
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [thunderbird]

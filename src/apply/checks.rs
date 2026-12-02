@@ -30,6 +30,9 @@ pub struct Context {
   pub user: String,
   /// Is systemd running? (Not inside most containers.)
   pub systemd: bool,
+  /// A folder DotForge owns, where files for the system are prepared
+  /// before one `sudo cp` puts them in place (login screen themes).
+  pub stage: PathBuf,
 }
 
 /// The user DotForge runs as: `$USER`, or the answer of `id -un`.
@@ -62,7 +65,91 @@ pub fn check(action: &SetupAction, ctx: &Context) -> ActionState {
         ActionState::Needed
       }
     }
+    SetupAction::SetLoginTheme { theme, .. } => {
+      if !ctx.root.join(SDDM_THEMES).join(theme).is_dir() {
+        return ActionState::Needed; // installed in this run
+      }
+      match login_files(action, &ctx.root) {
+        Err(problem) => ActionState::Unknown(problem),
+        Ok(files) => {
+          let same = files
+            .iter()
+            .all(|(path, bytes)| fs::read(ctx.root.join(path)).is_ok_and(|now| now == *bytes));
+          if same {
+            ActionState::Done
+          } else {
+            ActionState::Needed
+          }
+        }
+      }
+    }
   }
+}
+
+const SDDM_THEMES: &str = "usr/share/sddm/themes";
+const SDDM_CONF: &str = "etc/sddm.conf.d/50-dotforge.conf";
+const LOGIN_BACKGROUNDS: &str = "usr/local/share/dotforge/login";
+
+/// The files a login theme needs, as (path relative to /, contents):
+/// SDDM's config choosing the theme, and, with a background or settings,
+/// the theme's `.user` settings file and the background image.
+fn login_files(action: &SetupAction, root: &Path) -> Result<Vec<(PathBuf, Vec<u8>)>, String> {
+  let SetupAction::SetLoginTheme {
+    theme,
+    background_key,
+    background,
+    settings,
+  } = action
+  else {
+    return Ok(Vec::new());
+  };
+  let mut files = vec![(
+    PathBuf::from(SDDM_CONF),
+    format!("# Written by DotForge (the profile's login screen).\n[Theme]\nCurrent={theme}\n")
+      .into_bytes(),
+  )];
+  if background.is_none() && settings.is_empty() {
+    return Ok(files);
+  }
+
+  let theme_dir = Path::new(SDDM_THEMES).join(theme);
+  let mut text = String::from("# Written by DotForge (the profile's login screen).\n[General]\n");
+  if let Some(background) = background {
+    let source = Path::new(background);
+    let bytes =
+      fs::read(source).map_err(|e| format!("can't read the background {background}: {e}"))?;
+    let name = source
+      .file_name()
+      .map(|n| n.to_string_lossy().to_string())
+      .ok_or_else(|| format!("{background} is not a file"))?;
+    let target = Path::new(LOGIN_BACKGROUNDS).join(&name);
+    let key = background_key.as_deref().unwrap_or("Background");
+    text.push_str(&format!("{key}=\"/{}\"\n", target.display()));
+    files.push((target, bytes));
+  }
+  for (key, value) in settings {
+    text.push_str(&format!("{key}=\"{value}\"\n"));
+  }
+  let config = theme_config_file(&root.join(&theme_dir));
+  files.push((theme_dir.join(format!("{config}.user")), text.into_bytes()));
+  Ok(files)
+}
+
+/// The settings file a theme reads: `ConfigFile=` in its metadata.desktop,
+/// or `theme.conf`. SDDM reads `<that file>.user` on top of it.
+fn theme_config_file(theme_dir: &Path) -> String {
+  fs::read_to_string(theme_dir.join("metadata.desktop"))
+    .ok()
+    .and_then(|text| {
+      text.lines().find_map(|line| {
+        line
+          .trim()
+          .strip_prefix("ConfigFile=")
+          .map(|v| v.trim().to_string())
+      })
+    })
+    .filter(|v| !v.is_empty() && !v.contains(".."))
+    .unwrap_or_else(|| "theme.conf".into())
 }
 
 /// The command that performs `action`.
@@ -93,12 +180,41 @@ pub fn command_for(action: &SetupAction, ctx: &Context) -> CommandSpec {
     SetupAction::SetDefaultShell { shell } => {
       CommandSpec::sudo("usermod", ["--shell"], &[shell.clone(), ctx.user.clone()])
     }
+    // The files are prepared in the stage folder right before (precheck),
+    // then copied into place in one step.
+    SetupAction::SetLoginTheme { .. } => CommandSpec::sudo(
+      "cp",
+      ["-r", "--no-preserve=mode,ownership"],
+      &[
+        format!("{}/.", ctx.stage.display()),
+        format!("{}/", ctx.root.display().to_string().trim_end_matches('/')),
+      ],
+    ),
   }
 }
 
 /// Checks that must pass right before running an action, because they can
 /// only be true after the packages are installed.
 pub fn precheck(action: &SetupAction, ctx: &Context) -> Result<(), String> {
+  if let SetupAction::SetLoginTheme { theme, .. } = action {
+    if !ctx.root.join(SDDM_THEMES).join(theme).is_dir() {
+      return Err(format!(
+        "the login theme '{theme}' isn't installed (no /{SDDM_THEMES}/{theme})"
+      ));
+    }
+    let files = login_files(action, &ctx.root)?;
+    let fail = |e: std::io::Error| format!("can't prepare the login theme files: {e}");
+    if ctx.stage.exists() {
+      fs::remove_dir_all(&ctx.stage).map_err(fail)?;
+    }
+    for (path, bytes) in files {
+      let staged = ctx.stage.join(path);
+      if let Some(parent) = staged.parent() {
+        fs::create_dir_all(parent).map_err(fail)?;
+      }
+      fs::write(staged, bytes).map_err(fail)?;
+    }
+  }
   if let SetupAction::SetDefaultShell { shell } = action {
     let listed = fs::read_to_string(ctx.root.join("etc/shells"))
       .map(|text| text.lines().any(|line| line.trim() == shell))
@@ -118,6 +234,7 @@ pub fn after_note(action: &SetupAction) -> Option<&'static str> {
     SetupAction::AddUserToGroup { .. } | SetupAction::SetDefaultShell { .. } => {
       Some("log out and back in for this to take effect")
     }
+    SetupAction::SetLoginTheme { .. } => Some("you'll see it the next time the login screen shows"),
     SetupAction::EnableService { .. } => None,
   }
 }
@@ -184,6 +301,7 @@ mod tests {
       root: root.to_path_buf(),
       user: "luky".into(),
       systemd: true,
+      stage: root.join("stage"),
     }
   }
 
@@ -269,5 +387,44 @@ mod tests {
       command_for(&system, &ctx).to_string(),
       "sudo systemctl enable sddm.service"
     );
+  }
+
+  #[test]
+  fn login_files_use_the_themes_background_key() {
+    let root = tempfile::tempdir().unwrap();
+    let theme_dir = root.path().join(SDDM_THEMES).join("minimal");
+    fs::create_dir_all(&theme_dir).unwrap();
+    fs::write(
+      theme_dir.join("metadata.desktop"),
+      "[SddmGreeterTheme]\nConfigFile=theme.conf\n",
+    )
+    .unwrap();
+    let picture = root.path().join("wall.jpg");
+    fs::write(&picture, b"jpg").unwrap();
+    let action = |key: Option<&str>| SetupAction::SetLoginTheme {
+      theme: "minimal".into(),
+      background_key: key.map(String::from),
+      background: Some(picture.display().to_string()),
+      settings: [("font".to_string(), "Mono".to_string())].into(),
+    };
+    let settings_text = |action: &SetupAction| {
+      let files = login_files(action, root.path()).unwrap();
+      let (_, bytes) = files
+        .iter()
+        .find(|(path, _)| path.ends_with("theme.conf.user"))
+        .expect("a settings file");
+      String::from_utf8(bytes.clone()).unwrap()
+    };
+    let default = settings_text(&action(None));
+    assert!(
+      default.contains("Background=\"/usr/local/share/dotforge/login/wall.jpg\""),
+      "{default}"
+    );
+    let lower = settings_text(&action(Some("background")));
+    assert!(
+      lower.contains("\nbackground=\"/usr/local/share/dotforge/login/wall.jpg\""),
+      "{lower}"
+    );
+    assert!(lower.contains("font=\"Mono\""), "{lower}");
   }
 }

@@ -1,0 +1,50 @@
+# Paper: a light, pastel Hyprland rice built on Noctalia, an all-in-one
+# shell (bar, dock, launcher, notifications, wallpaper picker, lock screen
+# and colors in one program). See README.md in this folder.
+format_version: 1
+name: Paper
+description: "Hyprland + Noctalia rice: soft pastel colors, floating cards, a dock, wallpaper picker with automatic colors"
+
+device:
+  type: desktop
+  os:
+    family: arch
+    distribution: arch
+
+applications:
+  terminal: kitty
+  utilities: [fastfetch, btop, cbonsai, tty-clock, cava]
+  media: [spotify, sptlrx, playerctl, mpv, imv]
+  productivity: [nautilus, obsidian]
+  system: [pavucontrol, brightnessctl]
+
+rice:
+  compositor: hyprland
+  shell: noctalia
+  components:
+    display_manager: sddm
+  extras: [jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
+  login_screen:
+    theme: sddm-astronaut
+    background: assets/wallpapers/paper-blush.jpg
+    settings:
+      HeaderText: "Good to see you"
+      FormPosition: "center"
+      Font: "Noto Sans"
+      PartialBlur: "false"
+      FullBlur: "false"
+      HaveFormBackground: "true"
+      FormBackgroundColor: "#fdf6f8"
+      HeaderTextColor: "#5b4a5e"
+      DateTextColor: "#5b4a5e"
+      TimeTextColor: "#5b4a5e"
+      LoginFieldBackgroundColor: "#f4e6ee"
+      PasswordFieldBackgroundColor: "#f4e6ee"
+      LoginFieldTextColor: "#4a3b4d"
+      PasswordFieldTextColor: "#4a3b4d"
+      UserIconColor: "#b07a9c"
+      PasswordIconColor: "#b07a9c"
+      LoginButtonBackgroundColor: "#c48bb0"
+      LoginButtonTextColor: "#ffffff"
+      HighlightBackgroundColor: "#c48bb0"
+      SystemButtonsIconsColor: "#5b4a5e"

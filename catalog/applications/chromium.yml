@@ -1,0 +1,11 @@
+id: chromium
+name: Chromium
+description: Open-source base of Google Chrome
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [chromium]

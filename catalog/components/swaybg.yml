@@ -1,0 +1,13 @@
+id: swaybg
+name: swaybg
+description: Simple wallpaper tool for Wayland compositors
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [swaybg]
+
+capabilities: [wallpaper]

@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Sets the wallpaper with a smooth transition, then recolors the whole
+# desktop to match it (matugen writes the colors into each app's config).
+#
+#   rice-wallpaper <image>     use this image
+#   rice-wallpaper --random    a random one from your wallpaper folder
+#   rice-wallpaper --restore   the last one again (used at login)
+set -u
+walls="$HOME/.local/share/dotforge/wallpapers"
+cache="$HOME/.cache/rice"
+mkdir -p "$cache"
+
+# swww was renamed to awww; use whichever is installed.
+if command -v awww >/dev/null 2>&1; then w=awww; else w=swww; fi
+if ! "$w" query >/dev/null 2>&1; then
+  "$w-daemon" >/dev/null 2>&1 &
+  for _ in $(seq 50); do "$w" query >/dev/null 2>&1 && break; sleep 0.1; done
+fi
+
+first_wallpaper() { find "$walls/" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort | head -n 1; }
+
+quiet=0
+case "${1:-}" in
+  --restore)
+    quiet=1
+    image=$(readlink -f "$cache/current-wallpaper" 2>/dev/null || true)
+    [ -f "$image" ] || image=$(first_wallpaper) ;;
+  --random)
+    image=$(find "$walls/" -maxdepth 1 -type f | shuf -n 1) ;;
+  "" | -h | --help)
+    sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  *)
+    image=$(readlink -f "$1") ;;
+esac
+if [ ! -f "$image" ]; then
+  echo "rice-wallpaper: no wallpaper found (put images in $walls)" >&2
+  exit 1
+fi
+
+ln -sf "$image" "$cache/current-wallpaper"
+"$w" img "$image" --transition-type grow --transition-pos 0.9,0.95 \
+  --transition-duration 1.4 --transition-fps 60 >/dev/null 2>&1
+
+# New colors for everything (see ~/.config/matugen/config.toml).
+matugen image "$image" --mode dark >/dev/null 2>&1 < /dev/null
+
+if [ "$quiet" = 0 ] && command -v notify-send >/dev/null; then
+  notify-send -a "Wallpaper" -i "$image" "New wallpaper" "$(basename "$image")"
+fi

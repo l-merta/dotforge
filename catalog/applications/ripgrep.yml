@@ -1,0 +1,10 @@
+id: ripgrep
+name: ripgrep
+description: Very fast text search
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [ripgrep]

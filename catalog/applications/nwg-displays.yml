@@ -1,0 +1,10 @@
+id: nwg-displays
+name: nwg-displays
+description: Arrange your monitors with the mouse (Hyprland and Sway)
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [nwg-displays]

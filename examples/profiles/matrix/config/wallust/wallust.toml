@@ -1,0 +1,15 @@
+# wallust makes a 16-color terminal palette from the wallpaper and fills the
+# templates below. rice-wallpaper runs it each time you change the wallpaper.
+backend = "fastresize"
+color_space = "lch"
+palette = "dark16"
+check_contrast = true
+
+[templates]
+niri     = { template = 'niri.kdl',   target = '~/.config/niri/colors.kdl' }
+waybar   = { template = 'waybar.css', target = '~/.config/waybar/colors.css' }
+fuzzel   = { template = 'fuzzel.ini', target = '~/.config/fuzzel/colors.ini' }
+mako     = { template = 'mako',       target = '~/.config/mako/config' }
+swaylock = { template = 'swaylock',   target = '~/.config/swaylock/config' }
+kitty    = { template = 'kitty.conf', target = '~/.config/kitty/colors.conf' }
+cava     = { template = 'cava',       target = '~/.config/cava/themes/rice' }

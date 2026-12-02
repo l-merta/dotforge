@@ -1,0 +1,11 @@
+id: pavucontrol
+name: pavucontrol
+description: Volume control window for every app and device
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [pavucontrol]

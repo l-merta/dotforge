@@ -1,0 +1,17 @@
+id: fish
+name: fish
+description: Friendly interactive shell with suggestions as you type
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [fish]
+
+configuration:
+  directory: ~/.config/fish
+
+setup:
+  - action: set_default_shell
+    shell: /usr/bin/fish
