@@ -52,7 +52,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.on("hyprland.start", function()
     hl.exec_cmd("rice-wallpaper --restore")    -- starts the wallpaper daemon and the last wallpaper
     hl.exec_cmd("waybar")
-    hl.exec_cmd("swaync")
+    hl.exec_cmd("rice-vm-safe swaync")     -- notifications + quick settings (Super+N)
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("rice-session-setup")        -- home folders + file manager sidebar
     hl.exec_cmd("hypridle")
