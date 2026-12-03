@@ -18,7 +18,7 @@ through them. Up and down switches workspaces.
 | Notifications | mako | Small boxes in the corner |
 | Lock screen | swaylock-effects + swayidle | Your blurred wallpaper with a green ring and a clock; locks itself after 5 minutes |
 | Login screen | SDDM + Where is my SDDM theme | Just a big password field on the matrix-rain wallpaper |
-| Hack wall | rice-hackwall (Super+D) | One full-size terminal split into six panes: fastfetch, a clock, cmatrix, btop, cava and pipes.sh |
+| Hack wall | rice-hackwall (Super+D) | One full-size terminal split into five panes: fastfetch, a clock, cmatrix, btop and cava |
 | Apps | GTK and Qt apps, the prompt (Starship) | All get their green colors from the wallpaper (wallust) |
 | Music | Spotify, spotify-player, sptlrx | spotify-player is Spotify inside the terminal; sptlrx shows the lyrics |
 

@@ -92,6 +92,10 @@ input_path  = "templates/kitty-colors.conf"
 output_path = "$XDG_CONFIG_HOME/kitty/colors.conf"
 post_hook   = "pkill -SIGUSR1 kitty"
 
+# No weather (it needs a location; turning it off also hides "No location set").
+[weather]
+enabled = false
+
 [notification]
 background_opacity = 0.9
 offset_x           = 18

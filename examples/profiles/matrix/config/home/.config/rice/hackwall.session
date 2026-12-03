@@ -1,11 +1,10 @@
-# The hack wall (Super+D): one kitty window split into six panes.
+# The hack wall (Super+D): one kitty window split into five panes.
 # Top row (40%): system info, clock, falling code.
-# Bottom row (60%): system monitor, music visualizer, pipes.
+# Bottom row (60%): system monitor (needs 80 columns), music visualizer.
 # kitty session file: https://sw.kovidgoyal.net/kitty/overview/#sessions
 layout splits
 launch --title fetch bash -c 'fastfetch; exec rice-shell'
 launch --title monitor --location hsplit --bias 60 btop
-launch --title clock --location vsplit --next-to title:fetch --bias 60 tty-clock -c -C 2 -s -b -B
-launch --title rain --location vsplit --next-to title:clock --bias 50 cmatrix -ab -C green
-launch --title audio --location vsplit --next-to title:monitor --bias 40 cava
-launch --title pipes --location vsplit --next-to title:audio --bias 50 pipes.sh -t 0 -c 2 -r 0 -R
+launch --title clock --location vsplit --next-to title:fetch --bias 55 tty-clock -c -C 2 -s -b -B
+launch --title rain --location vsplit --next-to title:clock --bias 55 cmatrix -ab -C green
+launch --title audio --location vsplit --next-to title:monitor --bias 30 cava

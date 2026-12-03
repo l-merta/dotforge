@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# The "hack wall": one full-size terminal split into six panes of eye
+# The "hack wall": one full-size terminal split into five panes of eye
 # candy (system info, a clock, falling code, a system monitor, a music
-# visualizer and pipes). Run it again (Super+D) to close it.
+# visualizer). Run it again (Super+D) to close it.
 if pgrep -f -- "--class rice-wall" >/dev/null; then
   pkill -f -- "--class rice-wall"
   exit 0
