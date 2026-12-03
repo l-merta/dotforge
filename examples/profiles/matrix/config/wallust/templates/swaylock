@@ -2,7 +2,7 @@
 image=~/.cache/rice/current-wallpaper
 scaling=fill
 font=JetBrainsMono Nerd Font
-indicator-radius=110
+indicator-radius=150
 indicator-thickness=8
 show-failed-attempts
 ignore-empty-password

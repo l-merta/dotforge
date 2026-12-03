@@ -27,7 +27,7 @@ rice:
     lockscreen: swaylock-effects
     wallpaper: awww
     idle: swayidle
-  extras: [waypaper, wallust, adw-gtk-theme, qt6ct, cliphist, jetbrains-mono-nerd, papirus-icons, bibata-cursor]
+  extras: [waypaper, wallust, adw-gtk-theme, qt6ct, cliphist, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor]
   login_screen:
     theme: where-is-my-sddm-theme
     background: assets/wallpapers/matrix-rain.jpg

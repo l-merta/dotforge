@@ -6,14 +6,16 @@ palette = "rice"
 
 [palettes.rice]
 primary = "{{colors.primary.default.hex}}"
+on_primary = "{{colors.on_primary.default.hex}}"
 secondary = "{{colors.secondary.default.hex}}"
 tertiary = "{{colors.tertiary.default.hex}}"
 muted = "{{colors.outline.default.hex}}"
 error = "{{colors.error.default.hex}}"
 
 [directory]
-format = "[ $path]($style)[$read_only]($read_only_style) "
-style = "bold primary"
+# The folder sits in a pill filled with the accent color.
+format = "[](primary)[  $path ]($style)[](primary)[$read_only]($read_only_style) "
+style = "bold fg:on_primary bg:primary"
 truncation_length = 3
 truncate_to_repo = false
 home_symbol = "~"
@@ -31,5 +33,5 @@ format = "[took $duration]($style) "
 style = "muted"
 
 [character]
-success_symbol = "[❯](bold primary)"
+success_symbol = "[❯❯](bold primary)"
 error_symbol = "[❯](bold error)"

@@ -52,3 +52,12 @@ program and config.
 - If the VM feels slow, set `blur = { enabled = false }` in
   `config/hyprland/hyprland.lua` and `transparency_mode = "solid"` in
   `config/noctalia/config.toml`.
+
+## Good to know: Noctalia remembers its own settings
+
+The first time Noctalia starts, it copies some settings (for example where
+the clock sits on the lock screen) into `~/.local/state/noctalia/settings.toml`.
+From then on that copy wins over `~/.config/noctalia/config.toml`. So if you
+change the lock screen layout in the profile later, move the widgets with
+`noctalia msg lockscreen-widgets edit-toggle`, or delete the
+`[lockscreen_widgets]` part of that state file and restart Noctalia.

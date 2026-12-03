@@ -17,7 +17,8 @@ grid         = true
 grid_columns = 5
 
 [[shell.session.actions]]
-action = "lock"
+action  = "lock"
+variant = "primary"                  # highlighted, so you can see it is the default
 [[shell.session.actions]]
 action = "suspend"
 [[shell.session.actions]]
@@ -111,12 +112,18 @@ transition      = ["disc"]
 [lockscreen_widgets]
 enabled = true
 
+# Positions are pixels on a 1920x1080 layout; Noctalia scales them to
+# your screen. Note: Noctalia copies this layout into
+# ~/.local/state/noctalia/settings.toml on its first start, and that copy
+# wins afterwards (move things with: noctalia msg lockscreen-widgets edit-toggle).
 [lockscreen_widgets.widget.clock_main]
-type       = "clock"
-cx         = 0.5
-cy         = 0.28
-box_width  = 520.0
-box_height = 150.0
+type             = "clock"
+cx               = 960.0
+cy               = 302.0
+box_width        = 520.0
+box_height       = 150.0
+placement_width  = 1920.0
+placement_height = 1080.0
 
 [lockscreen_widgets.widget.clock_main.settings]
 format      = "{:%H:%M}"
@@ -124,11 +131,13 @@ center_text = true
 shadow      = true
 
 [lockscreen_widgets.widget.date_main]
-type       = "clock"
-cx         = 0.5
-cy         = 0.38
-box_width  = 520.0
-box_height = 50.0
+type             = "clock"
+cx               = 960.0
+cy               = 410.0
+box_width        = 520.0
+box_height       = 50.0
+placement_width  = 1920.0
+placement_height = 1080.0
 
 [lockscreen_widgets.widget.date_main.settings]
 format      = "{:%A, %d %B}"

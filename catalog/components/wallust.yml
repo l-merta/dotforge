@@ -8,7 +8,7 @@ protocols: [wayland, x11]
 
 installation:
   arch:
-    aur: [wallust]
+    aur: [wallust-bin]  # prebuilt: building wallust from source needs more than 3 GB of memory
 
 capabilities: [colors, theme]
 
