@@ -1327,3 +1327,79 @@ reboot.
 
 For each showcase: did it start, did anything look broken, and how slow
 did it feel in the VM? Screenshots of anything odd help most.
+
+## After the showcase polish: desktops that feel finished
+
+The three showcases were reworked so they look and work like someone's
+real daily desktop. Test them on the **VMware VM** (3D acceleration on),
+one at a time, each from your clean snapshot. Your VM needs **4 GB of
+memory** (RAM + swap) for Matrix, because its color tool (wallust) is
+built from source.
+
+```sh
+cd ~/dotforge
+git fetch && git checkout frost-polish && git pull
+cargo build --release
+cp -r examples/profiles/* ~/.config/dotforge/profiles/
+```
+
+If the plan shows a warning that two network managers would run (for
+example "systemd-networkd.service already manages your network"), that is
+the new safety check. After the apply, keep one of them with the command
+the warning shows. Your network keeps working either way.
+
+### 10.1 Frost
+
+`dotforge profile apply frost`, reboot, log in.
+
+1. **Sizes:** the bar is slim, the text is normal size (not huge).
+2. **Sound:** play something (for example `mpv` on any file). The bar's
+   volume shows a real percentage; the volume keys show a small pop-up
+   in your wallpaper's colors.
+3. **Super+Escape:** five equal tiles (Lock, Log out, Sleep, Restart,
+   Shut down), nothing cut off.
+4. **Super+W:** a row of square wallpaper cards with clean names. Pick
+   one: the bar, terminal, file manager and settings windows all change
+   color.
+5. **Super+N:** quick settings with big buttons (Wi-Fi and Bluetooth
+   are on/off switches), a music card while something plays.
+6. **Super+L:** a big clock, and the song that is playing (or
+   "Nothing playing").
+7. **Terminal:** the prompt shows your folder in a colored pill, and the
+   git branch inside a repository.
+8. **Super+E (Thunar):** Documents, Downloads, Pictures and Projects in
+   the sidebar.
+9. **Super+D:** the dashboard with a live system monitor (btop).
+
+### 10.2 Paper
+
+`dotforge profile apply paper`, reboot, log in.
+
+1. No "Welcome to Noctalia" window appears.
+2. **Super+W:** five paper-cut landscape wallpapers. Pick mint, then
+   lavender: the bar, dock, terminal prompt and apps change color.
+3. **Super+L:** a big clock and the date above the password box.
+4. **Super+Escape:** Lock is highlighted first, Shut down is last.
+5. **Super+A:** your avatar and the date, no "No location set".
+6. Open Files (Nautilus) and pavucontrol: both use the pastel colors.
+
+### 10.3 Matrix
+
+`dotforge profile apply matrix`, reboot, pick the niri session.
+
+1. The bar shows real workspace numbers; the current one is a green
+   block.
+2. **Super+D:** one full-screen terminal split into five panes (system
+   info, clock, falling code, system monitor, music bars). Super+D
+   again closes it.
+3. **Super+L:** your blurred wallpaper with a green ring and a clock.
+4. **Terminal:** a bright green `you@matrix ~ $` prompt.
+5. **Super+W (Waypaper)** and pavucontrol are dark and green, not light
+   grey.
+6. Spotify opens (it needs xwayland-satellite, which now comes with
+   niri).
+
+### 10.4 Report back
+
+For each one: did anything look unfinished, or anything you would use
+differently every day? Screenshots help most.
