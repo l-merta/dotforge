@@ -1,0 +1,5 @@
+# Hidden from the app launcher by the Paper profile (Noctalia is already running).
+[Desktop Entry]
+Type=Application
+Name=Noctalia
+Hidden=true

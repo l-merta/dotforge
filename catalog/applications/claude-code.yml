@@ -1,0 +1,13 @@
+id: claude-code
+name: Claude Code
+description: Claude in your terminal; can work on files and run commands, and connect to the Claude app with Remote Control
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [claude-code]
+# No configuration folder on purpose: ~/.claude holds your login and
+# chat history, which must not be moved into a profile or into git.

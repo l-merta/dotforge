@@ -1,0 +1,5 @@
+# Hidden from the app launcher by the Frost profile.
+[Desktop Entry]
+Type=Application
+Name=thunar-bulk-rename
+Hidden=true

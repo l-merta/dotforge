@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Power menu in the launcher (Super+Escape).
-choice=$(printf '%s\n' "  lock" "󰍃  log out" "󰤄  sleep" "  restart" "⏻  shut down" \
+choice=$(printf '%s\n' "$(printf '\U000F033E')  lock" "$(printf '\U000F0343')  log out" "$(printf '\U000F04B2')  sleep" "$(printf '\U000F0709')  restart" "$(printf '\U000F0425')  shut down" \
   | fuzzel --dmenu --prompt 'power> ' --lines 5 --width 24)
 case "$choice" in
   *lock)      swaylock ;;

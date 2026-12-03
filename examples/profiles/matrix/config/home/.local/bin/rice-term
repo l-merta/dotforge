@@ -5,4 +5,6 @@
 if [ "$(systemd-detect-virt 2>/dev/null)" = "vmware" ]; then
   export LIBGL_ALWAYS_SOFTWARE=1
 fi
+# niri does not put ~/.local/bin on PATH; the terminal needs it (rice-shell).
+export PATH="$HOME/.local/bin:$PATH"
 exec kitty "$@"

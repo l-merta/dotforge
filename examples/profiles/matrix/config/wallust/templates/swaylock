@@ -2,10 +2,21 @@
 image=~/.cache/rice/current-wallpaper
 scaling=fill
 font=JetBrainsMono Nerd Font
-indicator-radius=110
+indicator-radius=150
 indicator-thickness=8
 show-failed-attempts
 ignore-empty-password
+# swaylock-effects extras: a clock inside the ring, always shown, over a
+# blurred, darkened wallpaper.
+clock
+indicator
+indicator-idle-visible
+timestr=%H:%M
+datestr=%a %d %b
+font-size=34
+effect-blur=9x4
+effect-vignette=0.4:0.8
+fade-in=0.25
 color={{background | strip}}
 inside-color={{background | strip}}cc
 inside-clear-color={{background | strip}}cc

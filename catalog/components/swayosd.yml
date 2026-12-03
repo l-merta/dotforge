@@ -1,0 +1,16 @@
+id: swayosd
+name: SwayOSD
+description: Small on-screen pop-ups for volume, brightness and caps lock when you press those keys
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [swayosd]
+
+capabilities: [theme]
+
+configuration:
+  directory: ~/.config/swayosd

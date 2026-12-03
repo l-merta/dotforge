@@ -16,9 +16,10 @@ through them. Up and down switches workspaces.
 | Wallpaper picker | Waypaper (Super+W) | A window of thumbnails |
 | Colors | wallust | Makes a 16-color terminal palette from the wallpaper and writes it into every app |
 | Notifications | mako | Small boxes in the corner |
-| Lock screen | swaylock + swayidle | Your wallpaper with a green ring; locks itself after 5 minutes |
+| Lock screen | swaylock-effects + swayidle | Your blurred wallpaper with a green ring and a clock; locks itself after 5 minutes |
 | Login screen | SDDM + Where is my SDDM theme | Just a big password field on the matrix-rain wallpaper |
-| Hack wall | rice-hackwall (Super+D) | A new workspace with fastfetch, cmatrix, a clock, cava and pipes.sh side by side |
+| Hack wall | rice-hackwall (Super+D) | One full-size terminal split into five panes: fastfetch, a clock, cmatrix, btop and cava |
+| Apps | GTK and Qt apps, the prompt (Starship) | All get their green colors from the wallpaper (wallust) |
 | Music | Spotify, spotify-player, sptlrx | spotify-player is Spotify inside the terminal; sptlrx shows the lyrics |
 
 ## Keys

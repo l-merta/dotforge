@@ -1,0 +1,5 @@
+# Hidden from the app launcher by the Matrix profile (a settings tool you rarely need).
+[Desktop Entry]
+Type=Application
+Name=nwg-look
+Hidden=true

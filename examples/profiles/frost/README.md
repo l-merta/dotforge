@@ -20,7 +20,7 @@ screen.
 | Lock screen | hyprlock + hypridle | Blurred wallpaper, big clock, locks by itself after 5 minutes |
 | Power menu | wlogout | Lock, log out, sleep, restart, shut down (Super+Escape) |
 | Login screen | SDDM + Astronaut theme | Uses the frost-night wallpaper |
-| Eye candy | fastfetch, tty-clock, cava, cmatrix, pipes.sh | Super+D opens them as floating cards |
+| Eye candy | fastfetch, tty-clock, cava, cmatrix, cbonsai, btop | Super+D opens them as floating cards |
 | Music | Spotify, sptlrx, playerctl | sptlrx shows the lyrics of the song playing in Spotify, in the terminal |
 
 ## Keys
@@ -46,6 +46,13 @@ Super is the Windows key.
 | Super+1 … Super+0 | Go to workspace 1 … 10 |
 | Super+Shift+1 … 0 | Move the window there |
 | Alt+Shift | Switch keyboard layout (us / cz) |
+
+## If everything looks too small or too big
+
+Frost is sized for a normal desktop monitor at scale 1. On a laptop or a
+high-resolution screen, open `~/.config/hypr/hyprland.lua`, find the
+`hl.monitor(...)` line near the top and change `scale = 1` to `1.25` or `1.5`.
+Hyprland reloads by itself when you save.
 
 ## How the colors work
 

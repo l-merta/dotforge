@@ -16,6 +16,13 @@
 //   Super+V                clipboard        Super+L                lock
 //   Super+Escape           power menu       Super+Shift+Slash      all keys
 
+// Qt apps take their colors from qt6ct (wallust writes the colors).
+// Note: niri does not put ~/.local/bin on PATH for keybindings, so the
+// binds below use "$HOME/.local/bin/..." with spawn-sh.
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
+
 input {
     keyboard {
         xkb {
@@ -87,11 +94,12 @@ layer-rule {
 
 spawn-sh-at-startup "$HOME/.local/bin/rice-wallpaper --restore"
 spawn-at-startup "waybar"
+spawn-sh-at-startup "$HOME/.local/bin/rice-session-setup"
 spawn-at-startup "mako"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
-spawn-sh-at-startup "gsettings set org.gnome.desktop.interface color-scheme prefer-dark; gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark"
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface color-scheme prefer-dark; gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark; gsettings set org.gnome.desktop.interface font-name 'JetBrainsMono Nerd Font 10'"
 
 hotkey-overlay {
     skip-at-startup
@@ -115,9 +123,14 @@ window-rule {
     clip-to-geometry true
     draw-border-with-background false
 }
+// The hack wall (Super+D) fills the screen.
+window-rule {
+    match app-id="^rice-wall$"
+    open-maximized true
+}
 window-rule {
     match app-id="^kitty$"
-    match app-id="^rice-card$"
+    match app-id="^rice-wall$"
     opacity 0.88
     background-effect {
         blur true
@@ -133,8 +146,8 @@ window-rule {
 }
 window-rule {
     match app-id="^waypaper$"
-    default-column-width { proportion 0.6; }
-    default-window-height { proportion 0.6; }
+    default-column-width { proportion 0.55; }
+    default-window-height { proportion 0.5; }
 }
 
 layer-rule {

@@ -1,0 +1,16 @@
+id: swaylock-effects
+name: swaylock-effects
+description: swaylock with extras, such as a clock, a blurred background and a fade-in; replaces swaylock
+category: component
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    aur: [swaylock-effects]
+
+capabilities: [lockscreen]
+
+configuration:
+  directory: ~/.config/swaylock

@@ -239,7 +239,7 @@ pub fn after_note(action: &SetupAction) -> Option<&'static str> {
   }
 }
 
-fn service_enabled(service: &str, user: bool) -> ActionState {
+pub(crate) fn service_enabled(service: &str, user: bool) -> ActionState {
   let mut command = Command::new("systemctl");
   if user {
     command.arg("--user");

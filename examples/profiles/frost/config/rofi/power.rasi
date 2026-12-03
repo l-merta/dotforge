@@ -1,0 +1,49 @@
+/* Frost power menu (Super+Escape): a row of five tiles, icon above label. */
+configuration { show-icons: false; font: "Inter 10"; }
+/* Tiles show a Nerd Font icon (big) and the label under it. */
+
+@import "colors.rasi"
+
+* { background-color: transparent; text-color: @on-surface; }
+
+window {
+  location: center;
+  width: 700px;
+  border: 1px;
+  border-color: @outline;
+  border-radius: 20px;
+  background-color: @surface;
+}
+
+mainbox { padding: 16px; spacing: 12px; children: [ "message", "listview" ]; }
+
+message {
+  padding: 4px 6px;
+  background-color: transparent;
+}
+textbox { text-color: @on-surface; horizontal-align: 0.0; font: "Inter SemiBold 10"; }
+
+listview { layout: vertical; flow: horizontal; columns: 5; lines: 1; spacing: 10px; fixed-columns: true; fixed-height: true; scrollbar: false; }
+
+element {
+  expand: true;
+  orientation: vertical;
+  padding: 18px 0px 14px 0px;
+  border-radius: 14px;
+  background-color: @surface-container;
+  cursor: pointer;
+}
+/* Every row state, so rofi's built-in light theme never shows through. */
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+  background-color: @surface-container; text-color: @on-surface;
+}
+element normal.urgent, element alternate.urgent { background-color: transparent; text-color: @primary; }
+element selected.active, element selected.urgent { background-color: @primary; text-color: @on-primary; }
+element selected.normal { background-color: @primary; text-color: @on-primary; }
+element-text {
+  horizontal-align: 0.5;
+  vertical-align: 0.5;
+  text-color: inherit;
+  font: "Inter Medium 11";
+  padding: 0px 0px 6px 0px;
+}

@@ -1,0 +1,13 @@
+# Same as the packaged entry, but through rice-spotify so the first start
+# shows a "getting Spotify ready" notification.
+[Desktop Entry]
+Type=Application
+Name=Spotify
+GenericName=Music Player
+Icon=spotify-launcher
+TryExec=spotify-launcher
+Exec=sh -c '"$HOME/.local/bin/rice-spotify" %U'
+Terminal=false
+MimeType=x-scheme-handler/spotify;
+Categories=Audio;Music;Player;AudioVideo;
+StartupWMClass=spotify

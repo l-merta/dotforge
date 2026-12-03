@@ -42,6 +42,23 @@ for path in glob.glob("examples/profiles/*/config/**/*.toml", recursive=True):
     print("ok", path)
 PY
 
+echo "== No lost icons (a Nerd Font icon saved as an empty string)"
+python3 - <<'PY'
+import glob, re, sys
+bad = []
+for path in glob.glob("examples/profiles/*/config/**/*", recursive=True):
+    if not path.endswith((".json", ".jsonc", ".rasi")):
+        continue
+    for n, line in enumerate(open(path, encoding="utf-8"), 1):
+        # "format": "" / "active": "" / "format": " {x}" / display-drun: "";
+        if re.search(r'"(format[a-z-]*|active|default|empty|paused|none|notification|dnd-[a-z]+|label|key)"\s*:\s*"(\s[^"]*)?"', line) \
+           or re.search(r'display-[a-z]+:\s*""', line):
+            bad.append(f"{path}:{n}: {line.strip()}")
+for b in bad:
+    print("lost icon?", b)
+sys.exit(1 if bad else 0)
+PY
+
 echo "== Hyprland Lua configs compile"
 for file in examples/profiles/*/config/hyprland/*.lua; do
   luac -p "$file" && echo "ok $file"
@@ -56,9 +73,9 @@ wall() { ls examples/profiles/"$1"/assets/wallpapers/* | head -n 1; }
 echo "== Frost: matugen renders every template"
 mkdir -p "$HOME/.config"
 cp -r examples/profiles/frost/config/matugen "$HOME/.config/matugen"
-for d in hypr waybar swaync rofi wlogout kitty cava/themes; do mkdir -p "$HOME/.config/$d"; done
+for d in hypr waybar swaync rofi kitty cava/themes gtk-3.0 gtk-4.0 qt6ct/colors swayosd; do mkdir -p "$HOME/.config/$d"; done
 matugen image "$(wall frost)" --mode dark --config "$HOME/.config/matugen/config.toml"
-for out in hypr/colors.lua hypr/hyprlock-colors.conf waybar/colors.css swaync/colors.css rofi/colors.rasi wlogout/colors.css kitty/colors.conf cava/themes/rice; do
+for out in hypr/colors.lua hypr/hyprlock-colors.conf waybar/colors.css swaync/colors.css rofi/colors.rasi kitty/colors.conf cava/themes/rice gtk-3.0/gtk.css gtk-4.0/gtk.css qt6ct/colors/rice.conf swayosd/style.css starship.toml; do
   test -s "$HOME/.config/$out" || { echo "matugen did not write $out"; exit 1; }
   if grep -q '{{' "$HOME/.config/$out"; then echo "unfilled template in $out"; exit 1; fi
 done
@@ -67,9 +84,9 @@ cat "$HOME/.config/hypr/colors.lua"
 
 echo "== Matrix: wallust renders every template"
 cp -r examples/profiles/matrix/config/wallust "$HOME/.config/wallust"
-for d in niri waybar fuzzel mako swaylock kitty cava/themes; do mkdir -p "$HOME/.config/$d"; done
+for d in niri waybar fuzzel mako swaylock kitty cava/themes gtk-3.0 gtk-4.0 qt6ct/colors; do mkdir -p "$HOME/.config/$d"; done
 wallust run --skip-sequences "$(wall matrix)"
-for out in niri/colors.kdl waybar/colors.css fuzzel/colors.ini mako/config swaylock/config kitty/colors.conf cava/themes/rice; do
+for out in niri/colors.kdl waybar/colors.css fuzzel/colors.ini mako/config swaylock/config kitty/colors.conf cava/themes/rice gtk-3.0/gtk.css gtk-4.0/gtk.css qt6ct/colors/rice.conf starship.toml; do
   test -s "$HOME/.config/$out" || { echo "wallust did not write $out"; exit 1; }
   if grep -q '{{' "$HOME/.config/$out"; then echo "unfilled template in $out"; exit 1; fi
 done
@@ -84,7 +101,7 @@ noctalia theme "$(wall paper)" -r "examples/profiles/paper/config/noctalia/templ
 if grep -E "\[(WRN|ERR)\]" "$work/noctalia.log"; then
   echo "Noctalia complained about the Paper config"; exit 1
 fi
-for t in hyprland-colors.lua kitty-colors.conf; do
+for t in hyprland-colors.lua kitty-colors.conf starship.toml; do
   noctalia theme "$(wall paper)" -r "examples/profiles/paper/config/noctalia/templates/$t:$work/$t"
   test -s "$work/$t"
   if grep -q '{{' "$work/$t"; then echo "unfilled template in $t"; exit 1; fi

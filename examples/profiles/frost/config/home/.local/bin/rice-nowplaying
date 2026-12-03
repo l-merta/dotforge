@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# What is playing, for the lock screen. hyprlock shows "Sample Text" for
+# empty output, so print a quiet line when nothing plays.
+playerctl metadata --format '♪  {{artist}} — {{title}}' 2>/dev/null || echo 'Nothing playing'

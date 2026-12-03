@@ -1,0 +1,11 @@
+# Matrix's bash setup: your own ~/.bashrc first, then a few extras.
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh'
+alias grep='grep --color=auto'
+HISTSIZE=10000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend autocd 2>/dev/null
+
+command -v starship >/dev/null && eval "$(starship init bash)"

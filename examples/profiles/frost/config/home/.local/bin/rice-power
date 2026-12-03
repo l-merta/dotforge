@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Power menu (Super+Escape): five tiles in rofi, icon above the label.
+# Arrow keys or the mouse, then Enter.
+icons=($'\U000F033E' $'\U000F0343' $'\U000F04B2' $'\U000F0709' $'\U000F0425')
+labels=("Lock" "Log out" "Sleep" "Restart" "Shut down")
+entries=""
+for i in "${!labels[@]}"; do
+  entries+="<span font_family='JetBrainsMono Nerd Font Propo' size='26pt'>${icons[$i]}</span>"$'\n'"${labels[$i]}|"
+done
+choice=$(printf '%s' "${entries%|}" \
+  | rofi -dmenu -sep '|' -eh 3 -markup-rows -no-custom -format i \
+      -mesg "Up $(uptime -p | sed 's/^up //')" -p '' \
+      -theme "$HOME/.config/rofi/power.rasi" 2>/dev/null)
+case "$choice" in
+  0) hyprlock ;;
+  1) hyprctl dispatch 'hl.dsp.exit()' ;;
+  2) systemctl suspend ;;
+  3) systemctl reboot ;;
+  4) systemctl poweroff ;;
+esac

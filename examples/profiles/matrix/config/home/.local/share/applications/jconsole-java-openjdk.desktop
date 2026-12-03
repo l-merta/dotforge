@@ -1,0 +1,5 @@
+# Hidden from the app launcher by the Matrix profile.
+[Desktop Entry]
+Type=Application
+Name=jconsole-java-openjdk
+Hidden=true

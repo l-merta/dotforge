@@ -1,0 +1,15 @@
+id: networkmanager
+name: NetworkManager
+description: Manages Wi-Fi and wired connections, and turns the network service on, so Wi-Fi menus, toggles and tray icons work
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [networkmanager]
+
+setup:
+  - action: enable_service
+    service: NetworkManager.service

@@ -2,8 +2,8 @@
 @import "colors.css";
 
 * {
-  font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
-  font-size: 13px;
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 12px;
   font-weight: 600;
   min-height: 0;
   border: none;
@@ -32,8 +32,9 @@ window#waybar {
   color: @on_primary;
   background: @primary;
   font-size: 16px;
-  padding: 0 12px 0 10px;
-  margin-left: 0;
+  padding: 0 13px 0 11px;
+  margin: 4px 0;
+  border-radius: 99px;
 }
 
 #workspaces button {
@@ -42,8 +43,8 @@ window#waybar {
   background: transparent;
   transition: all 0.25s ease;
 }
-#workspaces button.active { color: @primary; }
 #workspaces button.empty { color: alpha(@on_surface, 0.25); }
+#workspaces button.active { color: @primary; }
 #workspaces button:hover { background: alpha(@primary, 0.12); color: @on_surface; }
 
 #mpris { color: @tertiary; }
@@ -67,6 +68,8 @@ window#waybar {
   background: @primary;
   margin-right: 0;
   padding: 0 12px;
+  border-radius: 99px;
+  margin: 4px 0;
 }
 
 tooltip {

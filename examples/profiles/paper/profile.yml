@@ -13,17 +13,17 @@ device:
 
 applications:
   terminal: kitty
-  utilities: [fastfetch, btop, cbonsai, tty-clock, cava]
-  media: [spotify, sptlrx, playerctl, mpv, imv]
-  productivity: [nautilus, obsidian]
-  system: [pavucontrol, brightnessctl]
+  utilities: [starship, fastfetch, btop, cbonsai, tty-clock, cava, imagemagick]
+  media: [spotify, sptlrx, playerctl, mpv, mpv-mpris, imv]
+  productivity: [firefox, nautilus, obsidian]
+  system: [pipewire, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl, hyprpolkitagent]
 
 rice:
   compositor: hyprland
   shell: noctalia
   components:
     display_manager: sddm
-  extras: [jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
+  extras: [adw-gtk-theme, qt6ct, grim, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
   login_screen:
     theme: sddm-astronaut
     background: assets/wallpapers/paper-blush.jpg

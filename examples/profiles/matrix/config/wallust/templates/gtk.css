@@ -1,0 +1,32 @@
+/* GTK app colors (adw-gtk3-dark) made from your wallpaper by wallust. */
+@define-color accent_color {{color10}};
+@define-color accent_bg_color {{color10}};
+@define-color accent_fg_color {{background}};
+@define-color window_bg_color {{background}};
+@define-color window_fg_color {{foreground}};
+@define-color headerbar_bg_color {{background}};
+@define-color headerbar_fg_color {{foreground}};
+@define-color headerbar_backdrop_color @window_bg_color;
+@define-color popover_bg_color {{color0}};
+@define-color popover_fg_color {{foreground}};
+@define-color view_bg_color {{background}};
+@define-color view_fg_color {{foreground}};
+@define-color card_bg_color {{color0}};
+@define-color card_fg_color {{foreground}};
+@define-color dialog_bg_color {{color0}};
+@define-color dialog_fg_color {{foreground}};
+@define-color sidebar_bg_color {{color0}};
+@define-color sidebar_fg_color {{foreground}};
+@define-color sidebar_backdrop_color @sidebar_bg_color;
+@define-color theme_selected_bg_color {{color10}};
+@define-color theme_selected_fg_color {{background}};
+@define-color borders alpha({{color8}}, 0.5);
+
+* { font-family: "JetBrainsMono Nerd Font"; }
+scale highlight, progressbar progress, switch:checked, check:checked, radio:checked,
+button.suggested-action, button:checked {
+  background-color: {{color10}};
+  color: {{background}};
+  border-color: {{color10}};
+}
+notebook > header > tabs > tab:checked { box-shadow: inset 0 -2px {{color10}}; }

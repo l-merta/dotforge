@@ -1,0 +1,11 @@
+id: pipewire
+name: PipeWire (sound)
+description: "The full sound system: PipeWire with its PulseAudio and ALSA bridges and the WirePlumber session manager, so every app has sound and volume controls work"
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [pipewire, pipewire-pulse, pipewire-alsa, wireplumber]

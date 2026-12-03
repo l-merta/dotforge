@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The shell inside Paper's terminal. For bash users it loads your normal
+# ~/.bashrc and then adds the Starship prompt (colors follow the wallpaper).
+# Other shells (zsh, fish) start as usual.
+case "${SHELL:-/bin/bash}" in
+  */bash) exec bash --rcfile "$HOME/.config/rice/bashrc" -i ;;
+  *)      exec "$SHELL" -i ;;
+esac

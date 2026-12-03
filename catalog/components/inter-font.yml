@@ -1,0 +1,13 @@
+id: inter-font
+name: Inter
+description: Clean, very readable font for menus, bars and apps
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [inter-font]
+
+capabilities: [theme]
