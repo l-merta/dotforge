@@ -1,6 +1,6 @@
 id: wallust
 name: wallust
-description: Makes a color scheme from your wallpaper (pywal-style) and fills your config templates
+description: "Makes a color scheme from your wallpaper (pywal-style) and fills your config templates. Built from source: needs about 4 GB of memory"
 category: component
 
 platforms: [linux]
@@ -8,7 +8,9 @@ protocols: [wayland, x11]
 
 installation:
   arch:
-    aur: [wallust-bin]  # prebuilt: building wallust from source needs more than 3 GB of memory
+    # Built from source by the AUR helper: needs about 4 GB of memory
+    # (RAM + swap). There is no prebuilt package in the AUR.
+    aur: [wallust]
 
 capabilities: [colors, theme]
 
