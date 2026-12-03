@@ -1,0 +1,35 @@
+# Starship prompt, colored from the wallpaper by Noctalia.
+# Looks like:  ~/Projects/dotforge  main  ❯
+add_newline = false
+format = """$directory$git_branch$git_status$cmd_duration$line_break$character"""
+palette = "rice"
+
+[palettes.rice]
+primary = "{{colors.primary.default.hex}}"
+secondary = "{{colors.secondary.default.hex}}"
+tertiary = "{{colors.tertiary.default.hex}}"
+muted = "{{colors.outline.default.hex}}"
+error = "{{colors.error.default.hex}}"
+
+[directory]
+format = "[ $path]($style)[$read_only]($read_only_style) "
+style = "bold primary"
+truncation_length = 3
+truncate_to_repo = false
+home_symbol = "~"
+
+[git_branch]
+format = "[on](muted) [ $branch]($style) "
+style = "secondary"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "tertiary"
+
+[cmd_duration]
+format = "[took $duration]($style) "
+style = "muted"
+
+[character]
+success_symbol = "[❯](bold primary)"
+error_symbol = "[❯](bold error)"

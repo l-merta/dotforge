@@ -7,6 +7,15 @@ indicator-radius=110
 indicator-thickness=8
 show-failed-attempts
 ignore-empty-password
+clock
+indicator
+indicator-idle-visible
+timestr=%H:%M
+datestr=%a %d %b
+font-size=34
+effect-blur=9x4
+effect-vignette=0.4:0.8
+fade-in=0.25
 color=020805
 inside-color=020805cc
 inside-clear-color=020805cc

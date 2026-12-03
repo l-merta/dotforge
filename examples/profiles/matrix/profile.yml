@@ -13,9 +13,9 @@ device:
 
 applications:
   terminal: kitty
-  utilities: [fastfetch, btop, cava, cmatrix, pipes-sh, tty-clock, cbonsai, asciiquarium, yazi, neovim, lazygit]
-  media: [spotify, sptlrx, spotify-player, playerctl, mpv, imv]
-  system: [pipewire, xdg-user-dirs, pavucontrol, brightnessctl]
+  utilities: [starship, fastfetch, btop, cava, cmatrix, pipes-sh, tty-clock, cbonsai, asciiquarium, yazi, neovim, lazygit]
+  media: [spotify, sptlrx, spotify-player, playerctl, mpv, mpv-mpris, imv]
+  system: [pipewire, libnotify, networkmanager, xdg-user-dirs, pavucontrol, brightnessctl]
 
 rice:
   compositor: niri
@@ -24,10 +24,10 @@ rice:
     launcher: fuzzel
     notifications: mako
     display_manager: sddm
-    lockscreen: swaylock
+    lockscreen: swaylock-effects
     wallpaper: awww
     idle: swayidle
-  extras: [waypaper, wallust, cliphist, jetbrains-mono-nerd, papirus-icons, bibata-cursor]
+  extras: [waypaper, wallust, adw-gtk-theme, qt6ct, cliphist, jetbrains-mono-nerd, papirus-icons, bibata-cursor]
   login_screen:
     theme: where-is-my-sddm-theme
     background: assets/wallpapers/matrix-rain.jpg

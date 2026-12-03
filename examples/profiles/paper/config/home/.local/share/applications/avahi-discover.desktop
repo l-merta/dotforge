@@ -1,0 +1,5 @@
+# Hidden from the app launcher by the Paper profile.
+[Desktop Entry]
+Type=Application
+Name=avahi-discover
+Hidden=true

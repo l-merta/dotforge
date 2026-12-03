@@ -1,0 +1,6 @@
+# Hidden from the app launcher by the Matrix profile (the quick settings
+# panel's Network button still opens it).
+[Desktop Entry]
+Type=Application
+Name=Advanced Network Configuration
+Hidden=true

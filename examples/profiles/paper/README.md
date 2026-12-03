@@ -1,7 +1,7 @@
 # Paper
 
 A light, soft, pastel desktop. Windows and panels look like rounded paper
-cards floating over a gradient. It uses Hyprland for the windows and
+cards floating over paper-cut pastel landscapes. It uses Hyprland for the windows and
 **Noctalia** for everything else. Noctalia is an "all-in-one shell": one
 program that draws the bar, the dock, the app launcher, notifications, the
 wallpaper picker, the lock screen and the power menu, and makes colors from
@@ -14,9 +14,10 @@ program and config.
 |---|---|
 | Window manager | Hyprland (bouncy animations, big rounded corners, soft shadows) |
 | Bar, dock, launcher, notifications, lock screen, power menu | Noctalia |
-| Wallpapers and colors | Noctalia's wallpaper picker; it recolors the shell, window borders and the terminal |
+| Wallpapers and colors | Five paper-cut landscapes in Noctalia's wallpaper picker; each one recolors the shell, window borders, the terminal, the prompt, and GTK and Qt apps (file manager, settings windows) |
 | Login screen | SDDM + Astronaut theme, light version with the paper-blush wallpaper |
-| Terminal | kitty with light colors |
+| Terminal | kitty with light colors and the Starship prompt |
+| Apps | Firefox, Nautilus (files), Obsidian (notes), Spotify, mpv |
 | Music | Spotify, sptlrx (lyrics in the terminal), Noctalia's media widget with a visualizer |
 
 ## Keys

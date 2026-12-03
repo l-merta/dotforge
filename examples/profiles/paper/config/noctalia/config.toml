@@ -6,6 +6,27 @@
 [shell]
 corner_radius_scale = 1.6            # extra round: soft "paper card" look
 font_family         = "Noto Sans"
+time_format         = "{:%H:%M}"     # 24-hour clock everywhere
+date_format         = "%A, %d %B"
+show_location       = false          # no "No location set" card text
+avatar_path         = "~/.local/share/rice/avatar.png"
+
+# Power menu: lock first, shut down last (and in red), so Enter is safe.
+[shell.session]
+grid         = true
+grid_columns = 5
+
+[[shell.session.actions]]
+action = "lock"
+[[shell.session.actions]]
+action = "suspend"
+[[shell.session.actions]]
+action = "logout"
+[[shell.session.actions]]
+action = "reboot"
+[[shell.session.actions]]
+action  = "shutdown"
+variant = "destructive"
 
 [shell.animation]
 speed = 0.9
@@ -23,7 +44,8 @@ session_placement        = "floating"
 clipboard_placement      = "floating"
 
 [shell.launcher]
-layout   = "full"
+layout        = "full"
+sort_by_usage = true
 width    = 820
 app_grid = true
 
@@ -50,12 +72,19 @@ terminal_colors  = "standard"
 [theme.templates]
 enable_builtin_templates   = true
 enable_community_templates = false
+# Built-in templates: GTK and Qt apps (file manager, settings windows), btop
+# and cava get the same pastel colors as the shell.
+builtin_ids = ["gtk3", "gtk4", "qt", "btop", "cava"]
 
 # Our own templates: Hyprland window borders and the kitty terminal.
 [theme.templates.user.hyprland]
 input_path  = "templates/hyprland-colors.lua"
 output_path = "$XDG_CONFIG_HOME/hypr/colors.lua"
 post_hook   = "hyprctl reload"
+
+[theme.templates.user.starship]
+input_path  = "templates/starship.toml"
+output_path = "$XDG_CONFIG_HOME/starship.toml"
 
 [theme.templates.user.kitty]
 input_path  = "templates/kitty-colors.conf"
@@ -73,9 +102,38 @@ background_opacity = 0.9
 
 [lockscreen]
 enabled         = true
+blurred_desktop = true
 blur_intensity  = 0.7
 tint_intensity  = 0.2
 transition      = ["disc"]
+
+# Big clock and date on the lock screen, above the password box.
+[lockscreen_widgets]
+enabled = true
+
+[lockscreen_widgets.widget.clock_main]
+type       = "clock"
+cx         = 0.5
+cy         = 0.28
+box_width  = 520.0
+box_height = 150.0
+
+[lockscreen_widgets.widget.clock_main.settings]
+format      = "{:%H:%M}"
+center_text = true
+shadow      = true
+
+[lockscreen_widgets.widget.date_main]
+type       = "clock"
+cx         = 0.5
+cy         = 0.38
+box_width  = 520.0
+box_height = 50.0
+
+[lockscreen_widgets.widget.date_main.settings]
+format      = "{:%A, %d %B}"
+center_text = true
+shadow      = true
 
 [idle.behavior.lock]
 timeout = 300
@@ -107,6 +165,12 @@ start  = ["launcher", "workspaces", "media"]
 center = ["clock"]
 end    = ["tray", "notifications", "network", "volume", "battery", "wallpaper", "control-center", "session"]
 
+[widget.media]
+hide_when_no_media = true
+
+[widget.volume]
+show_label = true
+
 [widget.clock]
 format         = "{:%H:%M  ·  %a %d %b}"
 tooltip_format = "{:%A, %B %d, %Y}"
@@ -126,7 +190,7 @@ magnification       = true
 magnification_scale = 1.4
 show_dots           = true
 launcher_position   = "start"
-pinned              = ["kitty", "org.gnome.Nautilus", "spotify", "obsidian"]
+pinned              = ["firefox", "kitty", "org.gnome.Nautilus", "spotify", "obsidian"]
 
 [control_center.media]
 show_visualizer = true

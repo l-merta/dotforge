@@ -21,8 +21,7 @@
   },
 
   "niri/workspaces": {
-    "format": "{icon}",
-    "format-icons": { "active": "[{index}]", "default": "{index}" }
+    "format": "{index}"
   },
 
   "niri/window": {

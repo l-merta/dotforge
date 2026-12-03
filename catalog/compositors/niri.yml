@@ -10,7 +10,7 @@ installation:
   arch:
     packages: [niri]
 
-dependencies: [xdg-desktop-portal-gnome]
+dependencies: [xdg-desktop-portal-gnome, xwayland-satellite]
 
 capabilities: [compositor, window-management, keybindings, workspaces, animations]
 

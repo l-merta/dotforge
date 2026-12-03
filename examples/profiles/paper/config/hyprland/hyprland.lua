@@ -37,6 +37,10 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
+    hl.exec_cmd("rice-session-setup")        -- home folders, file manager sidebar, Qt colors
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-light")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme Papirus")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface font-name 'Noto Sans 11'")

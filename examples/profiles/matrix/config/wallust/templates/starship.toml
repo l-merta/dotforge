@@ -1,0 +1,33 @@
+# Starship prompt, green from the wallpaper (wallust). Looks like:
+#   you@matrix ~/projects/dotforge on  main
+#   $
+add_newline = false
+format = """$username[@matrix](bold {{color10}}) $directory$git_branch$git_status$cmd_duration$line_break$character"""
+
+[username]
+show_always = true
+format = "[$user]($style)"
+style_user = "bold {{color10}}"
+style_root = "bold red"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "{{color2}}"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+format = "[on](dimmed {{color8}}) [ $branch]($style) "
+style = "{{color10}}"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "{{color11}}"
+
+[cmd_duration]
+format = "[took $duration]($style) "
+style = "{{color8}}"
+
+[character]
+success_symbol = "[\\$](bold {{color10}})"
+error_symbol = "[\\$](bold red)"

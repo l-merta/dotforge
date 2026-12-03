@@ -1,0 +1,11 @@
+id: xwayland-satellite
+name: xwayland-satellite
+description: Runs older X11 apps (for example Spotify) on Wayland compositors without built-in Xwayland, such as niri
+category: application
+
+platforms: [linux]
+protocols: [wayland]
+
+installation:
+  arch:
+    packages: [xwayland-satellite]

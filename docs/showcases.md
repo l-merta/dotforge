@@ -10,7 +10,7 @@ screen and the lock screen to match.
 |---|---|---|---|
 | Look | Snowy mountains at night, glass and blur | Light pastel, rounded "paper cards" | Dark terminal green, hacker style |
 | Window manager | Hyprland | Hyprland | niri (scrolling) |
-| Built from | Separate programs: Waybar, rofi, SwayNC, hyprlock, wlogout | One all-in-one shell: Noctalia | Separate programs: Waybar, fuzzel, mako, swaylock |
+| Built from | Separate programs: Waybar, rofi, SwayNC, hyprlock, SwayOSD | One all-in-one shell: Noctalia | Separate programs: Waybar, fuzzel, mako, swaylock-effects |
 | Colors from the wallpaper | matugen (Material You colors) | Noctalia (built in) | wallust (16-color terminal palette) |
 | Wallpaper picker | rofi strip (Super+W) and Waypaper | Noctalia's picker (Super+W) | Waypaper (Super+W) |
 | Login screen | Astronaut theme, dark | Astronaut theme, light | Where is my SDDM theme (just a password field) |
