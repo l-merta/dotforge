@@ -93,7 +93,8 @@
     "mpris": {
       "image-size": 56,
       "image-radius": 12,
-      "blur": false
+      "blur": false,
+      "autohide": true
     }
   }
 }
