@@ -16,3 +16,5 @@ config/btop/
 config/qt6ct/
 config/mpv/
 config/imv/
+config/kitty/opacity.conf
+config/cava/shaders/

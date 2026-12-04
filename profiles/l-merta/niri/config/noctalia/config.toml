@@ -46,12 +46,16 @@ wallpaper_placement      = "floating"
 session_placement        = "floating"
 clipboard_placement      = "floating"
 
+# A plain search box with a list of apps: no category sidebar, no
+# settings button.
 [shell.launcher]
-layout        = "full"
-sort_by_usage = true
-width         = 640
-app_grid      = false               # a tidy list, not a half-empty grid
-compact       = true
+layout               = "simple"
+categories           = false
+show_settings_button = false
+sort_by_usage        = true
+width                = 640
+app_grid             = false        # a tidy list, not a half-empty grid
+compact              = true
 
 [shell.window_switcher]
 style = "carousel"
@@ -156,18 +160,19 @@ blurred_desktop = false
 wallpaper       = "~/.local/share/dotforge/wallpapers/mountains.jpg"
 transition      = ["disc"]
 
-# A big clock and the date above the password box. Positions are pixels on
-# a 1920x1080 layout; Noctalia scales them to your screen. Noctalia copies
-# this layout into ~/.local/state/noctalia/settings.toml on its first start
-# and that copy wins afterwards (move things with:
-# noctalia msg lockscreen-widgets edit-toggle).
+# A big clock, the date, your round avatar and one password box, on every
+# monitor. Noctalia keeps this layout per monitor in
+# ~/.local/state/noctalia/settings.toml, so rice-lockscreen-setup writes it
+# there before Noctalia's first start (one copy per monitor). The two
+# widgets below are only a fallback. Move things with:
+# noctalia msg lockscreen-widgets edit-toggle
 [lockscreen_widgets]
 enabled = true
 
 [lockscreen_widgets.widget.clock_main]
 type             = "clock"
 cx               = 960.0
-cy               = 300.0
+cy               = 240.0
 box_width        = 560.0
 box_height       = 160.0
 placement_width  = 1920.0
@@ -177,11 +182,12 @@ placement_height = 1080.0
 format      = "{:%H:%M}"
 center_text = true
 shadow      = true
+background  = false
 
 [lockscreen_widgets.widget.date_main]
 type             = "clock"
 cx               = 960.0
-cy               = 410.0
+cy               = 340.0
 box_width        = 560.0
 box_height       = 50.0
 placement_width  = 1920.0
@@ -191,6 +197,7 @@ placement_height = 1080.0
 format      = "{:%A %d. %B}"
 center_text = true
 shadow      = true
+background  = false
 
 [idle.behavior.lock]
 timeout = 600
@@ -207,12 +214,13 @@ enabled = true
 # the desktop-1 inspiration). No background, no pills: white text and icons
 # straight on the wallpaper. Click the clock for the control center.
 # ---------------------------------------------------------------------------
-[bar]
-hover_highlight = false
-
 [bar.main]
 position           = "top"
+hover_highlight    = false
+font_weight        = 700
 thickness          = 30
+# 0 = no background. On bright wallpapers rice-wallpaper-hook raises this
+# to a dark see-through band so the white text stays readable.
 background_opacity = 0.0
 compositor_blur    = false
 radius             = 0
@@ -229,14 +237,22 @@ end    = ["tray", "weather", "caffeine", "nightlight", "notifications", "wifi", 
 
 # Dots, with the current workspace as a wider pill. No numbers.
 [widget.workspaces]
-style       = "minimal"
-show_labels = false
+style              = "regular"
+show_labels        = false
+pill_scale         = 0.45
+active_pill_size   = 3.0
+inactive_pill_size = 1.0
+focused_color      = "#ffffff"
+occupied_color     = "#ffffffb3"
+empty_color        = "#ffffff73"
 
 [widget.media]
+color = "#ffffff"
 hide_when_no_media = true
 max_length         = 240
 
 [widget.clock]
+color = "#ffffff"
 format         = "{:%a %-d %b     %H:%M}"
 tooltip_format = "{:%A %d. %B %Y}"
 font_weight    = 700
@@ -245,14 +261,17 @@ font_weight    = 700
 left = "panel-toggle control-center"
 
 [widget.weather]
+color = "#ffffff"
 show_condition   = false
 show_temperature = true
 
 [widget.volume]
+color = "#ffffff"
 show_label = false
 
 # Only shows up on a machine with a battery (a laptop).
 [widget.battery]
+color = "#ffffff"
 device     = "auto"
 show_label = true
 
@@ -260,6 +279,7 @@ show_label = true
 # Wi-Fi list in a small terminal window (nmtui) instead of Noctalia's
 # animated network panel.
 [widget.wifi]
+color = "#ffffff"
 type       = "network"
 show_label = false
 
@@ -267,7 +287,17 @@ show_label = false
 left = "exec sh -c '\"$HOME/.local/bin/rice-wifi\"'"
 
 [widget.tray]
+color        = "#ffffff"
 hide_passive = true
+
+[widget.caffeine]
+color = "#ffffff"
+
+[widget.nightlight]
+color = "#ffffff"
+
+[widget.notifications]
+color = "#ffffff"
 
 # ---------------------------------------------------------------------------
 # The dock: bottom of the screen, icons grow under the mouse

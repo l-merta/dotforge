@@ -4,8 +4,11 @@
 # colors). Noctalia runs this after every color change.
 #
 # Where the icon comes from, first match wins:
-#   1. ~/.local/share/rice/icons/<wallpaper name>.png       (shipped: mountains)
-#   2. <wallpaper folder>/.icons/<wallpaper name>.png       (your own)
+#   1. <wallpaper folder>/.icons/<name>.png              (your own)
+#   2. ~/.local/share/rice/icons/<name>.png              (shipped: mountains,
+#      invincible = the italic I, the-last-of-us = a firefly)
+#   An icon fits when its name is the start of the wallpaper's name, so
+#   invincible.png serves invincible-1.jpg, invincible-2.png and so on.
 #   3. A logo on a dark background (Targaryen, SmartShark): the logo is cut out.
 #   4. Nothing fits: fastfetch shows the Arch logo in the theme's colors.
 # An icon is a white shape on a transparent background; only its shape counts.
@@ -19,8 +22,12 @@ wall="$(cat "$cache/current-wallpaper" 2>/dev/null)"
 [ -f "$wall" ] || { rm -f "$out"; exit 0; }
 base="$(basename "${wall%.*}")"
 mask=""
-for f in "$HOME/.local/share/rice/icons/$base.png" "$(dirname "$wall")/.icons/$base.png"; do
-  [ -f "$f" ] && { mask="$f"; break; }
+for dir in "$(dirname "$wall")/.icons" "$HOME/.local/share/rice/icons"; do
+  for f in "$dir"/*.png; do
+    [ -f "$f" ] || continue
+    name="$(basename "${f%.png}")"
+    case "$base" in "$name"|"$name"-*) mask="$f"; break 2 ;; esac
+  done
 done
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT

@@ -543,8 +543,23 @@ fn make_link(step: &LinkStep) -> Result<(), String> {
   if points_to(target, source) {
     return Ok(()); // the link is already there
   }
+  // Installing a package earlier in this run can create an empty config
+  // folder (for example an AUR build making ~/.config/spicetify/Themes).
+  // There's nothing in it to keep, so it makes room for the link.
+  if !target.is_symlink() && target.is_dir() && holds_no_files(target) {
+    fs::remove_dir_all(target)
+      .map_err(|e| format!("can't remove the empty folder {}: {e}", target.display()))?;
+  }
   std::os::unix::fs::symlink(source, target)
     .map_err(|e| format!("can't create the link {}: {e}", target.display()))
+}
+
+/// True when a folder holds only (empty) folders: no files or links at all.
+fn holds_no_files(dir: &Path) -> bool {
+  walkdir::WalkDir::new(dir)
+    .min_depth(1)
+    .into_iter()
+    .all(|entry| entry.map(|e| e.file_type().is_dir()).unwrap_or(false))
 }
 
 /// Copies a file into `dir`, or a folder's contents into `dir`.
@@ -710,6 +725,17 @@ mod tests {
         ),
       ]
     );
+  }
+
+  #[test]
+  fn a_folder_with_only_empty_folders_holds_no_files() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path().join("spicetify");
+    fs::create_dir_all(root.join("Themes")).unwrap();
+    fs::create_dir_all(root.join("Extensions")).unwrap();
+    assert!(holds_no_files(&root));
+    fs::write(root.join("Themes/user.css"), "x").unwrap();
+    assert!(!holds_no_files(&root));
   }
 
   #[test]

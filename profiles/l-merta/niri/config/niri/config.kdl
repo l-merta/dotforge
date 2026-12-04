@@ -125,7 +125,7 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 // ---------------------------------------------------------------------------
 // niri does not put ~/.local/bin on PATH, so these use $HOME/.local/bin.
 // Noctalia: mark its first-start welcome dialog as done, then start it.
-spawn-sh-at-startup "mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; exec \"$HOME/.local/bin/rice-vm-safe\" noctalia"
+spawn-sh-at-startup "mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; \"$HOME/.local/bin/rice-lockscreen-setup\"; exec \"$HOME/.local/bin/rice-vm-safe\" noctalia"
 spawn-sh-at-startup "$HOME/.local/bin/rice-session-setup"
 spawn-sh-at-startup "sleep 3; $HOME/.local/bin/rice-wallpaper-hook --restore"
 
@@ -221,7 +221,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^(org.gnome.Nautilus|obsidian)$"
+    match app-id="^(org.gnome.Nautilus|obsidian|md\.obsidian\.Obsidian)$"
     opacity 0.94
     background-effect {
         blur true

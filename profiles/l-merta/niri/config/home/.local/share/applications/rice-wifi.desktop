@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi
+Comment=Connect to a Wi-Fi network
+Exec=rice-wifi
+Icon=network-wireless
+StartupWMClass=rice-float
+NoDisplay=true

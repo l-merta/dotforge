@@ -1,4 +1,4 @@
-// System info in a box, with the theme's icon on the left, painted in the
+// System info, with the theme's icon on the left, painted in the
 // theme's colors (rice-fetch-icon makes ~/.cache/rice/fetch.png; themes
 // without an icon show the Arch logo). Runs when a terminal opens.
 {
@@ -16,17 +16,16 @@
     "key": { "width": 12 }
   },
   "modules": [
-    { "type": "custom", "format": "╭──────────────────" },
-    { "type": "title", "key": "│ 󰀄 user  ", "format": "{user-name}@{host-name}" },
-    { "type": "os", "key": "│  os    " },
-    { "type": "kernel", "key": "│ 󰘤 kernel" },
-    { "type": "wm", "key": "│ 󰕮 wm    " },
-    { "type": "packages", "key": "│ 󰏖 pkgs  " },
-    { "type": "cpu", "key": "│ 󰻠 cpu   ", "format": "{name}" },
-    { "type": "gpu", "key": "│ 󰢮 gpu   ", "format": "{name}" },
-    { "type": "memory", "key": "│ 󰍛 memory" },
-    { "type": "uptime", "key": "│ 󰅐 uptime" },
-    { "type": "custom", "format": "╰──────────────────" },
-    { "type": "colors", "symbol": "circle", "paddingLeft": 2 }
+    { "type": "title", "key": "󰀄 user  ", "format": "{user-name}@{host-name}" },
+    { "type": "os", "key": " os    " },
+    { "type": "kernel", "key": "󰘤 kernel" },
+    { "type": "wm", "key": "󰕮 wm    " },
+    { "type": "packages", "key": "󰏖 pkgs  " },
+    { "type": "cpu", "key": "󰻠 cpu   ", "format": "{name}" },
+    { "type": "gpu", "key": "󰢮 gpu   ", "format": "{name}" },
+    { "type": "memory", "key": "󰍛 memory" },
+    { "type": "uptime", "key": "󰅐 uptime" },
+    "break",
+    { "type": "colors", "symbol": "circle" }
   ]
 }

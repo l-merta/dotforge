@@ -15,6 +15,7 @@ source = auto
 method = noncurses
 
 [color]
+theme = "noctalia"
 
 [smoothing]
 monstercat = 1

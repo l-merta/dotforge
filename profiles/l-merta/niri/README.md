@@ -47,7 +47,7 @@ folder. The list is in `wallpapers.list`. The mountains picture is required
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Wi-Fi | nmtui in a small window | Click the Wi-Fi icon in the bar (or Super+Shift+N). Replaces Noctalia's animated network panel |
 | Login screen | SDDM + Astronaut theme | Blurred mountains, your round avatar, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it |
-| Lock screen | Noctalia | Always the mountains, with a big clock |
+| Lock screen | Noctalia | Always the mountains: a big clock, your round avatar and one password box on every monitor (set up by `rice-lockscreen-setup` the first time) |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
@@ -98,10 +98,14 @@ Picking a wallpaper also runs `rice-wallpaper-hook`, which:
   `assets/wallpapers/.animated/` with the same name, like The Last of Us),
   and stops it when you pick another wallpaper;
 - updates the icon next to fastfetch in the terminal: a small picture
-  for the theme (mountains, the Targaryen sigil, ...), painted in the
-  theme's colors. See `rice-fetch-icon` for where icons come from; drop a
+  for the theme (mountains, the Targaryen sigil, an italic "I" for
+  Invincible, a firefly for The Last of Us), painted in the theme's
+  colors. See `rice-fetch-icon` for where icons come from; drop a
   white-on-transparent PNG named like the wallpaper into
-  `assets/wallpapers/.icons/` to give any theme its own.
+  `assets/wallpapers/.icons/` to give any theme its own;
+- on bright wallpapers (Invincible), puts a dark see-through band behind
+  the top bar and makes terminals a little less see-through, so white
+  text stays readable. Dark wallpapers keep the bar fully clear.
 
 To add a theme, drop a picture into `assets/wallpapers/` (or add a line to
 `wallpapers.list`). It shows up in the picker straight away.
