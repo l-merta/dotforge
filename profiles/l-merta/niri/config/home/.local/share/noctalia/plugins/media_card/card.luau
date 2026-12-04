@@ -7,9 +7,9 @@
 -- Hidden when nothing plays. Covers from the web are saved to
 -- ~/.cache/rice/covers/ first (Noctalia only shows local images).
 
-local WIDTH = 460
-local HEIGHT = 132
-local COVER = 104
+local WIDTH = 420
+local HEIGHT = 124
+local COVER = 96
 
 local visible = nil
 local coverFor = "" -- artUrl the current cover belongs to
@@ -31,15 +31,18 @@ local function playerName(busName)
 end
 
 local function cacheName(url)
+  -- Hash only the ends and the length: a data: URL can be hundreds of KB,
+  -- and hashing all of it runs over Noctalia's per-call CPU budget.
+  local key = #url .. ":" .. string.sub(url, 1, 128) .. string.sub(url, -128)
   local h = 5381
-  for i = 1, #url do
-    h = (h * 33 + string.byte(url, i)) % 4294967296
+  for i = 1, #key do
+    h = (h * 33 + string.byte(key, i)) % 4294967296
   end
   return noctalia.expandPath("~/.cache/rice/covers/" .. string.format("%08x", h))
 end
 
 -- Make sure the cover for this artUrl is a local file; render again when it is.
-local function fetchCover(url)
+local function fetchCover(url, player)
   if url == coverFor then
     return
   end
@@ -72,12 +75,10 @@ local function fetchCover(url)
     end
   end
   if string.sub(url, 1, 5) == "data:" then
-    -- data:image/png;base64,....  -> decode with the base64 tool
-    local comma = string.find(url, ",", 1, true)
-    if comma == nil then
-      return
-    end
-    noctalia.runAsync({ "sh", "-c", 'mkdir -p "$(dirname "$1")" && printf %s "$2" | base64 -d > "$1"', "sh", dest, string.sub(url, comma + 1) },
+    -- data:image/png;base64,....  Too big to pass as an argument (Linux caps
+    -- one at 128 KB), so ask playerctl for it again inside the shell and
+    -- decode it there.
+    noctalia.runAsync({ "sh", "-c", 'mkdir -p "$(dirname "$1")" && playerctl --player="$2" metadata mpris:artUrl | sed "s/^data:[^,]*,//" | base64 -d > "$1.part" && mv "$1.part" "$1"', "sh", dest, player },
       function(result)
         done(result.exitCode == 0)
       end)
@@ -108,7 +109,7 @@ local function render(player)
   if coverPath ~= nil then
     cover = ui.image({ path = coverPath, width = COVER, height = COVER, radius = 12, fit = "cover" })
   else
-    cover = ui.box({ width = COVER, height = COVER, radius = 12, fill = "surface_variant/0.6" })
+    cover = ui.box({ width = COVER, height = COVER, radius = 12, fill = "surface_container/0.6" })
   end
 
   local textWidth = WIDTH - COVER - 28 - 14 - 56
@@ -148,6 +149,6 @@ function update()
   if not show then
     return
   end
-  fetchCover(player.artUrl or "")
+  fetchCover(player.artUrl or "", playerName(player.busName))
   render(player)
 end

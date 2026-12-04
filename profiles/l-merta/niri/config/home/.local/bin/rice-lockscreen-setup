@@ -38,12 +38,15 @@ media_widget() {
 type = "rice/media_card:card"
 output = "$1"
 cx = 960.0
-cy = 860.0
-box_width = 460.0
-box_height = 132.0
+cy = 815.0
+box_width = 420.0
+box_height = 124.0
 placement_width = 1920.0
 placement_height = 1080.0
 rotation = 0.0
+
+[lockscreen_widgets.widget."media@$1".settings]
+background = false
 TOML
 }
 
