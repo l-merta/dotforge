@@ -25,8 +25,8 @@ margin=20
 gap=14
 
 # field <json> <name>: the value of "name" (a number, true/false, null or
-# the first number of a [a,b] pair). Window titles come before the layout
-# fields in niri's output, so only "id" is read from the very start.
+# the first number of a [a,b] pair). sed takes the last match, and niri
+# writes the window title before these fields, so a title can't fool it.
 field() {
   printf '%s' "$1" | sed -n "s/.*\"$2\":\[\{0,1\}\(true\|false\|null\|-\{0,1\}[0-9][0-9.]*\).*/\1/p" | head -n 1
 }
