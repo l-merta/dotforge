@@ -14,11 +14,14 @@ if [ ! -s "$bookmarks" ]; then   # keep bookmarks you made yourself
   printf 'file://%s Projects\n' "$HOME/Projects" >> "$bookmarks"
 fi
 
-# Avatar (lock screen, control center): put your own square picture at
-# ~/.face to replace the default snowflake. For the login screen, see
+# Avatar (lock screen, control center): the profile picture that
+# get-wallpapers.sh copied (profile-pic.png), else the snowflake. A ~/.face
+# you put there yourself is kept. For the login screen, see
 # scripts/login-avatar.sh in the profile.
-if [ ! -e "$HOME/.face" ]; then
-  cp "$HOME/.local/share/rice/avatar.png" "$HOME/.face"
+pic="$HOME/.local/share/dotforge/wallpapers/.avatar.png"
+snowflake="$HOME/.local/share/rice/avatar.png"
+if [ ! -e "$HOME/.face" ] || { [ -f "$pic" ] && cmp -s "$HOME/.face" "$snowflake"; }; then
+  if [ -f "$pic" ]; then cp "$pic" "$HOME/.face"; else cp "$snowflake" "$HOME/.face"; fi
 fi
 
 # Qt apps: qt6ct needs full paths, so write its settings once. Noctalia

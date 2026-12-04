@@ -25,3 +25,9 @@ targaryen.png      file  targaryen-wallpaper.png
 invincible-1.jpg   file  mark-grayson-1.jpg
 invincible-2.png   file  mark-grayson-2.png
 smartshark.png     file  smartshark.png
+
+# Your profile picture (login screen, lock screen, control center). Not a
+# wallpaper: the dot in the name keeps it out of the picker. Save a square
+# picture as profile-pic.png in your wallpaper folder. Without it you get
+# the snowflake.
+.avatar.png        file  profile-pic.png

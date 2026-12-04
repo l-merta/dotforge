@@ -146,8 +146,10 @@ animated wallpaper: put `ANIMATED_WALLPAPERS=no` in
 - Most things can be changed in Noctalia's settings window (Super+comma).
   Those changes are saved in `~/.local/state/noctalia/settings.toml` and
   win over `config/noctalia/config.toml`.
-- Your avatar (lock screen, control center): put a square picture at
-  `~/.face`. For the login screen, run `scripts/login-avatar.sh` after.
+- Your profile picture (login screen, lock screen, control center): save a
+  square picture as `profile-pic.png` in your wallpaper folder before
+  `get-wallpapers.sh`. Without one you get a snowflake. To change it later,
+  put a new square picture at `~/.face` and run `scripts/login-avatar.sh`.
 - Weather location: `address` under `[location]` in
   `config/noctalia/config.toml`.
 
