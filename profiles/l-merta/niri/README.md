@@ -43,6 +43,7 @@ are here for personal use.
 | Lock screen | Noctalia | Always the mountains: a big clock, your round avatar and one password box on every monitor (set up by `rice-lockscreen-setup` the first time) |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
+| Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a song plays to see its synced lyrics |
 | Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
 | Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
@@ -59,7 +60,7 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+A | Control center (weather, calendar, music, sound, system) |
 | Super+E / Super+B | Files / browser |
 | Super+Left / Right | Scroll to the window on the left / right |
-| Super+Ctrl+Left / Right | Move the window left / right. A lone window snaps to that edge (same size); the other direction brings it back to the middle |
+| Super+Ctrl+Left / Right | Move the window left / right |
 | Super+Up / Down | Workspace above / below |
 | Super+1 … 6, Super+Shift+1 … 6 | Go to a workspace / move the window there (the number keys on the top row) |
 | Super+Shift+Left / Right | Other monitor |

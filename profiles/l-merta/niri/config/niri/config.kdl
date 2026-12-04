@@ -16,7 +16,7 @@
 //   Super+E                files             Super+B                browser
 //   Super+C                close window      Super+F / Super+Shift+F  full width / fullscreen
 //   Super+T                float/tile        Super+Left/Right       scroll
-//   Super+Ctrl+Left/Right  move/snap window  Super+Up/Down          workspaces
+//   Super+Ctrl+Left/Right  move the window   Super+Up/Down          workspaces
 //   Super+Tab / Super+O    overview          Super+V                clipboard
 //   Super+L                lock              Super+Delete           power menu
 //   Super+comma            Noctalia settings Print                  screenshot of an area
@@ -323,11 +323,8 @@ binds {
     Mod+Alt+Up   { focus-window-up; }
     Mod+Alt+Down { focus-window-down; }
 
-    // Several windows: swap places in the strip. A lone (centered) window:
-    // slide it to the left/right edge, same size; the other direction
-    // brings it back to the middle. See ~/.local/bin/rice-snap.
-    Mod+Ctrl+Left  { spawn-sh "$HOME/.local/bin/rice-snap left"; }
-    Mod+Ctrl+Right { spawn-sh "$HOME/.local/bin/rice-snap right"; }
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
     Mod+Ctrl+Up    { move-column-to-workspace-up; }
     Mod+Ctrl+Down  { move-column-to-workspace-down; }
 
