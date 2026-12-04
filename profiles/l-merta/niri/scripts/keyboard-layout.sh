@@ -7,6 +7,6 @@
 # and the text console (/etc/vconsole.conf). Needs sudo once; you'll see it
 # the next time the login screen shows.
 set -e
-sudo localectl set-x11-keymap cz pc105 qwertz
+sudo localectl set-x11-keymap cz pc105   # plain "cz" is already QWERTZ
 sudo localectl set-keymap --no-convert cz-qwertz
 echo "Keyboard layout set to Czech (QWERTZ) for the login screen and console."
