@@ -37,7 +37,7 @@ media_widget() {
 type = "media_player"
 output = "$1"
 cx = 960.0
-cy = 850.0
+cy = 870.0
 box_width = 400.0
 box_height = 157.0
 placement_width = 1920.0
