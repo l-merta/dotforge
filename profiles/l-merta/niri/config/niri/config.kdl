@@ -327,8 +327,8 @@ binds {
     Mod+Ctrl+Right { move-column-right; }
     // A lone (centered) window: slide it to the left/right edge, same size;
     // the other direction brings it back to the middle. ~/.local/bin/rice-snap
-    Mod+Ctrl+Alt+Left  { spawn-sh "$HOME/.local/bin/rice-snap left"; }
-    Mod+Ctrl+Alt+Right { spawn-sh "$HOME/.local/bin/rice-snap right"; }
+    Mod+Alt+Left  { spawn-sh "$HOME/.local/bin/rice-snap left"; }
+    Mod+Alt+Right { spawn-sh "$HOME/.local/bin/rice-snap right"; }
     Mod+Ctrl+Up    { move-column-to-workspace-up; }
     Mod+Ctrl+Down  { move-column-to-workspace-down; }
 
@@ -361,10 +361,10 @@ binds {
 
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
-    // Narrower / wider. Super+Alt+Left/Right work on any layout; on the
+    // Narrower / wider. Super+Shift+Alt+Left/Right work on any layout; on the
     // Czech one "-" is next to the right Shift and "=" is right of "é".
-    Mod+Alt+Left  { set-column-width "-10%"; }
-    Mod+Alt+Right { set-column-width "+10%"; }
+    Mod+Shift+Alt+Left  { set-column-width "-10%"; }
+    Mod+Shift+Alt+Right { set-column-width "+10%"; }
     Mod+Minus { set-column-width "-10%"; }
     Mod+Equal { set-column-width "+10%"; }
     Mod+Shift+R { switch-preset-column-width; }

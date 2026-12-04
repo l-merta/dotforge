@@ -1,5 +1,5 @@
 #!/bin/sh
-# Slides a lone window to the left or right edge (Super+Ctrl+Alt+Left/Right).
+# Slides a lone window to the left or right edge (Super+Alt+Left/Right).
 #   rice-snap left | right
 #
 # niri keeps a window that is alone on a workspace in the middle (you like
@@ -10,12 +10,10 @@
 #   middle --Left--> left edge --Right--> middle --Right--> right edge
 # With several windows side by side it does nothing: Super+Ctrl+Left/Right
 # swaps them.
+#
+# It reads niri's window info (JSON) with plain sed/awk, so it needs no
+# extra programs.
 set -eu
-
-if ! command -v jq >/dev/null 2>&1; then
-  notify-send "rice-snap" "jq is missing. Run dotforge apply again to install it." 2>/dev/null || true
-  exit 1
-fi
 
 dir=${1:-}
 case "$dir" in left|right) ;; *) echo "usage: rice-snap left|right" >&2; exit 2 ;; esac
@@ -26,33 +24,51 @@ case "$dir" in left|right) ;; *) echo "usage: rice-snap left|right" >&2; exit 2 
 margin=20
 gap=14
 
+# field <json> <name>: the value of "name" (a number, true/false, null or
+# the first number of a [a,b] pair). sed takes the last match, and niri
+# writes the window title before these fields, so a title can't fool it.
+field() {
+  printf '%s' "$1" | sed -n "s/.*\"$2\":\[\{0,1\}\(true\|false\|null\|-\{0,1\}[0-9][0-9.]*\).*/\1/p" | head -n 1
+}
+# second number of a [a,b] pair
+field2() {
+  printf '%s' "$1" | sed -n "s/.*\"$2\":\[[-0-9.]*,\(-\{0,1\}[0-9.]*\)\].*/\1/p" | head -n 1
+}
+
 win=$(niri msg -j focused-window)
-[ "$win" = "null" ] && exit 0
-out_w=$(niri msg -j focused-output | jq '.logical.width')
+[ -z "$win" ] || [ "$win" = "null" ] && exit 0
+out=$(niri msg -j focused-output)
 
-id=$(printf '%s' "$win" | jq '.id')
-floating=$(printf '%s' "$win" | jq '.is_floating')
-ws=$(printf '%s' "$win" | jq '.workspace_id')
-x=$(printf '%s' "$win" | jq '.layout.tile_pos_in_workspace_view[0] // 0')
-w=$(printf '%s' "$win" | jq '.layout.tile_size[0]')
+id=$(printf '%s' "$win" | sed -n 's/^{"id":\([0-9]*\).*/\1/p')
+[ -n "$id" ] || exit 0
+floating=$(field "$win" is_floating)
+ws=$(field "$win" workspace_id)
+x=$(field "$win" tile_pos_in_workspace_view)
+w=$(field "$win" tile_size)
+out_w=$(printf '%s' "$out" | sed -n 's/.*"logical":{[^}]*"width":\([0-9]*\).*/\1/p')
+[ "$x" = null ] || [ -z "$x" ] && x=0
 
-# Where the window should end up (left edge of the window, in pixels).
-if [ "$dir" = left ]; then
-  target=$margin
-else
-  target=$(echo "$out_w $w $margin" | awk '{ printf "%d", $1 - $2 - $3 }')
-fi
+edge() { # left edge x of a window snapped to side $1
+  if [ "$1" = left ]; then echo "$margin"
+  else echo "$out_w $w $margin" | awk '{ printf "%d", $1 - $2 - $3 }'; fi
+}
+target=$(edge "$dir")
 
 if [ "$floating" = false ]; then
-  columns=$(niri msg -j windows | jq --argjson ws "$ws" \
-    '[.[] | select(.workspace_id == $ws and (.is_floating | not)) | .layout.pos_in_scrolling_layout[0]] | unique | length')
+  # How many columns are in the strip on this workspace? One window per
+  # line ({"id":...), then count the different column numbers.
+  columns=$(niri msg -j windows | sed 's/},{"id":/}\n{"id":/g' |
+    grep "\"workspace_id\":$ws," | grep '"is_floating":false' |
+    sed -n 's/.*"pos_in_scrolling_layout":\[\([0-9]*\),.*/\1/p' | sort -u | wc -l)
   # Several windows side by side: leave them alone.
   [ "$columns" -gt 1 ] && exit 0
   # Alone and centered: lift it out of the strip (same size), then slide
   # it to the edge. A plain number for -y counts from the top of the free
   # area below the bar.
   niri msg action move-window-to-floating --id "$id"
-  nx=$(niri msg -j windows | jq --argjson id "$id" '.[] | select(.id == $id) | .layout.tile_pos_in_workspace_view[0] // 0')
+  now=$(niri msg -j windows | sed 's/},{"id":/}\n{"id":/g' | grep "^\[\{0,1\}{\"id\":$id,")
+  nx=$(field "$now" tile_pos_in_workspace_view)
+  [ "$nx" = null ] || [ -z "$nx" ] && nx=0
   dx=$(echo "$target $nx" | awk '{ printf "%+d", $1 - $2 }')
   niri msg action move-floating-window --id "$id" -x "$dx" -y "$gap"
   exit 0
@@ -61,11 +77,7 @@ fi
 # Already floating. If it is snapped to the other edge, pressing toward
 # the middle drops it back into the strip (centered again). Otherwise it
 # slides to the edge you pressed.
-if [ "$dir" = left ]; then
-  other=$(echo "$out_w $w $margin" | awk '{ printf "%d", $1 - $2 - $3 }')
-else
-  other=$margin
-fi
+if [ "$dir" = left ]; then other=$(edge right); else other=$(edge left); fi
 at_other=$(echo "$x $other" | awk '{ d = $1 - $2; print (d < 3 && d > -3) ? 1 : 0 }')
 if [ "$at_other" = 1 ]; then
   niri msg action move-window-to-tiling --id "$id"

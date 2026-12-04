@@ -19,7 +19,7 @@ applications:
   gaming: [steam, lutris]
   media: [spotify, spicetify, sptlrx, playerctl, mpv, mpv-mpris, imv]
   productivity: [brave, nautilus, obsidian]
-  utilities: [mission-center, jq, vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick]
+  utilities: [mission-center, vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick]
   system: [pipewire, rtkit, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
 
 rice:
