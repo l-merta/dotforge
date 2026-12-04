@@ -26,6 +26,7 @@ pub enum ActionState {
 }
 
 /// What the checks need to know about the machine.
+#[derive(Clone)]
 pub struct Context {
   pub root: PathBuf,
   pub user: String,
@@ -187,6 +188,20 @@ fn theme_config_file(theme_dir: &Path) -> String {
     })
     .filter(|v| !v.is_empty() && !v.contains(".."))
     .unwrap_or_else(|| "theme.conf".into())
+}
+
+/// `true` when the running kernel's modules are gone from
+/// `/usr/lib/modules`: an update in this run replaced the kernel. Services
+/// that need kernel modules (Docker's networking) can't start until a
+/// reboot then.
+pub fn kernel_replaced(root: &Path) -> bool {
+  let Ok(release) = fs::read_to_string("/proc/sys/kernel/osrelease") else {
+    return false;
+  };
+  let release = release.trim();
+  !release.is_empty()
+    && root.join("usr/lib/modules").is_dir()
+    && !root.join("usr/lib/modules").join(release).exists()
 }
 
 /// The command that performs `action`.
@@ -519,5 +534,20 @@ mod tests {
         .iter()
         .any(|(p, _)| p.ends_with("usr/share/sddm/themes/silent/backgrounds/mountains.jpg"))
     );
+  }
+
+  #[test]
+  fn a_missing_modules_folder_for_the_running_kernel_means_it_was_replaced() {
+    let Ok(release) = fs::read_to_string("/proc/sys/kernel/osrelease") else {
+      return;
+    };
+    let root = tempfile::tempdir().unwrap();
+    // No /usr/lib/modules at all (a container): nothing to say.
+    assert!(!kernel_replaced(root.path()));
+    let modules = root.path().join("usr/lib/modules");
+    fs::create_dir_all(modules.join("0.0.1-other")).unwrap();
+    assert!(kernel_replaced(root.path()));
+    fs::create_dir_all(modules.join(release.trim())).unwrap();
+    assert!(!kernel_replaced(root.path()));
   }
 }

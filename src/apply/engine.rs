@@ -10,6 +10,7 @@ use super::log::Runner;
 use super::plan::Plan;
 use super::prompt::DroppedChoice;
 use super::state::{ManagedEntry, ProfileState};
+use crate::catalog::model::SetupAction;
 use crate::system::compare::Comparison;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -143,7 +144,27 @@ pub fn execute(
           result.detail = Some(problem);
         }
         Ok(()) => {
-          let outcome = runner.run(command);
+          // A kernel update earlier in this run: start the service after
+          // the reboot instead of now, when it would fail.
+          let later = matches!(setup.action, SetupAction::EnableService { user: false, .. })
+            && ctx.systemd
+            && checks::kernel_replaced(&ctx.root);
+          let command = if later {
+            let quiet = Context {
+              systemd: false,
+              ..ctx.clone()
+            };
+            let command = checks::command_for(&setup.action, &quiet);
+            result.command = Some(command.to_string());
+            notes.insert(format!(
+              "{}: the kernel was updated, so it starts after you reboot",
+              setup.description
+            ));
+            command
+          } else {
+            command.clone()
+          };
+          let outcome = runner.run(&command);
           if outcome.success {
             result.status = StepStatus::Ok;
             if let Some(note) = checks::after_note(&setup.action) {
