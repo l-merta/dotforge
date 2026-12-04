@@ -1,0 +1,10 @@
+id: rtkit
+name: RealtimeKit
+description: Lets the sound system (PipeWire) run at high priority, so audio doesn't crackle under load
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [rtkit]

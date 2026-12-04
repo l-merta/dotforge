@@ -1,8 +1,0 @@
-// niri colors. Noctalia rewrites this file every time the wallpaper changes;
-// these are the starting colors (Mountains theme).
-layout {
-    focus-ring {
-        active-gradient from="#a9c8ff" to="#d6e4ff" angle=135
-        inactive-color "#2a3446"
-    }
-}

@@ -218,7 +218,6 @@ hide_when_empty   = false
 [widget.media]
 hide_when_no_media = true
 max_length         = 260
-circular_album_art = true
 
 [widget.clock]
 format         = "{:%H:%M  ·  %a %d. %b}"
@@ -266,7 +265,7 @@ magnification       = true
 magnification_scale = 1.35
 show_dots           = true
 launcher_position   = "start"
-pinned              = ["kitty", "brave-browser", "org.gnome.Nautilus", "code", "obsidian", "discord", "spotify-launcher", "steam", "net.lutris.Lutris"]
+pinned              = ["kitty", "brave-browser", "org.gnome.Nautilus", "com.microsoft.VSCode", "obsidian", "discord", "spotify-launcher", "steam", "net.lutris.Lutris"]
 
 # ---------------------------------------------------------------------------
 # Control center (Super+A): weather, calendar, music, sliders, system info

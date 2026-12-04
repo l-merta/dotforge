@@ -16,7 +16,7 @@
     "key": { "width": 12 }
   },
   "modules": [
-    { "type": "custom", "format": "╭──────────────────────────────────────────╮" },
+    { "type": "custom", "format": "╭──────────────────" },
     { "type": "title", "key": "│ 󰀄 user  ", "format": "{user-name}@{host-name}" },
     { "type": "os", "key": "│  os    " },
     { "type": "kernel", "key": "│ 󰘤 kernel" },
@@ -26,7 +26,7 @@
     { "type": "gpu", "key": "│ 󰢮 gpu   ", "format": "{name}" },
     { "type": "memory", "key": "│ 󰍛 memory" },
     { "type": "uptime", "key": "│ 󰅐 uptime" },
-    { "type": "custom", "format": "╰──────────────────────────────────────────╯" },
+    { "type": "custom", "format": "╰──────────────────" },
     { "type": "colors", "symbol": "circle", "paddingLeft": 2 }
   ]
 }

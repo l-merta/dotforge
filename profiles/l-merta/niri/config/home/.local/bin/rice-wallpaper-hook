@@ -48,25 +48,21 @@ apply() {
 
   local anim
   if anim="$(animation_for "$path")" && [ "$animated" != "no" ] && command -v mpvpaper >/dev/null; then
-    mpvpaper --layer background \
-      -o "no-audio loop panscan=1.0 hwdec=auto" \
+    # "bottom" puts it above Noctalia's still picture (but under windows);
+    # load-scripts=no keeps it out of the bar's music player and media keys.
+    mpvpaper --layer bottom \
+      -o "no-audio loop panscan=1.0 hwdec=auto load-scripts=no" \
       "${output:-ALL}" "$anim" >/dev/null 2>&1 &
     echo $! > "$pidfile"
   fi
 }
 
 if [ "$1" = "--restore" ]; then
-  # At login: read the wallpapers Noctalia remembers and start any animation.
-  state="$HOME/.local/state/noctalia/settings.toml"
-  [ -f "$state" ] || exit 0
-  # Lines look like:  [wallpaper.monitor.DP-1]  ...  path = "/..../x.gif"
-  awk '
-    /^\[wallpaper\.monitor\./ { out=$0; sub(/^\[wallpaper\.monitor\./,"",out); sub(/\]$/,"",out); next }
-    /^\[wallpaper\.default\]/ { out="ALL"; next }
-    /^\[/ { out="" }
-    out != "" && /^[ \t]*path[ \t]*=/ { p=$0; sub(/^[^"]*"/,"",p); sub(/".*$/,"",p); print out "\t" p }
-  ' "$state" | while IFS=$'\t' read -r output path; do
-    apply "$path" "$output"
+  # At login: ask Noctalia which wallpaper each monitor shows (it may take
+  # a few seconds to start), then start animations and make the picture.
+  for _ in $(seq 20); do noctalia msg wallpaper-get >/dev/null 2>&1 && break; sleep 1; done
+  niri msg outputs | sed -n 's/^Output .*(\(.*\))$/\1/p' | while read -r output; do
+    apply "$(noctalia msg wallpaper-get "$output" 2>/dev/null)" "$output"
   done
   exit 0
 fi

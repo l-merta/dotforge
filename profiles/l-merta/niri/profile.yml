@@ -23,7 +23,7 @@ applications:
   media: [spotify, spicetify, playerctl, mpv, mpv-mpris, imv]
   productivity: [brave, nautilus, obsidian]
   utilities: [vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick]
-  system: [pipewire, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
+  system: [pipewire, rtkit, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
 
 rice:
   compositor: niri
@@ -53,7 +53,7 @@ rice:
       PasswordFieldTextColor: "#e8f0ff"
       UserIconColor: "#a9c8ff"
       PasswordIconColor: "#a9c8ff"
-      LoginButtonBackgroundColor: "#a9c8ff"
-      LoginButtonTextColor: "#0b1626"
+      LoginButtonBackgroundColor: "#4f7fd9"
+      LoginButtonTextColor: "#ffffff"
       HighlightBackgroundColor: "#a9c8ff"
       SystemButtonsIconsColor: "#e8f0ff"

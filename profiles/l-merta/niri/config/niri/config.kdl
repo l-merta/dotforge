@@ -87,8 +87,8 @@ layout {
     }
     default-column-width { proportion 0.5; }
 
-    // Colors here are only the start; colors.kdl (made from the wallpaper
-    // by Noctalia, included at the bottom) replaces them.
+    // Colors here are only the start (Mountains); colors.kdl (made from the
+    // wallpaper by Noctalia, included at the bottom) replaces them.
     focus-ring {
         width 2
         active-color "#a9c8ff"
@@ -370,6 +370,7 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
-// Colors made from the wallpaper by Noctalia. Keep this line last so it
-// wins over the colors above.
-include "colors.kdl"
+// Colors made from the wallpaper by Noctalia (written on the first start
+// and on every wallpaper change). Keep this line last so it wins over the
+// colors above; "optional" means niri starts fine before the file exists.
+include optional=true "colors.kdl"

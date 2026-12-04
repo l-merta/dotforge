@@ -20,7 +20,7 @@ while read -r name kind source; do
   case "$kind" in
     url|video)
       echo "download $name ..."
-      if ! curl -fL --retry 2 -A "Mozilla/5.0" -e "$(echo "$source" | cut -d/ -f1-3)/" \
+      if ! curl -fL --retry 2 -e "$(echo "$source" | cut -d/ -f1-3)/" \
            -o "$dest/$name.part" "$source"; then
         rm -f "$dest/$name.part"; echo "FAILED   $name  ($source)"; missing=1; continue
       fi
@@ -31,14 +31,14 @@ while read -r name kind source; do
         mkdir -p "$dest/.animated"
         video="$dest/.animated/$name"
         # 1080p, 30 fps, no sound: smooth enough, and light on the computer.
-        if command -v ffmpeg >/dev/null && ffmpeg -loglevel error -y -i "$dest/$name.part" -an \
+        if command -v ffmpeg >/dev/null && ffmpeg -nostdin -loglevel error -y -i "$dest/$name.part" -an \
              -vf scale=-2:1080,fps=30 -c:v libx264 -crf 23 -movflags +faststart -f mp4 "$video.small"; then
           mv "$video.small" "$video"; rm -f "$dest/$name.part"
         else
           rm -f "$video.small"; mv "$dest/$name.part" "$video"
         fi
-        ffmpeg -loglevel error -y -i "$video" -frames:v 1 -q:v 2 "$dest/${name%.*}.jpg" \
-          || magick "${video}[0]" "$dest/${name%.*}.jpg"
+        ffmpeg -nostdin -loglevel error -y -i "$video" -frames:v 1 -q:v 2 "$dest/${name%.*}.jpg" \
+          || magick "${video}[0]" "$dest/${name%.*}.jpg" </dev/null
       else
         mv "$dest/$name.part" "$dest/$name"
       fi

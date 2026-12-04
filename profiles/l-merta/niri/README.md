@@ -13,7 +13,15 @@ window, and a color theme for each wallpaper.
 
 ## First time
 
+1. Steam needs Arch's 32-bit `multilib` repository: open `/etc/pacman.conf`
+   (`sudo nano /etc/pacman.conf`) and remove the `#` in front of the two
+   lines `[multilib]` and `Include = /etc/pacman.d/mirrorlist` below it.
+2. Update and reboot, so the new kernel is the one running (Docker needs
+   that): `sudo pacman -Syu`, then `reboot`.
+3. Get the wallpapers and apply the profile:
+
 ```sh
+sudo pacman -S --needed ffmpeg imagemagick     # used to shrink the animated wallpaper
 cd ~/dotforge/profiles/l-merta/niri
 ./get-wallpapers.sh ~/Pictures/Wallpapers   # the folder with your saved wallpapers
 dotforge profile apply ~/dotforge/profiles/l-merta/niri
