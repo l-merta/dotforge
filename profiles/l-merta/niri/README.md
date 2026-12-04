@@ -41,11 +41,12 @@ are here for personal use.
 | Bar, dock, launcher, control center, notifications, lock screen, power menu | Noctalia | A clean see-through top bar on every monitor (no boxes, just white text and icons; click the clock for the control center), a dock at the bottom |
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
-| Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it |
+| Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it, and `scripts/keyboard-layout.sh`, which makes the login screen use the Czech keyboard too |
 | Lock screen | Noctalia | Always the mountains: a big clock, your round avatar and one password box on every monitor (set up by `rice-lockscreen-setup` the first time) |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 
 ## Keys
@@ -73,7 +74,8 @@ Super is the Windows key. **Super+Shift+/** shows every key on screen.
 | Super+V | Clipboard history |
 | Super+N | Do not disturb |
 | Super+L | Lock |
-| Super+Escape | Power menu |
+| Super+Escape | Task manager (Mission Center: what is using the CPU and memory; end a stuck app) |
+| Super+Delete | Power menu |
 | Super+comma | Noctalia's settings |
 | Super+D | Show or hide the dock |
 | Print | Screenshot of an area |
