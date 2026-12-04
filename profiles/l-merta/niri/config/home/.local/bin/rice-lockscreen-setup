@@ -28,7 +28,8 @@ outputs=$(niri msg outputs 2>/dev/null | sed -n 's/^Output .*(\(.*\))$/\1/p')
 [ -n "$outputs" ] || exit 0
 
 # The song that's playing (cover, title, artist), under the password box.
-# Hidden when nothing plays.
+# Hidden when nothing plays. The box has the widget's own shape (cover plus
+# text, about 2.55 wide to 1 high); a flatter box shrinks everything.
 media_widget() {
   cat <<TOML
 
@@ -36,15 +37,17 @@ media_widget() {
 type = "media_player"
 output = "$1"
 cx = 960.0
-cy = 940.0
-box_width = 420.0
-box_height = 90.0
+cy = 850.0
+box_width = 400.0
+box_height = 157.0
 placement_width = 1920.0
 placement_height = 1080.0
 rotation = 0.0
 
 [lockscreen_widgets.widget."media@$1".settings]
 layout = "horizontal"
+background = false
+album_art_background = false
 shadow = true
 hide_when_no_media = true
 TOML
