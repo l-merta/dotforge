@@ -221,7 +221,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^org.gnome.Nautilus$"
+    match app-id="^(org.gnome.Nautilus|obsidian)$"
     opacity 0.94
     background-effect {
         blur true

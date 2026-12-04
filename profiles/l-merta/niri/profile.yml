@@ -21,7 +21,7 @@ applications:
   social: [discord]
   gaming: [steam, lutris]
   media: [spotify, spicetify, playerctl, mpv, mpv-mpris, imv]
-  productivity: [brave, nautilus]
+  productivity: [brave, nautilus, obsidian]
   utilities: [vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick]
   system: [pipewire, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
 

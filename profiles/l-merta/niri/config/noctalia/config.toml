@@ -266,7 +266,7 @@ magnification       = true
 magnification_scale = 1.35
 show_dots           = true
 launcher_position   = "start"
-pinned              = ["kitty", "brave-browser", "org.gnome.Nautilus", "code", "discord", "spotify-launcher", "steam", "net.lutris.Lutris"]
+pinned              = ["kitty", "brave-browser", "org.gnome.Nautilus", "code", "obsidian", "discord", "spotify-launcher", "steam", "net.lutris.Lutris"]
 
 # ---------------------------------------------------------------------------
 # Control center (Super+A): weather, calendar, music, sliders, system info

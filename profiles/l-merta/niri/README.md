@@ -42,7 +42,7 @@ folder. The list is in `wallpapers.list`. The mountains picture is required
 | Lock screen | Noctalia | Always the mountains, with a big clock |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with a picture from your wallpaper |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
-| Apps | Brave, VS Code, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 
 ## Keys
