@@ -13,20 +13,36 @@ missing=0
 
 while read -r name kind source; do
   case "$name" in ''|'#'*) continue ;; esac
-  if [ -s "$dest/$name" ]; then
+  if [ -s "$dest/$name" ] || [ -s "$dest/.animated/$name" ]; then
     echo "have     $name"
     continue
   fi
   case "$kind" in
-    url)
-      if [ "$source" = "TODO" ]; then
-        echo "skip     $name (no download link yet)"; missing=1; continue
+    url|video)
+      echo "download $name ..."
+      if ! curl -fL --retry 2 -A "Mozilla/5.0" -e "$(echo "$source" | cut -d/ -f1-3)/" \
+           -o "$dest/$name.part" "$source"; then
+        rm -f "$dest/$name.part"; echo "FAILED   $name  ($source)"; missing=1; continue
       fi
-      if curl -fL --retry 2 -o "$dest/$name.part" "$source"; then
-        mv "$dest/$name.part" "$dest/$name"; echo "got      $name"
+      if [ "$kind" = video ]; then
+        # The picker only shows pictures, so a video is kept in .animated/
+        # and its first frame becomes the picture you pick (and the colors).
+        # Picking it plays the video (see rice-wallpaper-hook).
+        mkdir -p "$dest/.animated"
+        video="$dest/.animated/$name"
+        # 1080p, 30 fps, no sound: smooth enough, and light on the computer.
+        if command -v ffmpeg >/dev/null && ffmpeg -loglevel error -y -i "$dest/$name.part" -an \
+             -vf scale=-2:1080,fps=30 -c:v libx264 -crf 23 -movflags +faststart -f mp4 "$video.small"; then
+          mv "$video.small" "$video"; rm -f "$dest/$name.part"
+        else
+          rm -f "$video.small"; mv "$dest/$name.part" "$video"
+        fi
+        ffmpeg -loglevel error -y -i "$video" -frames:v 1 -q:v 2 "$dest/${name%.*}.jpg" \
+          || magick "${video}[0]" "$dest/${name%.*}.jpg"
       else
-        rm -f "$dest/$name.part"; echo "FAILED   $name  ($source)"; missing=1
-      fi ;;
+        mv "$dest/$name.part" "$dest/$name"
+      fi
+      echo "got      $name" ;;
     file)
       src="$own/$source"
       if [ -f "$src" ]; then

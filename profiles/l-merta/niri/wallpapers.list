@@ -3,17 +3,22 @@
 # notes. Add your own lines the same way; any picture you copy into
 # assets/wallpapers/ by hand also shows up in the picker (Super+W).
 #
-# A "url" is downloaded. A "file" is copied from your own wallpaper folder
+# A "url" is downloaded, a "video" is downloaded and made smaller. A "file" is copied from your own wallpaper folder
 # (~/Pictures/Wallpapers, or the folder you give: ./get-wallpapers.sh <folder>),
 # for pictures you saved yourself, like the ones in your Obsidian vault.
 
-# Mountains (default theme, login and lock screen). Photo by iwin on Unsplash,
+# Mountains (default theme, login and lock screen): "Snow-capped mountain
+# during blue hour", Giau Pass, Dolomites. Photo by Flavio on Unsplash,
 # free to use under the Unsplash License: https://unsplash.com/license
-mountains.jpg      url   https://unsplash.com/photos/oGd3uW26YIM/download?force=true
+mountains.jpg      url   https://unsplash.com/photos/L6WW4wjAE80/download?force=true
 
 # Fan wallpapers. Copyright belongs to their owners, so they're only
 # downloaded for your own use and never committed.
-the-last-of-us.gif url   TODO
+invincible-comic.jpg url https://w.wallhaven.cc/full/jx/wallhaven-jxor6m.jpg
+# The Last of Us main menu (window, curtains, ivy), from moewalls.com. It's a
+# 4K 60 fps video (108 MB); "video" shrinks it once to 1080p, 30 fps, no
+# sound (about 20 MB), which is plenty for a wallpaper.
+the-last-of-us.mp4 video https://go.moewalls.com/download.php?video=yFUOZZ%2BqGnmb%2BpW4X8u0zFccvFJZYx4GMNaZl9e0b%2Ffr95kRuWqLX5wZhRk%3D
 
 # Pictures you saved yourself (file name in your wallpaper folder).
 targaryen.png      file  targaryen-wallpaper.png

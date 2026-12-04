@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # Runs every time you pick a wallpaper in Noctalia (see [hooks] in
 # ~/.config/noctalia/config.toml), and once at login with --restore.
-#   - Animated wallpapers (.gif, .mp4, .webm): Noctalia only shows still
-#     pictures, so mpvpaper plays the animation on top of it, on that monitor.
+#   - Animated wallpapers: Noctalia only shows still pictures, so an
+#     animation lives in the wallpaper folder's .animated/ subfolder, next to
+#     a still picture with the same name (the-last-of-us.jpg for
+#     .animated/the-last-of-us.mp4). Picking the picture makes mpvpaper play
+#     the animation on that monitor. A .gif picked directly plays too.
 #   - Any other wallpaper: stops the animation on that monitor.
 #   - Cuts a square picture from the wallpaper for fastfetch's greeting.
 # Turn animations off (for example on a laptop, to save battery) by putting
@@ -15,8 +18,14 @@ animated="${ANIMATED_WALLPAPERS:-yes}"
 cache="$HOME/.cache/rice"
 mkdir -p "$cache"
 
-is_animated() {
-  case "${1,,}" in *.gif|*.mp4|*.webm|*.mkv|*.mov) return 0 ;; esac
+# Prints the animation that belongs to a wallpaper, if there is one.
+animation_for() {
+  local path="$1" base dir f
+  case "${path,,}" in *.gif|*.mp4|*.webm|*.mkv|*.mov) echo "$path"; return 0 ;; esac
+  dir="$(dirname "$path")"; base="$(basename "${path%.*}")"
+  for f in "$dir/.animated/$base".*; do
+    [ -f "$f" ] && { echo "$f"; return 0; }
+  done
   return 1
 }
 
@@ -37,10 +46,11 @@ apply() {
     rm -f "$pidfile"
   fi
 
-  if is_animated "$path" && [ "$animated" != "no" ] && command -v mpvpaper >/dev/null; then
+  local anim
+  if anim="$(animation_for "$path")" && [ "$animated" != "no" ] && command -v mpvpaper >/dev/null; then
     mpvpaper --layer background \
       -o "no-audio loop panscan=1.0 hwdec=auto" \
-      "${output:-ALL}" "$path" >/dev/null 2>&1 &
+      "${output:-ALL}" "$anim" >/dev/null 2>&1 &
     echo $! > "$pidfile"
   fi
 }

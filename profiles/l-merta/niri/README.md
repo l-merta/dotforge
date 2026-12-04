@@ -36,7 +36,7 @@ folder. The list is in `wallpapers.list`. The mountains picture is required
 | Window manager | niri | Scrolling windows, blur, calm animations with no bounce |
 | Bar, dock, launcher, control center, notifications, lock screen, power menu | Noctalia | One slim bar on top of every monitor, a dock at the bottom |
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
-| Animated wallpaper | mpvpaper | Plays The Last of Us GIF; starts and stops by itself when you pick a wallpaper |
+| Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Wi-Fi | nmtui in a small window | Click the Wi-Fi icon in the bar (or Super+Shift+N). Replaces Noctalia's animated network panel |
 | Login screen | SDDM + Astronaut theme | Blurred mountains, your avatar, one password box |
 | Lock screen | Noctalia | Always the mountains, with a big clock |
@@ -86,8 +86,9 @@ Spotify, which picks up the new colors when it restarts.
 
 Picking a wallpaper also runs `rice-wallpaper-hook`, which:
 
-- starts the animation for `.gif`/`.mp4`/`.webm` wallpapers (and stops it
-  when you pick a still one);
+- plays the animation when a wallpaper has one (a video in
+  `assets/wallpapers/.animated/` with the same name, like The Last of Us),
+  and stops it when you pick another wallpaper;
 - cuts a square from the wallpaper for the fastfetch greeting.
 
 To add a theme, drop a picture into `assets/wallpapers/` (or add a line to
