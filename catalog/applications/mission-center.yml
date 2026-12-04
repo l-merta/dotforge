@@ -1,0 +1,10 @@
+id: mission-center
+name: Mission Center
+description: Task manager with a graphical view of CPU, memory, disk, network and GPU use, and a list of running apps you can end
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [mission-center]

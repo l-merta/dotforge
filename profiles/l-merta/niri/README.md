@@ -46,6 +46,7 @@ are here for personal use.
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 
 ## Keys
@@ -73,7 +74,8 @@ Super is the Windows key. **Super+Shift+/** shows every key on screen.
 | Super+V | Clipboard history |
 | Super+N | Do not disturb |
 | Super+L | Lock |
-| Super+Escape | Power menu |
+| Super+Escape | Task manager (Mission Center: what is using the CPU and memory; end a stuck app) |
+| Super+Delete | Power menu |
 | Super+comma | Noctalia's settings |
 | Super+D | Show or hide the dock |
 | Print | Screenshot of an area |
