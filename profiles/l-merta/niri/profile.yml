@@ -61,6 +61,9 @@ rice:
       LoginScreen.MenuArea.Keyboard/display: "false"
       Tooltips/enable: "false"
 
-# Your avatar on the login screen (copies ~/.face to where the login screen
-# looks; DotForge asks before running it).
-scripts: [scripts/login-avatar.sh]
+# DotForge asks before running each of these:
+# - login-avatar.sh: your avatar on the login screen (copies ~/.face to
+#   where the login screen looks).
+# - keyboard-layout.sh: Czech keyboard on the login screen and the text
+#   console too, not only after you log in.
+scripts: [scripts/login-avatar.sh, scripts/keyboard-layout.sh]
