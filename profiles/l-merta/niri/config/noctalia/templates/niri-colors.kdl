@@ -1,0 +1,8 @@
+// niri colors made from your wallpaper by Noctalia (see
+// ~/.config/noctalia/config.toml). Don't edit: it's rewritten on every change.
+layout {
+    focus-ring {
+        active-gradient from="{{colors.primary.default.hex}}" to="{{colors.tertiary.default.hex}}" angle=135
+        inactive-color "{{colors.outline_variant.default.hex}}"
+    }
+}

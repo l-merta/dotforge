@@ -1,0 +1,5 @@
+# Hidden from the app launcher by this profile (a settings tool you rarely need).
+[Desktop Entry]
+Type=Application
+Name=blueman-adapters
+Hidden=true

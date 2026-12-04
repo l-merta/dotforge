@@ -1,0 +1,5 @@
+#!/bin/sh
+# A plain Wi-Fi list (nmtui) in a small floating terminal window.
+# Opened from the Wi-Fi icon in the bar or with Super+Shift+N.
+# Arrow keys to move, Enter to pick, Esc to go back.
+exec "$HOME/.local/bin/rice-term" --class rice-float --title "Wi-Fi" nmtui connect

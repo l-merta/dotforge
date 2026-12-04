@@ -1,0 +1,22 @@
+# The wallpapers ./get-wallpapers.sh downloads into assets/wallpapers/.
+# One per line: file name, then where to get it. Lines starting with # are
+# notes. Add your own lines the same way; any picture you copy into
+# assets/wallpapers/ by hand also shows up in the picker (Super+W).
+#
+# A "url" is downloaded. A "file" is copied from your own wallpaper folder
+# (~/Pictures/Wallpapers, or the folder you give: ./get-wallpapers.sh <folder>),
+# for pictures you saved yourself, like the ones in your Obsidian vault.
+
+# Mountains (default theme, login and lock screen). Photo by iwin on Unsplash,
+# free to use under the Unsplash License: https://unsplash.com/license
+mountains.jpg      url   https://unsplash.com/photos/oGd3uW26YIM/download?force=true
+
+# Fan wallpapers. Copyright belongs to their owners, so they're only
+# downloaded for your own use and never committed.
+the-last-of-us.gif url   TODO
+
+# Pictures you saved yourself (file name in your wallpaper folder).
+targaryen.png      file  targaryen-wallpaper.png
+invincible-1.jpg   file  mark-grayson-1.jpg
+invincible-2.png   file  mark-grayson-2.png
+smartshark.png     file  smartshark.png

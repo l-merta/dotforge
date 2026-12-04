@@ -1,0 +1,17 @@
+/* Spotify look for Luky's niri profile (Spicetify theme "Noctalia").
+   Colors come from color.ini, which Noctalia rewrites per wallpaper. */
+:root {
+  --border-radius-1: 10px;
+  --border-radius-2: 14px;
+}
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar, .Root__now-playing-bar {
+  border-radius: 14px;
+}
+/* Rounded album art and cards */
+.main-image-image, .main-card-card, .main-cardImage-imageWrapper {
+  border-radius: 12px !important;
+}
+/* Lyrics: bigger, centered, the accent color for the current line */
+.lyrics-lyrics-contentWrapper { text-align: center; }
+.lyrics-lyricsContent-lyric { font-size: 2rem; }
+.lyrics-lyricsContent-lyric.lyrics-lyricsContent-active { color: var(--spice-button) !important; }
