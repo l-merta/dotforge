@@ -280,6 +280,9 @@ layer-rule {
 // Keys
 // ---------------------------------------------------------------------------
 binds {
+    // Every key on screen. F1 works on any keyboard layout (on the Czech
+    // one "/" needs Shift already, so Super+Shift+/ is awkward).
+    Mod+F1 { show-hotkey-overlay; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Return hotkey-overlay-title="Terminal" { spawn-sh "$HOME/.local/bin/rice-term"; }
@@ -353,6 +356,10 @@ binds {
 
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
+    // Narrower / wider. Super+Alt+Left/Right work on any layout; on the
+    // Czech one "-" is next to the right Shift and "=" is right of "é".
+    Mod+Alt+Left  { set-column-width "-10%"; }
+    Mod+Alt+Right { set-column-width "+10%"; }
     Mod+Minus { set-column-width "-10%"; }
     Mod+Equal { set-column-width "+10%"; }
     Mod+Shift+R { switch-preset-column-width; }

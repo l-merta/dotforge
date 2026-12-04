@@ -51,7 +51,7 @@ are here for personal use.
 
 ## Keys
 
-Super is the Windows key. **Super+Shift+/** shows every key on screen.
+Super is the Windows key. **Super+F1** shows every key on screen.
 
 | Keys | Does |
 |---|---|
@@ -68,7 +68,8 @@ Super is the Windows key. **Super+Shift+/** shows every key on screen.
 | Super+Shift+Ctrl+Left / Right | Move the window to the other monitor |
 | Super+Tab | Overview of everything |
 | Super+F / Super+Shift+F | Full width / fullscreen |
-| Super+Minus / Super+Equal | Narrower / wider |
+| Super+Alt+Left / Right | Narrower / wider (also Super+- and Super+=; on the Czech keyboard "-" is next to the right Shift, "=" is right of "é") |
+| Super+Shift+R | Cycle through ⅓, ½, ⅔ and full width |
 | Super+T | Float the window |
 | Super+C | Close the window |
 | Super+V | Clipboard history |
