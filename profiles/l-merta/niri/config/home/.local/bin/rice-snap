@@ -1,0 +1,75 @@
+#!/bin/sh
+# Slides a lone window to the left or right edge (Super+Ctrl+Alt+Left/Right).
+#   rice-snap left | right
+#
+# niri keeps a window that is alone on a workspace in the middle (you like
+# that). To put it at an edge anyway, this script lifts the window out of
+# the strip (makes it "floating", same size) and slides it to the edge.
+# Pressing the other direction from an edge drops it back into the strip,
+# which puts it in the middle again. So with one window:
+#   middle --Left--> left edge --Right--> middle --Right--> right edge
+# With several windows side by side it does nothing: Super+Ctrl+Left/Right
+# swaps them.
+set -eu
+
+if ! command -v jq >/dev/null 2>&1; then
+  notify-send "rice-snap" "jq is missing. Run dotforge apply again to install it." 2>/dev/null || true
+  exit 1
+fi
+
+dir=${1:-}
+case "$dir" in left|right) ;; *) echo "usage: rice-snap left|right" >&2; exit 2 ;; esac
+
+# Space kept free at the screen edge: the struts (6) plus the gaps (14)
+# from config.kdl, so a snapped window lines up with tiled ones. A tiled
+# window sits one gap below the bar, so a snapped one does too.
+margin=20
+gap=14
+
+win=$(niri msg -j focused-window)
+[ "$win" = "null" ] && exit 0
+out_w=$(niri msg -j focused-output | jq '.logical.width')
+
+id=$(printf '%s' "$win" | jq '.id')
+floating=$(printf '%s' "$win" | jq '.is_floating')
+ws=$(printf '%s' "$win" | jq '.workspace_id')
+x=$(printf '%s' "$win" | jq '.layout.tile_pos_in_workspace_view[0] // 0')
+w=$(printf '%s' "$win" | jq '.layout.tile_size[0]')
+
+# Where the window should end up (left edge of the window, in pixels).
+if [ "$dir" = left ]; then
+  target=$margin
+else
+  target=$(echo "$out_w $w $margin" | awk '{ printf "%d", $1 - $2 - $3 }')
+fi
+
+if [ "$floating" = false ]; then
+  columns=$(niri msg -j windows | jq --argjson ws "$ws" \
+    '[.[] | select(.workspace_id == $ws and (.is_floating | not)) | .layout.pos_in_scrolling_layout[0]] | unique | length')
+  # Several windows side by side: leave them alone.
+  [ "$columns" -gt 1 ] && exit 0
+  # Alone and centered: lift it out of the strip (same size), then slide
+  # it to the edge. A plain number for -y counts from the top of the free
+  # area below the bar.
+  niri msg action move-window-to-floating --id "$id"
+  nx=$(niri msg -j windows | jq --argjson id "$id" '.[] | select(.id == $id) | .layout.tile_pos_in_workspace_view[0] // 0')
+  dx=$(echo "$target $nx" | awk '{ printf "%+d", $1 - $2 }')
+  niri msg action move-floating-window --id "$id" -x "$dx" -y "$gap"
+  exit 0
+fi
+
+# Already floating. If it is snapped to the other edge, pressing toward
+# the middle drops it back into the strip (centered again). Otherwise it
+# slides to the edge you pressed.
+if [ "$dir" = left ]; then
+  other=$(echo "$out_w $w $margin" | awk '{ printf "%d", $1 - $2 - $3 }')
+else
+  other=$margin
+fi
+at_other=$(echo "$x $other" | awk '{ d = $1 - $2; print (d < 3 && d > -3) ? 1 : 0 }')
+if [ "$at_other" = 1 ]; then
+  niri msg action move-window-to-tiling --id "$id"
+  exit 0
+fi
+dx=$(echo "$target $x" | awk '{ printf "%+d", $1 - $2 }')
+niri msg action move-floating-window --id "$id" -x "$dx"
