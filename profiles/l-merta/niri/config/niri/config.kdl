@@ -361,10 +361,18 @@ binds {
 
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
+    // Stack windows on top of each other (works on the Czech keyboard, where
+    // "[" and "]" need AltGr): Super+Shift+Down pulls the window on the right
+    // in under this one, Super+Shift+Up puts this one back on its own.
+    Mod+Shift+Down { consume-window-into-column; }
+    Mod+Shift+Up   { expel-window-from-column; }
     // Narrower / wider. Super+Shift+Alt+Left/Right work on any layout; on the
     // Czech one "-" is next to the right Shift and "=" is right of "é".
     Mod+Shift+Alt+Left  { set-column-width "-10%"; }
     Mod+Shift+Alt+Right { set-column-width "+10%"; }
+    // Taller / shorter, for windows stacked in one column.
+    Mod+Shift+Alt+Up    { set-window-height "+10%"; }
+    Mod+Shift+Alt+Down  { set-window-height "-10%"; }
     Mod+Minus { set-column-width "-10%"; }
     Mod+Equal { set-column-width "+10%"; }
     Mod+Shift+R { switch-preset-column-width; }
