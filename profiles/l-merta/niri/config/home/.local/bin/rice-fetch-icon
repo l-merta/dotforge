@@ -4,14 +4,15 @@
 # colors). Noctalia runs this after every color change.
 #
 # Where the icon comes from, first match wins:
-#   1. <wallpaper folder>/.icons/<name>.png              (your own)
-#   2. ~/.local/share/rice/icons/<name>.png              (shipped: mountains,
-#      invincible = the italic I, the-last-of-us = a firefly)
-#   An icon fits when its name is the start of the wallpaper's name, so
-#   invincible.png serves invincible-1.jpg, invincible-2.png and so on.
-#   3. A logo on a dark background (Targaryen, SmartShark): the logo is cut out.
-#   4. Nothing fits: fastfetch shows the Arch logo in the theme's colors.
-# An icon is a white shape on a transparent background; only its shape counts.
+#   1. <wallpaper folder>/.icons/<name>.png (get-wallpapers.sh puts the
+#      Viltrumite and Fireflies logos there). An icon fits when its name is
+#      the start of the wallpaper's name, so invincible.png serves
+#      invincible-1.jpg, invincible-2.png and so on.
+#   2. A logo on a dark background (Targaryen, SmartShark): the logo is cut
+#      out of the wallpaper itself.
+#   3. Nothing fits (mountains): fastfetch shows the Arch logo.
+# An icon is a white logo on a transparent or black background; only its
+# shape counts.
 cache="$HOME/.cache/rice"
 out="$cache/fetch.png"
 mkdir -p "$cache"
@@ -22,17 +23,23 @@ wall="$(cat "$cache/current-wallpaper" 2>/dev/null)"
 [ -f "$wall" ] || { rm -f "$out"; exit 0; }
 base="$(basename "${wall%.*}")"
 mask=""
-for dir in "$(dirname "$wall")/.icons" "$HOME/.local/share/rice/icons"; do
-  for f in "$dir"/*.png; do
-    [ -f "$f" ] || continue
-    name="$(basename "${f%.png}")"
-    case "$base" in "$name"|"$name"-*) mask="$f"; break 2 ;; esac
-  done
+for f in "$(dirname "$wall")/.icons"/*.png; do
+  [ -f "$f" ] || continue
+  name="$(basename "${f%.png}")"
+  case "$base" in "$name"|"$name"-*) mask="$f"; break ;; esac
 done
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 if [ -n "$mask" ]; then
-  magick "$mask" -alpha extract -resize 480x480 -gravity center -background black -extent 512x512 "$tmp/alpha.png"
+  # See-through logo: its shape is the opaque part. Solid picture: the
+  # bright part.
+  if [ "$(magick "$mask" -format '%[opaque]' info: 2>/dev/null)" = "False" ]; then
+    magick "$mask" -alpha extract "$tmp/shape.png"
+  else
+    magick "$mask" -colorspace gray -level 20%,80% "$tmp/shape.png"
+  fi
+  magick "$tmp/shape.png" -trim +repage -resize 480x480 -gravity center \
+    -background black -extent 512x512 "$tmp/alpha.png"
 else
   # Mostly black picture with a logo on it? Then cut the logo out.
   dark="$(magick "${wall}[0]" -resize 200x200! -colorspace gray -format '%[fx:mean<0.12?1:0]' info: 2>/dev/null)"

@@ -46,6 +46,7 @@ while read -r name kind source; do
     file)
       src="$own/$source"
       if [ -f "$src" ]; then
+        mkdir -p "$(dirname "$dest/$name")"
         cp "$src" "$dest/$name"; echo "copied   $name"
       else
         echo "missing  $name  (save it as $src, then run this again)"; missing=1

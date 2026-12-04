@@ -31,3 +31,9 @@ smartshark.png     file  smartshark.png
 # picture as profile-pic.png in your wallpaper folder. Without it you get
 # the snowflake.
 .avatar.png        file  profile-pic.png
+
+# Icons next to fastfetch in the terminal (see rice-fetch-icon): logos
+# that are white on a transparent or black background. Named after the
+# wallpapers they belong to (invincible.png serves every invincible-*).
+.icons/invincible.png      file  Viltrum_Empire_Logo.png
+.icons/the-last-of-us.png  file  Fireflies_logo.png

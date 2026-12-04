@@ -95,12 +95,13 @@ Picking a wallpaper also runs `rice-wallpaper-hook`, which:
 - plays the animation when a wallpaper has one (a video in
   `assets/wallpapers/.animated/` with the same name, like The Last of Us),
   and stops it when you pick another wallpaper;
-- updates the icon next to fastfetch in the terminal: a small picture
-  for the theme (mountains, the Targaryen sigil, an italic "I" for
-  Invincible, a firefly for The Last of Us), painted in the theme's
-  colors. See `rice-fetch-icon` for where icons come from; drop a
-  white-on-transparent PNG named like the wallpaper into
-  `assets/wallpapers/.icons/` to give any theme its own;
+- updates the icon next to fastfetch in the terminal: the theme's logo
+  (the Targaryen sigil, the Viltrumite logo for Invincible, the Fireflies
+  for The Last of Us, the SmartShark fin), painted in the theme's colors.
+  Themes without a logo (mountains) show the Arch logo. The Viltrumite and
+  Fireflies logos are copied by `get-wallpapers.sh` (see `wallpapers.list`);
+  drop a white logo named like a wallpaper into `assets/wallpapers/.icons/`
+  to give any theme its own;
 - on bright wallpapers (Invincible), puts a dark see-through band behind
   the top bar and makes terminals a little less see-through, so white
   text stays readable. Dark wallpapers keep the bar fully clear.
