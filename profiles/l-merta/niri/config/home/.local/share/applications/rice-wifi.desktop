@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Wi-Fi
-Comment=Connect to a Wi-Fi network
-Exec=sh -c '"$HOME/.local/bin/rice-wifi"'
-Icon=network-wireless
-StartupWMClass=rice-wifi
-NoDisplay=true

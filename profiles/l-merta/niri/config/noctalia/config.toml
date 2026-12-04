@@ -275,16 +275,11 @@ color = "#ffffff"
 device     = "auto"
 show_label = true
 
-# Wi-Fi / Ethernet: the normal network icon, but a click opens a plain
-# Wi-Fi list in a small terminal window (nmtui) instead of Noctalia's
-# animated network panel.
+# Wi-Fi / Ethernet: a click opens Noctalia's own network panel.
 [widget.wifi]
 color = "#ffffff"
 type       = "network"
 show_label = false
-
-[widget.wifi.actions]
-left = "exec sh -c '\"$HOME/.local/bin/rice-wifi\"'"
 
 [widget.tray]
 color        = "#ffffff"
@@ -322,9 +317,6 @@ pinned              = ["kitty", "brave-browser", "org.gnome.Nautilus", "com.micr
 # ---------------------------------------------------------------------------
 [control_center]
 sidebar = "compact"
-# The network tab is Noctalia's animated Wi-Fi panel; the bar's Wi-Fi icon
-# opens a plain list instead (see [widget.wifi]).
-hidden_tabs = ["network"]
 
 [control_center.media]
 show_visualizer = true

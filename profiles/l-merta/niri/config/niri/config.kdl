@@ -181,7 +181,7 @@ window-rule {
 
 window-rule {
     match app-id="^kitty$"
-    match app-id="^(rice-float|rice-wifi)$"
+    match app-id="^rice-float$"
     background-effect {
         blur true
     }
@@ -237,12 +237,12 @@ window-rule {
 
 // Small tool windows float in the middle.
 window-rule {
-    match app-id="^(pavucontrol|org.pulseaudio.pavucontrol|nwg-look|imv|mpv|rice-float|rice-wifi|dev.noctalia.Noctalia)$"
+    match app-id="^(pavucontrol|org.pulseaudio.pavucontrol|nwg-look|imv|mpv|rice-float|dev.noctalia.Noctalia)$"
     match title="^(Picture-in-Picture|Friends List)$"
     open-floating true
 }
 window-rule {
-    match app-id="^(rice-float|rice-wifi)$"
+    match app-id="^rice-float$"
     default-column-width { fixed 900; }
     default-window-height { fixed 560; }
 }
@@ -293,7 +293,6 @@ binds {
     Mod+A      hotkey-overlay-title="Control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+V      hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+N      hotkey-overlay-title="Do not disturb" { spawn-sh "noctalia msg notification-dnd-toggle"; }
-    Mod+Shift+N hotkey-overlay-title="Wi-Fi" { spawn-sh "$HOME/.local/bin/rice-wifi"; }
     Mod+Escape hotkey-overlay-title="Power menu" { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+L      hotkey-overlay-title="Lock" { spawn-sh "noctalia msg session lock"; }
     Mod+Comma  hotkey-overlay-title="Noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }

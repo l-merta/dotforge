@@ -45,7 +45,6 @@ folder. The list is in `wallpapers.list`. The mountains picture is required
 | Bar, dock, launcher, control center, notifications, lock screen, power menu | Noctalia | A clean see-through top bar on every monitor (no boxes, just white text and icons; click the clock for the control center), a dock at the bottom |
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
-| Wi-Fi | nmtui in a small window | Click the Wi-Fi icon in the bar (or Super+Shift+N). Replaces Noctalia's animated network panel |
 | Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it |
 | Lock screen | Noctalia | Always the mountains: a big clock, your round avatar and one password box on every monitor (set up by `rice-lockscreen-setup` the first time) |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
@@ -77,7 +76,6 @@ Super is the Windows key. **Super+Shift+/** shows every key on screen.
 | Super+C | Close the window |
 | Super+V | Clipboard history |
 | Super+N | Do not disturb |
-| Super+Shift+N | Wi-Fi |
 | Super+L | Lock |
 | Super+Escape | Power menu |
 | Super+comma | Noctalia's settings |
