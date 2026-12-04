@@ -1,0 +1,10 @@
+id: jq
+name: jq
+description: Small command-line tool for reading JSON, used by scripts that talk to other programs
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [jq]
