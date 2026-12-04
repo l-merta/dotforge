@@ -76,7 +76,6 @@ cursor {
 layout {
     gaps 14
     center-focused-column "on-overflow"
-    always-center-single-column
     background-color "transparent"
 
     preset-column-widths {
