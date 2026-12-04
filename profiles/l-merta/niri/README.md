@@ -27,6 +27,12 @@ Then reboot, pick **niri** on the login screen and log in.
 **Wallpapers** are in `assets/wallpapers/`. The mountains photo is
 "Snow-capped mountain during blue hour" (Giau Pass, Dolomites) by Flavio on
 Unsplash, free to use under the [Unsplash License](https://unsplash.com/license).
+The two Oregon photos are from Unsplash under the same license: foggy sea
+stacks at Ecola State Park, Cannon Beach, by
+[Vincent Etter](https://unsplash.com/photos/Yny2bQJJyFA) (`oregon-coast.jpg`),
+and a misty forest with a thin waterfall, tagged Oregon, by
+[Christopher Ott](https://unsplash.com/photos/9wwd-8JiVkU) (`oregon-forest.jpg`).
+Both show the plain Arch logo in the terminal (`.icons/oregon.arch`).
 The others are fan art from TV shows and games (Invincible, The Last of Us,
 House Targaryen) plus the SmartShark logo; they belong to their owners and
 are here for personal use.
