@@ -2,7 +2,8 @@
 # Runs at login, just before Noctalia starts.
 #   - Makes a round copy of your avatar (~/.face) for the lock screen.
 #   - The first time only: writes the lock screen layout (clock, date,
-#     round avatar, one password box) for every monitor into Noctalia's
+#     round avatar, one password box, the song that's playing) for every
+#     monitor into Noctalia's
 #     own settings file. Noctalia keeps that layout per monitor, so it
 #     can't come from config.toml alone. If you move things around later
 #     (noctalia msg lockscreen-widgets edit-toggle), your layout is kept.
@@ -23,15 +24,46 @@ if [ -f "$face" ] && command -v magick >/dev/null &&
     -compose CopyOpacity -composite "PNG32:$round"
 fi
 
-# Already has a lock screen layout (ours, or one you made): leave it.
-grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null && exit 0
-
 outputs=$(niri msg outputs 2>/dev/null | sed -n 's/^Output .*(\(.*\))$/\1/p')
 [ -n "$outputs" ] || exit 0
 
+# The song that's playing (cover, title, artist), under the password box.
+# Hidden when nothing plays.
+media_widget() {
+  cat <<TOML
+
+[lockscreen_widgets.widget."media@$1"]
+type = "media_player"
+output = "$1"
+cx = 960.0
+cy = 940.0
+box_width = 460.0
+box_height = 100.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."media@$1".settings]
+layout = "horizontal"
+shadow = true
+hide_when_no_media = true
+TOML
+}
+
+# Already has a lock screen layout (ours, or one you made): keep it, only
+# add the song widget once if it isn't there yet.
+if grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null; then
+  grep -q '"media@' "$state" && exit 0
+  add=""
+  for o in $outputs; do add+="\"media@$o\", "; done
+  sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/^widget_order = \[/widget_order = [ $add/" "$state"
+  for o in $outputs; do media_widget "$o"; done >> "$state"
+  exit 0
+fi
+
 order=""
 for o in $outputs; do
-  order+="\"avatar@$o\", \"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", "
+  order+="\"avatar@$o\", \"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", \"media@$o\", "
 done
 
 {
@@ -118,5 +150,6 @@ show_session_buttons = false
 show_unlock_hint = false
 show_weather = false
 TOML
+    media_widget "$o"
   done
 } >> "$state"

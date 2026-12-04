@@ -297,7 +297,9 @@ binds {
     Mod+V      hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+N      hotkey-overlay-title="Do not disturb" { spawn-sh "noctalia msg notification-dnd-toggle"; }
     Mod+Escape hotkey-overlay-title="Task manager" { spawn "mission-center"; }
-    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "noctalia msg panel-toggle session"; }
+    // Opens the power menu with Lock already selected (Enter locks). Noctalia
+    // opens it with nothing selected, so wtype presses Right once for you.
+    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "noctalia msg panel-open session && sleep 0.3 && command -v wtype >/dev/null && wtype -k Right"; }
     Mod+L      hotkey-overlay-title="Lock" { spawn-sh "noctalia msg session lock"; }
     Mod+Comma  hotkey-overlay-title="Noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
     Mod+D      hotkey-overlay-title="Show or hide the dock" { spawn-sh "noctalia msg dock-toggle"; }
