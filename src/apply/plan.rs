@@ -24,6 +24,10 @@ pub struct Plan {
   pub host: String,
   /// Entries that are already fully installed.
   pub already_installed: Vec<String>,
+  /// Repositories to turn on before installing (e.g. `multilib` for
+  /// Steam); `packages` holds the repository names.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub repositories: Option<PackageStep>,
   pub install: Option<PackageStep>,
   pub aur: Option<PackageStep>,
   pub setup: Vec<SetupStep>,
@@ -94,7 +98,8 @@ impl Plan {
   /// Steps that change the system (not counting dropped entries, which are
   /// only changed if you say so).
   pub fn has_changes(&self) -> bool {
-    self.install.is_some()
+    self.repositories.is_some()
+      || self.install.is_some()
       || self.aur.is_some()
       || self.setup.iter().any(|s| s.command.is_some())
       || self.links.iter().any(LinkStep::needs_change)
@@ -173,6 +178,13 @@ pub fn build(
   }
 
   let packages = &comparison.to_install.packages;
+  let repos = &comparison.to_install.repositories;
+  let repositories = (!repos.is_empty()).then(|| PackageStep {
+    packages: repos.clone(),
+    entries: repo_entries.clone(),
+    command: Some(enable_repositories_command(repos)),
+    problem: None,
+  });
   let install = (!packages.is_empty()).then(|| PackageStep {
     packages: packages.clone(),
     entries: repo_entries,
@@ -278,6 +290,7 @@ pub fn build(
     home: String::new(),
     host: comparison.host.clone(),
     already_installed,
+    repositories,
     install,
     aur,
     setup,
@@ -287,6 +300,24 @@ pub fn build(
     unlinks: Vec::new(),
     notes,
   }
+}
+
+/// Turns on repositories that pacman.conf lists but has commented out (or
+/// adds them), then updates the system, as Arch asks after enabling one.
+/// Names were checked by the catalog validation (letters, digits, `-`).
+fn enable_repositories_command(repositories: &[String]) -> CommandSpec {
+  let mut script = String::from("set -e\n");
+  for repo in repositories {
+    script.push_str(&format!(
+      "if grep -q '^#\\[{repo}\\]' /etc/pacman.conf; then\n  \
+       sed -i '/^#\\[{repo}\\]/,/^#Include/ s/^#//' /etc/pacman.conf\n\
+       elif ! grep -q '^\\[{repo}\\]' /etc/pacman.conf; then\n  \
+       printf '\\n[{repo}]\\nInclude = /etc/pacman.d/mirrorlist\\n' >> /etc/pacman.conf\n\
+       fi\n"
+    ));
+  }
+  script.push_str("pacman -Syu --noconfirm");
+  CommandSpec::sudo("sh", ["-c"], &[script])
 }
 
 /// Programs that each want to manage the network on their own. Two of them
@@ -367,5 +398,42 @@ mod network_tests {
     assert!(network_conflicts(&needed, |_| false).is_empty());
     let done = [step("NetworkManager.service", ActionState::Done)];
     assert!(network_conflicts(&done, |_| true).is_empty());
+  }
+
+  #[test]
+  fn turning_on_a_repository_uncomments_it_or_adds_it() {
+    let command = enable_repositories_command(&["multilib".to_string()]);
+    let script = &command.args[1];
+    let root = tempfile::tempdir().unwrap();
+    let conf = root.path().join("pacman.conf");
+    let run = |text: &str| {
+      std::fs::write(&conf, text).unwrap();
+      let script = script
+        .replace("/etc/pacman.conf", &conf.display().to_string())
+        .replace("pacman -Syu --noconfirm", "true");
+      let ok = std::process::Command::new("sh")
+        .args(["-c", &script])
+        .status()
+        .unwrap()
+        .success();
+      assert!(ok);
+      std::fs::read_to_string(&conf).unwrap()
+    };
+    let commented = run(
+      "[extra]\nInclude = /etc/pacman.d/mirrorlist\n\n#[multilib]\n#Include = /etc/pacman.d/mirrorlist\n",
+    );
+    assert!(
+      commented.contains("\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n"),
+      "{commented}"
+    );
+    let missing = run("[extra]\nInclude = /etc/pacman.d/mirrorlist\n");
+    assert!(
+      missing.ends_with("\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n"),
+      "{missing}"
+    );
+    let on = run("[multilib]\nInclude = x\n");
+    assert_eq!(on, "[multilib]\nInclude = x\n");
+    assert!(command.sudo);
+    assert!(script.ends_with("pacman -Syu --noconfirm"));
   }
 }

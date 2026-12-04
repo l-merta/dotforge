@@ -13,12 +13,10 @@ window, and a color theme for each wallpaper.
 
 ## First time
 
-1. Steam needs Arch's 32-bit `multilib` repository: open `/etc/pacman.conf`
-   (`sudo nano /etc/pacman.conf`) and remove the `#` in front of the two
-   lines `[multilib]` and `Include = /etc/pacman.d/mirrorlist` below it.
-2. Update and reboot, so the new kernel is the one running (Docker needs
+1. Update and reboot, so the new kernel is the one running (Docker needs
    that): `sudo pacman -Syu`, then `reboot`.
-3. Apply the profile:
+2. Apply the profile (it also turns on Arch's 32-bit `multilib`
+   repository, which Steam needs):
 
 ```sh
 dotforge profile apply ~/dotforge/profiles/l-merta/niri

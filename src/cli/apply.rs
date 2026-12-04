@@ -113,6 +113,7 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
   if options.configs_only {
     // `profile adopt`: only the config links. Nothing is installed or
     // removed, no setup steps or scripts run.
+    plan.repositories = None;
     plan.install = None;
     plan.aur = None;
     plan.setup.clear();
@@ -124,7 +125,8 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
 
   // pacman can't run while another pacman holds its lock. A lock left
   // behind by an interrupted pacman looks the same, so explain both.
-  let needs_pacman = plan.install.is_some()
+  let needs_pacman = plan.repositories.is_some()
+    || plan.install.is_some()
     || plan.aur.is_some()
     || plan.dropped.iter().any(|d| d.remove_command.is_some());
   let lock = host.root.join("var/lib/pacman/db.lck");
@@ -266,6 +268,14 @@ impl Render for Plan {
       text.push_str(&format!(
         "\n  Already installed: {}\n",
         self.already_installed.join(", ")
+      ));
+    }
+
+    if let Some(step) = &self.repositories {
+      text.push_str(&format!(
+        "\n  First turn on the {} repository in /etc/pacman.conf and update the system:\n    runs: sudo sh -c (uncomment [{}] in /etc/pacman.conf), then pacman -Syu\n",
+        step.packages.join(", "),
+        step.packages.join("], [")
       ));
     }
 

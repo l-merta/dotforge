@@ -90,7 +90,8 @@ installation:
   package in it.
 - `repositories` lists pacman repositories that must be enabled for
   `packages`, e.g. `repositories: [multilib]` for Steam. `profile status`
-  warns when one is not enabled in `/etc/pacman.conf`.
+  warns when one is not enabled in `/etc/pacman.conf`, and `apply` turns
+  it on first (uncommenting it there, then `pacman -Syu`).
 - `aur` is only allowed for `arch`.
 - Package names use lowercase letters, digits and `@ . _ + -`.
 

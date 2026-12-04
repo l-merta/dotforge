@@ -75,6 +75,10 @@ pub struct ToInstall {
   pub packages: Vec<String>,
   /// With the AUR helper (paru or yay).
   pub aur: Vec<String>,
+  /// Repositories the packages need that are turned off in pacman.conf,
+  /// e.g. `multilib` for Steam. `apply` turns them on first.
+  #[serde(skip_serializing_if = "Vec::is_empty")]
+  pub repositories: Vec<String>,
   pub package_manager: Option<String>,
   pub aur_helper: Option<String>,
 }
@@ -223,10 +227,14 @@ pub fn compare(
                 notes.push(Issue::warning(
                   id.as_str(),
                   format!(
-                    "{} needs the '{repository}' repository, which is not enabled in /etc/pacman.conf",
+                    "{} needs the '{repository}' repository, which is not enabled in /etc/pacman.conf; 'apply' turns it on",
                     entry.name
                   ),
                 ));
+                push_unique(
+                  &mut to_install.repositories,
+                  std::slice::from_ref(repository),
+                );
               }
             }
           }
