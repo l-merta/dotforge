@@ -8,9 +8,11 @@
 #      logos are there). An icon fits when its name is
 #      the start of the wallpaper's name, so invincible.png serves
 #      invincible-1.jpg, invincible-2.png and so on.
-#   2. A logo on a dark background (Targaryen, SmartShark): the logo is cut
+#   2. <wallpaper folder>/.icons/<name>.arch (an empty file): fastfetch shows
+#      the Arch logo, even if the wallpaper is dark (oregon).
+#   3. A logo on a dark background (Targaryen, SmartShark): the logo is cut
 #      out of the wallpaper itself.
-#   3. Nothing fits (mountains): fastfetch shows the Arch logo.
+#   4. Nothing fits (mountains): fastfetch shows the Arch logo.
 # An icon is a white logo on a transparent or black background; only its
 # shape counts.
 cache="$HOME/.cache/rice"
@@ -28,6 +30,13 @@ for f in "$(dirname "$wall")/.icons"/*.png; do
   name="$(basename "${f%.png}")"
   case "$base" in "$name"|"$name"-*) mask="$f"; break ;; esac
 done
+if [ -z "$mask" ]; then
+  for f in "$(dirname "$wall")/.icons"/*.arch; do
+    [ -f "$f" ] || continue
+    name="$(basename "${f%.arch}")"
+    case "$base" in "$name"|"$name"-*) rm -f "$out"; exit 0 ;; esac
+  done
+fi
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 if [ -n "$mask" ]; then

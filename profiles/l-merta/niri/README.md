@@ -70,6 +70,9 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+F / Super+Shift+F | Full width / fullscreen |
 | Super+Shift+Alt+Left / Right | Narrower / wider (also Super+- and Super+=; on the Czech keyboard "-" is next to the right Shift, "=" is right of "é") |
 | Super+Shift+R | Cycle through ⅓, ½, ⅔ and full width |
+| Super+Shift+Down / Up | Stack: pull the window on the right in under this one / put this one back on its own |
+| Super+Shift+Alt+Up / Down | Taller / shorter (stacked windows) |
+| Super + right mouse button, drag | Resize a window with the mouse (grab near the edge or corner you want to move) |
 | Super+T | Float the window |
 | Super+C | Close the window |
 | Super+V | Clipboard history |
