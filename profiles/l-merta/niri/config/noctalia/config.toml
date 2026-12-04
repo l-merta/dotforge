@@ -1,0 +1,322 @@
+# Noctalia settings for Luky's niri profile. Only the settings that differ
+# from Noctalia's defaults are here. Changes you make in Noctalia's own
+# settings window (Super+comma) are saved separately in
+# ~/.local/state/noctalia/settings.toml and win over this file.
+# Check this file for mistakes with: noctalia config validate
+
+[shell]
+font_family         = "Inter"
+corner_radius_scale = 1.2
+time_format         = "{:%H:%M}"     # 24-hour clock everywhere
+date_format         = "%A %d. %B"
+avatar_path         = "~/.face"
+circular_avatar     = true
+
+# Power menu: lock first, shut down last (and in red), so Enter is safe.
+[shell.session]
+grid         = true
+grid_columns = 5
+
+[[shell.session.actions]]
+action  = "lock"
+variant = "primary"
+[[shell.session.actions]]
+action = "suspend"
+[[shell.session.actions]]
+action = "logout"
+[[shell.session.actions]]
+action = "reboot"
+[[shell.session.actions]]
+action  = "shutdown"
+variant = "destructive"
+
+[shell.animation]
+speed = 1.0
+
+[shell.shadow]
+direction = "down"
+alpha     = 0.35
+
+[shell.panel]
+list_item_background     = true      # rounded rows in the launcher and clipboard
+transparency_mode        = "glass"   # see-through panels with blur behind them
+launcher_placement       = "floating"
+control_center_placement = "floating"
+wallpaper_placement      = "floating"
+session_placement        = "floating"
+clipboard_placement      = "floating"
+
+# A plain search box with a list of apps: no category sidebar, no
+# settings button.
+[shell.launcher]
+layout               = "simple"
+categories           = false
+show_settings_button = false
+sort_by_usage        = true
+width                = 640
+app_grid             = false        # a tidy list, not a half-empty grid
+compact              = true
+
+[shell.window_switcher]
+style = "carousel"
+
+# ---------------------------------------------------------------------------
+# Wallpapers and themes
+# ---------------------------------------------------------------------------
+# Every wallpaper is a theme: picking one in the picker (Super+W) recolors
+# the bar, dock, panels, window borders, terminal, prompt, Spotify, GTK and
+# Qt apps. The pictures come from the profile (assets/wallpapers is linked
+# to ~/.local/share/dotforge/wallpapers).
+[wallpaper]
+fill_mode           = "crop"
+transition          = ["disc", "wipe", "golden"]
+transition_duration = 1200
+directory           = "~/.local/share/dotforge/wallpapers"
+
+[wallpaper.default]
+path = "~/.local/share/dotforge/wallpapers/mountains.jpg"
+
+# A blurred copy of the wallpaper behind the overview (Super+Tab).
+[backdrop]
+enabled        = true
+blur_intensity = 0.6
+tint_intensity = 0.25
+
+# When the wallpaper changes: start or stop the animated wallpaper (The
+# Last of Us) and remember it for the terminal's themed icon.
+[hooks]
+wallpaper_changed = "\"$HOME/.local/bin/rice-wallpaper-hook\""
+
+[theme]
+mode             = "dark"
+source           = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+terminal_colors  = "standard"
+
+[theme.templates]
+enable_builtin_templates   = true
+enable_community_templates = false
+# Built-in templates: GTK and Qt apps (file manager, settings windows),
+# btop and cava get the same colors as the shell.
+builtin_ids = ["gtk3", "gtk4", "qt", "btop", "cava"]
+
+# Our own templates (in the templates folder next to this file).
+[theme.templates.user.niri]
+input_path  = "templates/niri-colors.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/colors.kdl"
+
+[theme.templates.user.kitty]
+input_path  = "templates/kitty-colors.conf"
+output_path = "$XDG_CONFIG_HOME/kitty/colors.conf"
+post_hook   = "pkill -SIGUSR1 kitty"
+
+[theme.templates.user.starship]
+input_path  = "templates/starship.toml"
+output_path = "$XDG_CONFIG_HOME/starship.toml"
+
+# Colors for the terminal's themed icon (see rice-fetch-icon).
+[theme.templates.user.rice]
+input_path  = "templates/rice-colors.sh"
+output_path = "$XDG_CACHE_HOME/rice/colors.sh"
+post_hook   = "\"$HOME/.local/bin/rice-fetch-icon\""
+
+[theme.templates.user.spicetify]
+input_path  = "templates/spicetify-color.ini"
+output_path = "$XDG_CONFIG_HOME/spicetify/Themes/Noctalia/color.ini"
+post_hook   = "\"$HOME/.local/bin/rice-spicetify\" --refresh"
+
+# ---------------------------------------------------------------------------
+# Weather (top bar and control center)
+# ---------------------------------------------------------------------------
+[location]
+auto_locate = false
+address     = "Prague"
+
+[weather]
+enabled         = true
+unit            = "metric"
+refresh_minutes = 30
+
+# ---------------------------------------------------------------------------
+# Notifications, pop-ups, lock screen
+# ---------------------------------------------------------------------------
+[notification]
+background_opacity = 0.85
+offset_x           = 16
+offset_y           = 10
+
+[osd]
+position           = "bottom_center"
+background_opacity = 0.85
+
+# No pop-up for Num Lock / Caps Lock.
+[osd.kinds]
+lock_keys = false
+
+# The lock screen always shows the snowy mountains, whatever the theme.
+[lockscreen]
+enabled         = true
+blurred_desktop = false
+wallpaper       = "~/.local/share/dotforge/wallpapers/mountains.jpg"
+transition      = ["disc"]
+
+# A big clock, the date, your round avatar and one password box, on every
+# monitor. Noctalia keeps this layout per monitor in
+# ~/.local/state/noctalia/settings.toml, so rice-lockscreen-setup writes it
+# there before Noctalia's first start (one copy per monitor). The two
+# widgets below are only a fallback. Move things with:
+# noctalia msg lockscreen-widgets edit-toggle
+[lockscreen_widgets]
+enabled = true
+
+[lockscreen_widgets.widget.clock_main]
+type             = "clock"
+cx               = 960.0
+cy               = 240.0
+box_width        = 560.0
+box_height       = 160.0
+placement_width  = 1920.0
+placement_height = 1080.0
+
+[lockscreen_widgets.widget.clock_main.settings]
+format      = "{:%H:%M}"
+center_text = true
+shadow      = true
+background  = false
+
+[lockscreen_widgets.widget.date_main]
+type             = "clock"
+cx               = 960.0
+cy               = 340.0
+box_width        = 560.0
+box_height       = 50.0
+placement_width  = 1920.0
+placement_height = 1080.0
+
+[lockscreen_widgets.widget.date_main.settings]
+format      = "{:%A %d. %B}"
+center_text = true
+shadow      = true
+background  = false
+
+[idle.behavior.lock]
+timeout = 600
+action  = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 900
+action  = "screen_off"
+enabled = true
+
+# ---------------------------------------------------------------------------
+# The bar: a clean GNOME-style line along the top of every monitor (like
+# the desktop-1 inspiration). No background, no pills: white text and icons
+# straight on the wallpaper. Click the clock for the control center.
+# ---------------------------------------------------------------------------
+[bar.main]
+position           = "top"
+hover_highlight    = false
+font_weight        = 700
+thickness          = 30
+# 0 = no background. On bright wallpapers rice-wallpaper-hook raises this
+# to a dark see-through band so the white text stays readable.
+background_opacity = 0.0
+compositor_blur    = false
+radius             = 0
+margin_ends        = 0
+margin_edge        = 0
+padding            = 14
+widget_spacing     = 18
+shadow             = false
+capsule            = false
+
+start  = ["workspaces", "media"]
+center = ["clock"]
+end    = ["tray", "weather", "caffeine", "nightlight", "notifications", "wifi", "volume", "battery"]
+
+# Dots, with the current workspace as a wider pill. No numbers.
+[widget.workspaces]
+style              = "regular"
+show_labels        = false
+pill_scale         = 0.45
+active_pill_size   = 3.0
+inactive_pill_size = 1.0
+focused_color      = "#ffffff"
+occupied_color     = "#ffffffb3"
+empty_color        = "#ffffff73"
+
+[widget.media]
+color = "#ffffff"
+hide_when_no_media = true
+max_length         = 240
+
+[widget.clock]
+color = "#ffffff"
+format         = "{:%a %-d %b     %H:%M}"
+tooltip_format = "{:%A %d. %B %Y}"
+font_weight    = 700
+
+[widget.clock.actions]
+left = "panel-toggle control-center"
+
+[widget.weather]
+color = "#ffffff"
+show_condition   = false
+show_temperature = true
+
+[widget.volume]
+color = "#ffffff"
+show_label = false
+
+# Only shows up on a machine with a battery (a laptop).
+[widget.battery]
+color = "#ffffff"
+device     = "auto"
+show_label = true
+
+# Wi-Fi / Ethernet: a click opens Noctalia's own network panel.
+[widget.wifi]
+color = "#ffffff"
+type       = "network"
+show_label = false
+
+[widget.tray]
+color        = "#ffffff"
+hide_passive = true
+
+[widget.caffeine]
+color = "#ffffff"
+
+[widget.nightlight]
+color = "#ffffff"
+
+[widget.notifications]
+color = "#ffffff"
+
+# ---------------------------------------------------------------------------
+# The dock: bottom of the screen, icons grow under the mouse
+# ---------------------------------------------------------------------------
+[dock]
+enabled             = true
+position            = "bottom"
+icon_size           = 44
+background_opacity  = 0.45
+compositor_blur     = true
+radius              = 20
+margin_edge         = 10
+auto_hide           = false
+magnification       = true
+magnification_scale = 1.35
+show_dots           = true
+launcher_position   = "start"
+pinned              = ["kitty", "brave-browser", "org.gnome.Nautilus", "com.microsoft.VSCode", "obsidian", "discord", "spotify-launcher", "steam", "net.lutris.Lutris"]
+
+# ---------------------------------------------------------------------------
+# Control center (Super+A): weather, calendar, music, sliders, system info
+# ---------------------------------------------------------------------------
+[control_center]
+sidebar = "compact"
+
+[control_center.media]
+show_visualizer = true

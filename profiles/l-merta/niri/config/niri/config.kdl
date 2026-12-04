@@ -1,0 +1,375 @@
+// Luky's niri config (niri 26.04+).
+// This folder lives in the DotForge profile and ~/.config/niri links to it,
+// so edit it here. niri reloads by itself when you save.
+//
+// niri puts windows side by side on an endless strip: new windows open to
+// the right and you scroll left and right through them. Up and down
+// switches workspaces. Super+Tab zooms out to show everything.
+//
+// Everything on screen except the windows (bar, dock, launcher, control
+// center, notifications, wallpaper, lock screen) is Noctalia; the keys
+// below talk to it with "noctalia msg ...".
+//
+// Keys (Super = the Windows key). Super+Shift+Slash shows them all.
+//   Super+Enter / Super+Q  terminal          Super+Space / Super+R  launcher
+//   Super+W                wallpapers/themes Super+A                control center
+//   Super+E                files             Super+B                browser
+//   Super+C                close window      Super+F / Super+Shift+F  full width / fullscreen
+//   Super+T                float/tile        Super+Left/Right       scroll
+//   Super+Ctrl+Left/Right  move the window   Super+Up/Down          workspaces
+//   Super+Tab              overview          Super+V                clipboard
+//   Super+L                lock              Super+Escape           power menu
+//   Super+comma            Noctalia settings Print                  screenshot of an area
+
+// ---------------------------------------------------------------------------
+// Monitors
+// ---------------------------------------------------------------------------
+// niri finds every monitor by itself and puts them side by side. To set the
+// order, resolution or refresh rate, run `niri msg outputs` to see the names
+// (like DP-1, HDMI-A-1), then remove the // in front of blocks like these:
+//
+// output "DP-1" {
+//     mode "2560x1440@165"
+//     position x=0 y=0
+//     scale 1
+// }
+// output "HDMI-A-1" {
+//     mode "1920x1080@60"
+//     position x=2560 y=0
+// }
+//
+// Moving between monitors: Super+Shift+Left/Right moves focus,
+// Super+Shift+Ctrl+Left/Right moves the window to the other monitor.
+
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    // Electron apps (VS Code, Discord, Spotify) draw directly on Wayland.
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "cz"
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    mouse {
+        accel-profile "flat"
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+    warp-mouse-to-focus
+}
+
+prefer-no-csd
+
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+    hide-when-typing
+}
+
+layout {
+    gaps 14
+    center-focused-column "on-overflow"
+    always-center-single-column
+    background-color "transparent"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+    default-column-width { proportion 0.5; }
+
+    // Colors here are only the start (Mountains); colors.kdl (made from the
+    // wallpaper by Noctalia, included at the bottom) replaces them.
+    focus-ring {
+        width 2
+        active-color "#a9c8ff"
+        inactive-color "#2a3446"
+    }
+    border { off; }
+
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=8
+        color "#0008"
+    }
+
+    struts {
+        left 6
+        right 6
+    }
+}
+
+overview {
+    zoom 0.5
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
+
+// ---------------------------------------------------------------------------
+// Start-up
+// ---------------------------------------------------------------------------
+// niri does not put ~/.local/bin on PATH, so these use $HOME/.local/bin.
+// Noctalia: mark its first-start welcome dialog as done, then start it.
+spawn-sh-at-startup "mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; \"$HOME/.local/bin/rice-lockscreen-setup\"; exec \"$HOME/.local/bin/rice-vm-safe\" noctalia"
+spawn-sh-at-startup "$HOME/.local/bin/rice-session-setup"
+spawn-sh-at-startup "sleep 3; $HOME/.local/bin/rice-wallpaper-hook --restore"
+
+// ---------------------------------------------------------------------------
+// Animations: smooth, quick, no bounce
+// ---------------------------------------------------------------------------
+animations {
+    // damping-ratio 1.0 = settles without overshooting (no bounce).
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 200
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 160
+        curve "ease-out-quad"
+    }
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Blur and see-through windows
+// ---------------------------------------------------------------------------
+// Blur only shows through a window that is partly see-through, so each app
+// gets two things here: some transparency (opacity) and blur behind it.
+// kitty makes its own background see-through (background_opacity in
+// kitty.conf), so its text stays fully sharp. The other apps can't, so
+// niri makes the whole window slightly see-through instead. If text in an
+// app feels too faint, raise its opacity towards 1.0.
+blur {
+    passes 3
+    offset 4
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="^kitty$"
+    match app-id="^rice-float$"
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="^(code|code-oss|Code|visual-studio-code)$"
+    opacity 0.92
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="^(discord|vesktop|WebCord)$"
+    opacity 0.92
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="^(spotify|Spotify)$"
+    opacity 0.92
+    background-effect {
+        blur true
+    }
+}
+
+// The browser stays almost solid (web pages are busy), with a hint of blur.
+window-rule {
+    match app-id="^(brave-browser|Brave-browser)$"
+    opacity 0.96
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="^(org.gnome.Nautilus|obsidian|md\\.obsidian\\.Obsidian)$"
+    opacity 0.94
+    background-effect {
+        blur true
+    }
+}
+
+// Windows you're not using fade back a little.
+window-rule {
+    match is-active=false
+    exclude app-id="^(steam|lutris|mpv|imv)$"
+    opacity 0.88
+}
+
+// Small tool windows float in the middle.
+window-rule {
+    match app-id="^(pavucontrol|org.pulseaudio.pavucontrol|nwg-look|imv|mpv|rice-float|dev.noctalia.Noctalia)$"
+    match title="^(Picture-in-Picture|Friends List)$"
+    open-floating true
+}
+window-rule {
+    match app-id="^rice-float$"
+    default-column-width { fixed 900; }
+    default-window-height { fixed 560; }
+}
+
+// Games: no rounding or transparency, straight to fullscreen if they ask.
+window-rule {
+    match app-id="^steam_app_.*$"
+    match app-id="^gamescope$"
+    geometry-corner-radius 0
+    opacity 1.0
+}
+
+// Noctalia's bar, dock, panels and notifications get blur behind them.
+layer-rule {
+    match namespace="^noctalia-"
+    background-effect {
+        blur true
+    }
+}
+
+// In the overview (Super+Tab) Noctalia shows a blurred copy of the wallpaper
+// behind the workspaces (see [backdrop] in the Noctalia config).
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+// The animated wallpaper (The Last of Us theme) stays still while you scroll.
+layer-rule {
+    match namespace="^mpvpaper$"
+    place-within-backdrop true
+}
+
+// ---------------------------------------------------------------------------
+// Keys
+// ---------------------------------------------------------------------------
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+Return hotkey-overlay-title="Terminal" { spawn-sh "$HOME/.local/bin/rice-term"; }
+    Mod+Q      hotkey-overlay-title=null { spawn-sh "$HOME/.local/bin/rice-term"; }
+    Mod+E      hotkey-overlay-title="Files" { spawn "nautilus"; }
+    Mod+B      hotkey-overlay-title="Browser" { spawn "brave"; }
+
+    Mod+Space  hotkey-overlay-title="App launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+R      hotkey-overlay-title=null { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+W      hotkey-overlay-title="Wallpapers and themes" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+A      hotkey-overlay-title="Control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+V      hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+N      hotkey-overlay-title="Do not disturb" { spawn-sh "noctalia msg notification-dnd-toggle"; }
+    Mod+Escape hotkey-overlay-title="Power menu" { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+L      hotkey-overlay-title="Lock" { spawn-sh "noctalia msg session lock"; }
+    Mod+Comma  hotkey-overlay-title="Noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+D      hotkey-overlay-title="Show or hide the dock" { spawn-sh "noctalia msg dock-toggle"; }
+
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute         allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+    XF86AudioPlay         allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPause        allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioNext         allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    XF86AudioPrev         allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+
+    Mod+Tab repeat=false { toggle-overview; }
+    Mod+C repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-workspace-up; }
+    Mod+Down  { focus-workspace-down; }
+    Mod+Alt+Up   { focus-window-up; }
+    Mod+Alt+Down { focus-window-down; }
+
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-column-to-workspace-up; }
+    Mod+Ctrl+Down  { move-column-to-workspace-down; }
+
+    // Several monitors
+    Mod+Shift+Left       { focus-monitor-left; }
+    Mod+Shift+Right      { focus-monitor-right; }
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp   { focus-column-left; }
+
+    // Number keys. On the Czech layout these are the top row
+    // (+ ě š č ř ž ý á í é without Shift), and niri uses the key, not the
+    // letter, so Super+1 is the key with "1" and "+" on it.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+R { switch-preset-column-width; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+C { center-column; }
+    Mod+T { toggle-window-floating; }
+    Mod+G { toggle-column-tabbed-display; }
+
+    Print { spawn-sh "noctalia msg screenshot-region"; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    Mod+Shift+E { quit; }
+    Mod+Shift+P { power-off-monitors; }
+}
+
+// Colors made from the wallpaper by Noctalia (written on the first start
+// and on every wallpaper change). Keep this line last so it wins over the
+// colors above; "optional" means niri starts fine before the file exists.
+include optional=true "colors.kdl"

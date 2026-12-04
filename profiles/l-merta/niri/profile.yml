@@ -1,0 +1,66 @@
+# Luky's daily-driver desktop: niri (scrolling windows) + Noctalia (bar,
+# dock, launcher, control center, wallpaper picker, lock screen), snowy
+# mountain blues, blur behind every window, one color theme per wallpaper.
+# See README.md in this folder.
+format_version: 1
+name: niri (l-merta)
+description: "Luky's desktop: niri + Noctalia, snowy mountains, blur everywhere, a theme per wallpaper"
+
+device:
+  type: desktop
+  os:
+    family: arch
+    distribution: arch
+
+applications:
+  terminal: kitty
+  development: [vscode, docker, git, claude-code]
+  social: [discord]
+  gaming: [steam, lutris]
+  media: [spotify, spicetify, playerctl, mpv, mpv-mpris, imv]
+  productivity: [brave, nautilus, obsidian]
+  utilities: [vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick]
+  system: [pipewire, rtkit, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
+
+rice:
+  compositor: niri
+  shell: noctalia
+  components:
+    display_manager: sddm
+    wallpaper: noctalia
+  extras: [mpvpaper, adw-gtk-theme, qt6ct, inter-font, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor, nwg-look]
+  # SilentSDDM: blurred mountains, your round avatar, your name and one
+  # rounded password box. Nothing else.
+  login_screen:
+    theme: silent-sddm
+    background: assets/wallpapers/mountains.jpg
+    settings:
+      LockScreen/display: "false"            # straight to the password box
+      LoginScreen/blur: "64"
+      LoginScreen/brightness: "-0.1"
+      LoginScreen.LoginArea.Avatar/active-size: "150"
+      LoginScreen.LoginArea.Username/font-family: "Inter"
+      LoginScreen.LoginArea.Username/font-weight: "600"
+      LoginScreen.LoginArea.Username/margin: "14"
+      LoginScreen.LoginArea.PasswordInput/width: "260"
+      LoginScreen.LoginArea.PasswordInput/height: "36"
+      LoginScreen.LoginArea.PasswordInput/display-icon: "false"
+      LoginScreen.LoginArea.PasswordInput/font-family: "Inter"
+      LoginScreen.LoginArea.PasswordInput/background-opacity: "0.18"
+      LoginScreen.LoginArea.PasswordInput/border-size: "1"
+      LoginScreen.LoginArea.PasswordInput/border-color: "#FFFFFF"
+      LoginScreen.LoginArea.PasswordInput/border-radius-left: "18"
+      LoginScreen.LoginArea.PasswordInput/border-radius-right: "18"
+      LoginScreen.LoginArea.PasswordInput/margin-top: "18"
+      LoginScreen.LoginArea.LoginButton/hide-if-not-needed: "true"
+      LoginScreen.LoginArea.LoginButton/show-text-if-no-password: "false"
+      LoginScreen.LoginArea.LoginButton/border-radius-left: "18"
+      LoginScreen.LoginArea.LoginButton/border-radius-right: "18"
+      LoginScreen.MenuArea.Session/display: "false"
+      LoginScreen.MenuArea.Layout/display: "false"
+      LoginScreen.MenuArea.Keyboard/display: "false"
+      Tooltips/enable: "false"
+
+# Your avatar on the login screen (copies ~/.face to where the login screen
+# looks; DotForge asks before running it).
+scripts: [scripts/login-avatar.sh]

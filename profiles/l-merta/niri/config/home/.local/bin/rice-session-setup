@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Runs at every login: home folders and file manager sidebar, Qt colors,
+# GTK theme, and your avatar for the lock screen and the login screen.
+xdg-user-dirs-update 2>/dev/null
+mkdir -p "$HOME/Projects" "$HOME/Pictures/Screenshots"
+
+bookmarks="$HOME/.config/gtk-3.0/bookmarks"
+if [ ! -s "$bookmarks" ]; then   # keep bookmarks you made yourself
+  mkdir -p "$(dirname "$bookmarks")"
+  for kind in DOCUMENTS DOWNLOAD MUSIC PICTURES VIDEOS; do
+    dir=$(xdg-user-dir "$kind" 2>/dev/null)
+    [ -n "$dir" ] && [ "$dir" != "$HOME" ] && [ -d "$dir" ] && printf 'file://%s %s\n' "$dir" "$(basename "$dir")"
+  done > "$bookmarks"
+  printf 'file://%s Projects\n' "$HOME/Projects" >> "$bookmarks"
+fi
+
+# Avatar (lock screen, control center): your profile picture from the
+# profile, unless you put your own ~/.face there. For the login screen, see
+# scripts/login-avatar.sh in the profile.
+if [ ! -e "$HOME/.face" ]; then
+  cp "$HOME/.local/share/rice/avatar.png" "$HOME/.face"
+fi
+
+# Qt apps: qt6ct needs full paths, so write its settings once. Noctalia
+# writes the colors file every time the wallpaper changes.
+qt="$HOME/.config/qt6ct/qt6ct.conf"
+if [ ! -f "$qt" ]; then
+  mkdir -p "$(dirname "$qt")"
+  cat > "$qt" <<QT
+[Appearance]
+style=Fusion
+custom_palette=true
+color_scheme_path=$HOME/.config/qt6ct/colors/noctalia.conf
+icon_theme=Papirus-Dark
+standard_dialogs=xdgdesktopportal
+
+[Fonts]
+fixed="JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+general="Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+QT
+fi
+
+gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark
+gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic
+gsettings set org.gnome.desktop.interface cursor-size 24
+gsettings set org.gnome.desktop.interface font-name 'Inter 10'
+gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 10'

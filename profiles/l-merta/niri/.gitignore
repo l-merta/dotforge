@@ -1,0 +1,17 @@
+# Made by Noctalia from the current wallpaper on every change.
+config/spicetify/Themes/Noctalia/color.ini
+# Written by Spicetify itself.
+config/spicetify/config-xpui.ini
+config/spicetify/Backup/
+config/spicetify/Extracted/
+# Colors Noctalia writes from the current wallpaper.
+config/niri/colors.kdl
+config/kitty/colors.conf
+config/cava/themes/
+# Settings these apps write themselves (adopted into the profile by apply).
+config/btop/
+config/qt6ct/
+config/mpv/
+config/imv/
+config/kitty/opacity.conf
+config/cava/shaders/

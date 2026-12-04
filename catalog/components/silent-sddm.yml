@@ -1,0 +1,28 @@
+id: silent-sddm
+name: SilentSDDM
+description: Clean, very configurable SDDM login screen with a round avatar, blur and a single password box
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [sddm-silent-theme]
+
+dependencies: [sddm]
+
+capabilities: [theme]
+
+# The theme only takes a file name for its background and looks for it in
+# its own backgrounds/ folder. Its settings use [Sections], so a profile
+# writes them as "Section/key" (e.g. "LoginScreen/blur"). Its QML parts and
+# on-screen keyboard need two SDDM settings.
+setup:
+  - action: set_login_theme
+    theme: silent
+    background_key: LoginScreen/background
+    background_folder: backgrounds
+    greeter_settings:
+      InputMethod: qtvirtualkeyboard
+      GreeterEnvironment: "QML2_IMPORT_PATH=/usr/share/sddm/themes/silent/components/,QT_IM_MODULE=qtvirtualkeyboard"

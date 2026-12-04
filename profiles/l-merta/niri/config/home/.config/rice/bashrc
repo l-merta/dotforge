@@ -1,0 +1,22 @@
+# This profile's bash setup: your own ~/.bashrc first, then a few extras.
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh'
+alias grep='grep --color=auto'
+HISTSIZE=10000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend autocd 2>/dev/null
+
+command -v starship >/dev/null && eval "$(starship init bash)"
+
+# Greeting: system info next to a picture from your wallpaper, once per
+# new terminal window (not in every split or tab).
+if [ -z "$RICE_GREETED" ] && command -v fastfetch >/dev/null; then
+  export RICE_GREETED=1
+  if [ -s "$HOME/.cache/rice/fetch.png" ]; then
+    fastfetch
+  else
+    fastfetch --logo-type builtin --logo arch_small --logo-padding-top 1
+  fi
+fi

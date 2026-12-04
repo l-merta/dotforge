@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Runs every time you pick a wallpaper in Noctalia (see [hooks] in
+# ~/.config/noctalia/config.toml), and once at login with --restore.
+#   - Animated wallpapers: Noctalia only shows still pictures, so an
+#     animation lives in the wallpaper folder's .animated/ subfolder, next to
+#     a still picture with the same name (the-last-of-us.jpg for
+#     .animated/the-last-of-us.mp4). Picking the picture makes mpvpaper play
+#     the animation on that monitor. A .gif picked directly plays too.
+#   - Any other wallpaper: stops the animation on that monitor.
+#   - Remembers the wallpaper, so rice-fetch-icon can pick the terminal's
+#     themed icon for it.
+#   - Bright wallpapers (Invincible): gives the top bar a dark see-through
+#     band and makes terminals less see-through, so white text stays
+#     readable. Dark wallpapers keep the bar fully clear.
+# Turn animations off (for example on a laptop, to save battery) by putting
+#   ANIMATED_WALLPAPERS=no
+# in ~/.config/rice/settings. The theme then uses the first frame.
+
+settings="$HOME/.config/rice/settings"
+[ -f "$settings" ] && . "$settings"
+animated="${ANIMATED_WALLPAPERS:-yes}"
+cache="$HOME/.cache/rice"
+mkdir -p "$cache"
+
+# Prints the animation that belongs to a wallpaper, if there is one.
+animation_for() {
+  local path="$1" base dir f
+  case "${path,,}" in *.gif|*.mp4|*.webm|*.mkv|*.mov) echo "$path"; return 0 ;; esac
+  dir="$(dirname "$path")"; base="$(basename "${path%.*}")"
+  for f in "$dir/.animated/$base".*; do
+    [ -f "$f" ] && { echo "$f"; return 0; }
+  done
+  return 1
+}
+
+# How bright the top of the picture is (0 = black, 1 = white), where the
+# bar sits. Above 0.6, white text on it is hard to read.
+readability() {
+  local l bar=0 term=0.78
+  command -v magick >/dev/null || return 0
+  l=$(magick "$1[0]" -gravity north -crop 100%x4%+0+0 +repage \
+        -colorspace gray -format '%[fx:mean]' info: 2>/dev/null) || return 0
+  if awk -v l="$l" 'BEGIN { exit !(l > 0.6) }'; then bar=0.7; term=0.92; fi
+  noctalia msg config-set bar.main.background_opacity "$bar" >/dev/null 2>&1
+  local conf="$HOME/.config/kitty/opacity.conf"
+  if [ "$(cat "$conf" 2>/dev/null)" != "background_opacity $term" ]; then
+    echo "background_opacity $term" > "$conf"
+    pkill -SIGUSR1 kitty 2>/dev/null
+  fi
+}
+
+# One wallpaper on one monitor.
+apply() {
+  local path="$1" output="$2"
+  path="${path/#\~/$HOME}"
+  [ -f "$path" ] || return 0
+
+  # For the terminal's themed icon (Noctalia runs rice-fetch-icon again
+  # once the new colors are ready).
+  printf '%s\n' "$path" > "$cache/current-wallpaper"
+  "$HOME/.local/bin/rice-fetch-icon"
+  readability "$path"
+
+  # Stop the animation that was playing on this monitor.
+  local pidfile="$cache/mpvpaper-${output:-all}.pid"
+  if [ -f "$pidfile" ]; then
+    kill "$(cat "$pidfile")" 2>/dev/null
+    rm -f "$pidfile"
+  fi
+
+  local anim
+  if anim="$(animation_for "$path")" && [ "$animated" != "no" ] && command -v mpvpaper >/dev/null; then
+    # "bottom" puts it above Noctalia's still picture (but under windows);
+    # load-scripts=no keeps it out of the bar's music player and media keys.
+    mpvpaper --layer bottom \
+      -o "no-audio loop panscan=1.0 hwdec=auto load-scripts=no" \
+      "${output:-ALL}" "$anim" >/dev/null 2>&1 &
+    echo $! > "$pidfile"
+  fi
+}
+
+if [ "$1" = "--restore" ]; then
+  # At login: ask Noctalia which wallpaper each monitor shows (it may take
+  # a few seconds to start), then start animations and make the picture.
+  for _ in $(seq 20); do noctalia msg wallpaper-get >/dev/null 2>&1 && break; sleep 1; done
+  niri msg outputs | sed -n 's/^Output .*(\(.*\))$/\1/p' | while read -r output; do
+    apply "$(noctalia msg wallpaper-get "$output" 2>/dev/null)" "$output"
+  done
+  exit 0
+fi
+
+apply "${NOCTALIA_WALLPAPER_PATH:-$1}" "${NOCTALIA_WALLPAPER_CONNECTOR:-$2}"

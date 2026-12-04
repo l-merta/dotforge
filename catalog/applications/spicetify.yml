@@ -9,5 +9,8 @@ installation:
   arch:
     aur: [spicetify-cli]
 
+# Its AUR build runs a Node.js step but doesn't list Node.js as needed.
+dependencies: [nodejs]
+
 configuration:
   directory: ~/.config/spicetify

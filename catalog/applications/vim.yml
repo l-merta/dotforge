@@ -1,0 +1,10 @@
+id: vim
+name: Vim
+description: The classic modal text editor, for quick edits in the terminal
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [vim]

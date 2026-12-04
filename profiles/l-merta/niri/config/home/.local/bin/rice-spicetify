@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Themes Spotify with Spicetify (theme "Noctalia": colors from your
+# wallpaper, rounded corners, big centered lyrics).
+#   rice-spicetify            set it up (run once, after Spotify has
+#                             started at least once)
+#   rice-spicetify --refresh  re-read the colors (Noctalia runs this when
+#                             the wallpaper changes)
+command -v spicetify >/dev/null || exit 0
+spotify="$HOME/.local/share/spotify-launcher/install/usr/share/spotify"
+marker="$HOME/.config/rice/spicetify-done"
+
+if [ "$1" = "--refresh" ]; then
+  # Only once Spotify is themed; otherwise there's nothing to refresh yet.
+  [ -f "$marker" ] && spicetify -q refresh >/dev/null 2>&1
+  exit 0
+fi
+
+if [ ! -d "$spotify" ]; then
+  echo "Start Spotify once first (it downloads itself), close it, then run rice-spicetify again."
+  exit 1
+fi
+if [ ! -f "$HOME/.config/spotify/prefs" ]; then
+  echo "Spotify hasn't saved its settings yet. Open Spotify, log in, close it, then run rice-spicetify again."
+  exit 1
+fi
+spicetify config spotify_path "$spotify" prefs_path "$HOME/.config/spotify/prefs" \
+  current_theme Noctalia color_scheme noctalia inject_css 1 replace_colors 1 >/dev/null || exit 1
+spicetify backup apply || exit 1
+mkdir -p "$(dirname "$marker")" && touch "$marker"
+echo "Spotify is themed. Restart Spotify to see it."

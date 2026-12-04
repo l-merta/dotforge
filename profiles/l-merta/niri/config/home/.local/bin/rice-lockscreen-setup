@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Runs at login, just before Noctalia starts.
+#   - Makes a round copy of your avatar (~/.face) for the lock screen.
+#   - The first time only: writes the lock screen layout (clock, date,
+#     round avatar, one password box) for every monitor into Noctalia's
+#     own settings file. Noctalia keeps that layout per monitor, so it
+#     can't come from config.toml alone. If you move things around later
+#     (noctalia msg lockscreen-widgets edit-toggle), your layout is kept.
+#     To get this layout back, delete the [lockscreen_widgets] part of
+#     ~/.local/state/noctalia/settings.toml and log in again.
+
+cache="$HOME/.cache/rice"
+state="$HOME/.local/state/noctalia/settings.toml"
+mkdir -p "$cache" "$(dirname "$state")"
+
+face="$HOME/.face"
+[ -e "$face" ] || face="$HOME/.local/share/rice/avatar.png"
+round="$cache/avatar-round.png"
+if [ -f "$face" ] && command -v magick >/dev/null &&
+   { [ ! -f "$round" ] || [ "$face" -nt "$round" ]; }; then
+  magick "$face" -resize 300x300^ -gravity center -extent 300x300 \
+    \( -size 300x300 xc:none -fill white -draw "circle 150,150 150,0" \) \
+    -compose CopyOpacity -composite "PNG32:$round"
+fi
+
+# Already has a lock screen layout (ours, or one you made): leave it.
+grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null && exit 0
+
+outputs=$(niri msg outputs 2>/dev/null | sed -n 's/^Output .*(\(.*\))$/\1/p')
+[ -n "$outputs" ] || exit 0
+
+order=""
+for o in $outputs; do
+  order+="\"avatar@$o\", \"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", "
+done
+
+{
+  printf '\n[lockscreen_widgets]\nenabled = true\nschema_version = 2\nwidget_order = [ %s ]\n' "${order%, }"
+  for o in $outputs; do
+    cat <<TOML
+
+[lockscreen_widgets.widget."avatar@$o"]
+type = "sticker"
+output = "$o"
+cx = 960.0
+cy = 540.0
+box_width = 150.0
+box_height = 150.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."avatar@$o".settings]
+background = false
+image_path = "$round"
+opacity = 1.0
+
+[lockscreen_widgets.widget."clock@$o"]
+type = "clock"
+output = "$o"
+cx = 960.0
+cy = 240.0
+box_width = 560.0
+box_height = 160.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."clock@$o".settings]
+background = false
+center_text = true
+format = "{:%H:%M}"
+shadow = true
+
+[lockscreen_widgets.widget."date@$o"]
+type = "clock"
+output = "$o"
+cx = 960.0
+cy = 340.0
+box_width = 560.0
+box_height = 50.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."date@$o".settings]
+background = false
+center_text = true
+format = "{:%A %d. %B}"
+shadow = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@$o"]
+type = "login_box"
+output = "$o"
+cx = 960.0
+cy = 690.0
+box_width = 420.0
+box_height = 60.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@$o".settings]
+layout = "compact"
+background_color = "surface_container"
+background_opacity = 0.0
+background_radius = 12.0
+center_password_text = true
+input_opacity = 0.55
+input_radius = 18.0
+show_caps_lock = true
+show_keyboard_layout = false
+show_login_button = false
+show_media = false
+show_media_controls = false
+show_password_reveal = true
+show_session_buttons = false
+show_unlock_hint = false
+show_weather = false
+TOML
+  done
+} >> "$state"
