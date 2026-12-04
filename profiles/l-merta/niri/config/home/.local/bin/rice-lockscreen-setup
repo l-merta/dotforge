@@ -37,8 +37,8 @@ type = "media_player"
 output = "$1"
 cx = 960.0
 cy = 940.0
-box_width = 460.0
-box_height = 100.0
+box_width = 420.0
+box_height = 90.0
 placement_width = 1920.0
 placement_height = 1080.0
 rotation = 0.0
@@ -55,9 +55,10 @@ TOML
 if grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null; then
   grep -q '"media@' "$state" && exit 0
   add=""
-  for o in $outputs; do add+="\"media@$o\", "; done
-  sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/^widget_order = \[/widget_order = [ $add/" "$state"
-  for o in $outputs; do media_widget "$o"; done >> "$state"
+  for o in $outputs; do add+=", \"media@$o\""; done
+  # Add them at the end of the widget list (one line in Noctalia's file).
+  sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/^\([[:space:]]*widget_order = \[.*[^[:space:]]\)[[:space:]]*\]/\1$add ]/" "$state"
+  { echo; for o in $outputs; do media_widget "$o"; done; } >> "$state"
   exit 0
 fi
 
