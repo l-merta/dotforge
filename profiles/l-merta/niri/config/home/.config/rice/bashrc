@@ -14,5 +14,9 @@ command -v starship >/dev/null && eval "$(starship init bash)"
 # new terminal window (not in every split or tab).
 if [ -z "$RICE_GREETED" ] && command -v fastfetch >/dev/null; then
   export RICE_GREETED=1
-  fastfetch
+  if [ -s "$HOME/.cache/rice/fetch.png" ]; then
+    fastfetch
+  else
+    fastfetch --logo-type builtin --logo arch_small --logo-padding-top 1
+  fi
 fi

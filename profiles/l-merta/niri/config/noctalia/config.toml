@@ -10,6 +10,7 @@ corner_radius_scale = 1.2
 time_format         = "{:%H:%M}"     # 24-hour clock everywhere
 date_format         = "%A %d. %B"
 avatar_path         = "~/.face"
+circular_avatar     = true
 
 # Power menu: lock first, shut down last (and in red), so Enter is safe.
 [shell.session]
@@ -37,6 +38,7 @@ direction = "down"
 alpha     = 0.35
 
 [shell.panel]
+list_item_background     = true      # rounded rows in the launcher and clipboard
 transparency_mode        = "glass"   # see-through panels with blur behind them
 launcher_placement       = "floating"
 control_center_placement = "floating"
@@ -47,8 +49,9 @@ clipboard_placement      = "floating"
 [shell.launcher]
 layout        = "full"
 sort_by_usage = true
-width         = 760
-app_grid      = true
+width         = 640
+app_grid      = false               # a tidy list, not a half-empty grid
+compact       = true
 
 [shell.window_switcher]
 style = "carousel"
@@ -76,7 +79,7 @@ blur_intensity = 0.6
 tint_intensity = 0.25
 
 # When the wallpaper changes: start or stop the animated wallpaper (The
-# Last of Us) and update the picture shown next to fastfetch.
+# Last of Us) and remember it for the terminal's themed icon.
 [hooks]
 wallpaper_changed = "\"$HOME/.local/bin/rice-wallpaper-hook\""
 
@@ -107,6 +110,12 @@ post_hook   = "pkill -SIGUSR1 kitty"
 input_path  = "templates/starship.toml"
 output_path = "$XDG_CONFIG_HOME/starship.toml"
 
+# Colors for the terminal's themed icon (see rice-fetch-icon).
+[theme.templates.user.rice]
+input_path  = "templates/rice-colors.sh"
+output_path = "$XDG_CACHE_HOME/rice/colors.sh"
+post_hook   = "\"$HOME/.local/bin/rice-fetch-icon\""
+
 [theme.templates.user.spicetify]
 input_path  = "templates/spicetify-color.ini"
 output_path = "$XDG_CONFIG_HOME/spicetify/Themes/Noctalia/color.ini"
@@ -135,6 +144,10 @@ offset_y           = 10
 [osd]
 position           = "bottom_center"
 background_opacity = 0.85
+
+# No pop-up for Num Lock / Caps Lock.
+[osd.kinds]
+lock_keys = false
 
 # The lock screen always shows the snowy mountains, whatever the theme.
 [lockscreen]
@@ -190,46 +203,53 @@ action  = "screen_off"
 enabled = true
 
 # ---------------------------------------------------------------------------
-# The bar: one slim bar along the top of every monitor
+# The bar: a clean GNOME-style line along the top of every monitor (like
+# the desktop-1 inspiration). No background, no pills: white text and icons
+# straight on the wallpaper. Click the clock for the control center.
 # ---------------------------------------------------------------------------
+[bar]
+hover_highlight = false
+
 [bar.main]
 position           = "top"
-thickness          = 34
-background_opacity = 0.45
-compositor_blur    = true
-radius             = 14
-margin_ends        = 10
-margin_edge        = 8
-padding            = 8
-widget_spacing     = 6
-shadow             = true
-capsule            = true
-capsule_fill       = "surface_container"
-capsule_opacity    = 0.7
+thickness          = 30
+background_opacity = 0.0
+compositor_blur    = false
+radius             = 0
+margin_ends        = 0
+margin_edge        = 0
+padding            = 14
+widget_spacing     = 18
+shadow             = false
+capsule            = false
 
-start  = ["launcher", "workspaces", "media"]
+start  = ["workspaces", "media"]
 center = ["clock"]
-end    = ["weather", "tray", "notifications", "wifi", "volume", "battery", "control-center", "session"]
+end    = ["tray", "weather", "caffeine", "nightlight", "notifications", "wifi", "volume", "battery"]
 
+# Dots, with the current workspace as a wider pill. No numbers.
 [widget.workspaces]
-style             = "focus_hint"
-hide_when_empty   = false
+style       = "minimal"
+show_labels = false
 
 [widget.media]
 hide_when_no_media = true
-max_length         = 260
+max_length         = 240
 
 [widget.clock]
-format         = "{:%H:%M  ·  %a %d. %b}"
+format         = "{:%a %-d %b     %H:%M}"
 tooltip_format = "{:%A %d. %B %Y}"
 font_weight    = 700
+
+[widget.clock.actions]
+left = "panel-toggle control-center"
 
 [widget.weather]
 show_condition   = false
 show_temperature = true
 
 [widget.volume]
-show_label = true
+show_label = false
 
 # Only shows up on a machine with a battery (a laptop).
 [widget.battery]

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Makes the small picture next to fastfetch in the terminal: an icon for the
+# current theme, painted in the theme's colors (a gradient of its accent
+# colors). Noctalia runs this after every color change.
+#
+# Where the icon comes from, first match wins:
+#   1. ~/.local/share/rice/icons/<wallpaper name>.png       (shipped: mountains)
+#   2. <wallpaper folder>/.icons/<wallpaper name>.png       (your own)
+#   3. A logo on a dark background (Targaryen, SmartShark): the logo is cut out.
+#   4. Nothing fits: fastfetch shows the Arch logo in the theme's colors.
+# An icon is a white shape on a transparent background; only its shape counts.
+cache="$HOME/.cache/rice"
+out="$cache/fetch.png"
+mkdir -p "$cache"
+[ -f "$cache/colors.sh" ] && . "$cache/colors.sh"
+primary="${PRIMARY:-#a9c8ff}"; tertiary="${TERTIARY:-#d6e4ff}"
+
+wall="$(cat "$cache/current-wallpaper" 2>/dev/null)"
+[ -f "$wall" ] || { rm -f "$out"; exit 0; }
+base="$(basename "${wall%.*}")"
+mask=""
+for f in "$HOME/.local/share/rice/icons/$base.png" "$(dirname "$wall")/.icons/$base.png"; do
+  [ -f "$f" ] && { mask="$f"; break; }
+done
+
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+if [ -n "$mask" ]; then
+  magick "$mask" -alpha extract -resize 480x480 -gravity center -background black -extent 512x512 "$tmp/alpha.png"
+else
+  # Mostly black picture with a logo on it? Then cut the logo out.
+  dark="$(magick "${wall}[0]" -resize 200x200! -colorspace gray -format '%[fx:mean<0.12?1:0]' info: 2>/dev/null)"
+  if [ "$dark" = 1 ]; then
+    magick "${wall}[0]" -colorspace HSB -channel 2 -separate +channel -level 8%,50% -fuzz 3% -trim +repage \
+      -resize 480x480 -gravity center -background black -extent 512x512 "$tmp/alpha.png"
+  else
+    rm -f "$out"; exit 0
+  fi
+fi
+magick -size 512x512 gradient:"$primary"-"$tertiary" "$tmp/alpha.png" \
+  -alpha off -compose CopyOpacity -composite "PNG32:$out.new" && mv "$out.new" "$out"

@@ -57,3 +57,7 @@ rice:
       LoginButtonTextColor: "#ffffff"
       HighlightBackgroundColor: "#a9c8ff"
       SystemButtonsIconsColor: "#e8f0ff"
+
+# Your avatar on the login screen (copies ~/.face to where the login screen
+# looks; DotForge asks before running it).
+scripts: [scripts/login-avatar.sh]

@@ -14,14 +14,12 @@ if [ ! -s "$bookmarks" ]; then   # keep bookmarks you made yourself
   printf 'file://%s Projects\n' "$HOME/Projects" >> "$bookmarks"
 fi
 
-# Avatar: put your own picture at ~/.face (a square image) to replace the
-# default. The login screen reads ~/.face.icon, so that points at it too.
+# Avatar (lock screen, control center): put your own square picture at
+# ~/.face to replace the default snowflake. For the login screen, see
+# scripts/login-avatar.sh in the profile.
 if [ ! -e "$HOME/.face" ]; then
   cp "$HOME/.local/share/rice/avatar.png" "$HOME/.face"
 fi
-[ -e "$HOME/.face.icon" ] || ln -s .face "$HOME/.face.icon"
-# The login screen runs as its own user and needs to be able to open it.
-chmod o+x "$HOME" 2>/dev/null
 
 # Qt apps: qt6ct needs full paths, so write its settings once. Noctalia
 # writes the colors file every time the wallpaper changes.

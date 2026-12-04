@@ -42,13 +42,13 @@ folder. The list is in `wallpapers.list`. The mountains picture is required
 | Part | Program | Notes |
 |---|---|---|
 | Window manager | niri | Scrolling windows, blur, calm animations with no bounce |
-| Bar, dock, launcher, control center, notifications, lock screen, power menu | Noctalia | One slim bar on top of every monitor, a dock at the bottom |
+| Bar, dock, launcher, control center, notifications, lock screen, power menu | Noctalia | A clean see-through top bar on every monitor (no boxes, just white text and icons; click the clock for the control center), a dock at the bottom |
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Wi-Fi | nmtui in a small window | Click the Wi-Fi icon in the bar (or Super+Shift+N). Replaces Noctalia's animated network panel |
-| Login screen | SDDM + Astronaut theme | Blurred mountains, your avatar, one password box |
+| Login screen | SDDM + Astronaut theme | Blurred mountains, your round avatar, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it |
 | Lock screen | Noctalia | Always the mountains, with a big clock |
-| Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with a picture from your wallpaper |
+| Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
@@ -97,7 +97,11 @@ Picking a wallpaper also runs `rice-wallpaper-hook`, which:
 - plays the animation when a wallpaper has one (a video in
   `assets/wallpapers/.animated/` with the same name, like The Last of Us),
   and stops it when you pick another wallpaper;
-- cuts a square from the wallpaper for the fastfetch greeting.
+- updates the icon next to fastfetch in the terminal: a small picture
+  for the theme (mountains, the Targaryen sigil, ...), painted in the
+  theme's colors. See `rice-fetch-icon` for where icons come from; drop a
+  white-on-transparent PNG named like the wallpaper into
+  `assets/wallpapers/.icons/` to give any theme its own.
 
 To add a theme, drop a picture into `assets/wallpapers/` (or add a line to
 `wallpapers.list`). It shows up in the picker straight away.
@@ -135,8 +139,8 @@ animated wallpaper: put `ANIMATED_WALLPAPERS=no` in
 - Most things can be changed in Noctalia's settings window (Super+comma).
   Those changes are saved in `~/.local/state/noctalia/settings.toml` and
   win over `config/noctalia/config.toml`.
-- Your avatar (lock screen, login screen, control center): put a square
-  picture at `~/.face`.
+- Your avatar (lock screen, control center): put a square picture at
+  `~/.face`. For the login screen, run `scripts/login-avatar.sh` after.
 - Weather location: `address` under `[location]` in
   `config/noctalia/config.toml`.
 

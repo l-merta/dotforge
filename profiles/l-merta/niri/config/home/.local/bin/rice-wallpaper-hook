@@ -7,7 +7,8 @@
 #     .animated/the-last-of-us.mp4). Picking the picture makes mpvpaper play
 #     the animation on that monitor. A .gif picked directly plays too.
 #   - Any other wallpaper: stops the animation on that monitor.
-#   - Cuts a square picture from the wallpaper for fastfetch's greeting.
+#   - Remembers the wallpaper, so rice-fetch-icon can pick the terminal's
+#     themed icon for it.
 # Turn animations off (for example on a laptop, to save battery) by putting
 #   ANIMATED_WALLPAPERS=no
 # in ~/.config/rice/settings. The theme then uses the first frame.
@@ -35,9 +36,10 @@ apply() {
   path="${path/#\~/$HOME}"
   [ -f "$path" ] || return 0
 
-  # Picture for fastfetch (first frame of an animation), cut to a square.
-  magick "${path}[0]" -resize 600x600^ -gravity center -extent 600x600 \
-    "$cache/fetch.png" 2>/dev/null
+  # For the terminal's themed icon (Noctalia runs rice-fetch-icon again
+  # once the new colors are ready).
+  printf '%s\n' "$path" > "$cache/current-wallpaper"
+  "$HOME/.local/bin/rice-fetch-icon"
 
   # Stop the animation that was playing on this monitor.
   local pidfile="$cache/mpvpaper-${output:-all}.pid"
