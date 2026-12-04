@@ -318,3 +318,10 @@ sidebar = "compact"
 
 [control_center.media]
 show_visualizer = true
+
+# ---------------------------------------------------------------------------
+# Plugins: the media card on the lock screen (cover, title, artist, app, time,
+# play/pause). It lives in ~/.local/share/noctalia/plugins/media_card.
+# ---------------------------------------------------------------------------
+[plugins]
+enabled = ["rice/media_card"]
