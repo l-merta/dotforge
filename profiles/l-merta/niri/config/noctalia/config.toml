@@ -233,7 +233,7 @@ capsule            = false
 
 start  = ["workspaces", "media"]
 center = ["clock"]
-end    = ["tray", "weather", "notifications", "wifi", "volume", "battery"]
+end    = ["tray", "weather", "caffeine", "notifications", "wifi", "volume", "battery"]
 
 # Dots, with the current workspace as a wider pill. No numbers.
 [widget.workspaces]
@@ -284,6 +284,10 @@ show_label = false
 [widget.tray]
 color        = "#ffffff"
 hide_passive = true
+
+# Caffeine: while it's on, the screen doesn't dim, lock or sleep.
+[widget.caffeine]
+color = "#ffffff"
 
 [widget.notifications]
 color = "#ffffff"
