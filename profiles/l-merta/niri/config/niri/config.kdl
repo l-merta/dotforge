@@ -325,6 +325,10 @@ binds {
 
     Mod+Ctrl+Left  { move-column-left; }
     Mod+Ctrl+Right { move-column-right; }
+    // A lone (centered) window: slide it to the left/right edge, same size;
+    // the other direction brings it back to the middle. ~/.local/bin/rice-snap
+    Mod+Ctrl+Alt+Left  { spawn-sh "$HOME/.local/bin/rice-snap left"; }
+    Mod+Ctrl+Alt+Right { spawn-sh "$HOME/.local/bin/rice-snap right"; }
     Mod+Ctrl+Up    { move-column-to-workspace-up; }
     Mod+Ctrl+Down  { move-column-to-workspace-down; }
 

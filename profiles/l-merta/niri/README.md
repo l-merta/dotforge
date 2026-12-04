@@ -61,6 +61,7 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+E / Super+B | Files / browser |
 | Super+Left / Right | Scroll to the window on the left / right |
 | Super+Ctrl+Left / Right | Move the window left / right |
+| Super+Ctrl+Alt+Left / Right | One window alone: slide it to that edge (same size); the other direction brings it back to the middle |
 | Super+Up / Down | Workspace above / below |
 | Super+1 … 6, Super+Shift+1 … 6 | Go to a workspace / move the window there (the number keys on the top row) |
 | Super+Shift+Left / Right | Other monitor |
