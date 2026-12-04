@@ -1,0 +1,10 @@
+#!/bin/sh
+# Starts a program. Inside a VMware virtual machine it draws in software,
+# because VMware's 3D graphics driver crashes some programs (a VMware bug;
+# the program then shows nothing). On a real computer this changes nothing.
+#   rice-vm-safe <program> [arguments...]
+if [ "$(systemd-detect-virt 2>/dev/null)" = "vmware" ]; then
+  export LIBGL_ALWAYS_SOFTWARE=1   # OpenGL programs (Noctalia, kitty)
+  export GSK_RENDERER=cairo        # GTK 4 programs (swaync)
+fi
+exec "$@"

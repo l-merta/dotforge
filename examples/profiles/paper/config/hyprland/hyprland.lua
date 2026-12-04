@@ -24,7 +24,9 @@ if not ok or type(c) ~= "table" then
 end
 local function rgba(hex, alpha) return "rgba(" .. hex .. (alpha or "ff") .. ")" end
 
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Screen size: scale 1 suits most desktop monitors. On a small laptop screen
+-- or a 1440p/4K monitor, try 1.25 or 1.5 to make everything bigger.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 local terminal    = "rice-term"
 local fileManager = "nautilus"
@@ -37,7 +39,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 hl.on("hyprland.start", function()
     -- Mark Noctalia's first-start welcome dialog as done, then start it.
-    hl.exec_cmd("sh -c 'mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; exec noctalia'")
+    hl.exec_cmd("sh -c 'mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; exec rice-vm-safe noctalia'")
     hl.exec_cmd("rice-session-setup")        -- home folders, file manager sidebar, Qt colors
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3")
