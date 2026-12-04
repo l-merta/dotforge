@@ -46,7 +46,7 @@ folder. The list is in `wallpapers.list`. The mountains picture is required
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Wi-Fi | nmtui in a small window | Click the Wi-Fi icon in the bar (or Super+Shift+N). Replaces Noctalia's animated network panel |
-| Login screen | SDDM + Astronaut theme | Blurred mountains, your round avatar, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it |
+| Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it |
 | Lock screen | Noctalia | Always the mountains: a big clock, your round avatar and one password box on every monitor (set up by `rice-lockscreen-setup` the first time) |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |

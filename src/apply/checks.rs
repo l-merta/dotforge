@@ -4,6 +4,7 @@
 //! Every check only reads: `/etc/group`, `/etc/passwd`, `/etc/shells` (under
 //! the system root) or `systemctl is-enabled`.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -97,23 +98,31 @@ fn login_files(action: &SetupAction, root: &Path) -> Result<Vec<(PathBuf, Vec<u8
   let SetupAction::SetLoginTheme {
     theme,
     background_key,
+    background_folder,
+    greeter_settings,
     background,
     settings,
   } = action
   else {
     return Ok(Vec::new());
   };
-  let mut files = vec![(
-    PathBuf::from(SDDM_CONF),
-    format!("# Written by DotForge (the profile's login screen).\n[Theme]\nCurrent={theme}\n")
-      .into_bytes(),
-  )];
+  let mut sddm = String::from("# Written by DotForge (the profile's login screen).\n");
+  if !greeter_settings.is_empty() {
+    sddm.push_str("[General]\n");
+    for (key, value) in greeter_settings {
+      sddm.push_str(&format!("{key}={value}\n"));
+    }
+  }
+  sddm.push_str(&format!("[Theme]\nCurrent={theme}\n"));
+  let mut files = vec![(PathBuf::from(SDDM_CONF), sddm.into_bytes())];
   if background.is_none() && settings.is_empty() {
     return Ok(files);
   }
 
   let theme_dir = Path::new(SDDM_THEMES).join(theme);
-  let mut text = String::from("# Written by DotForge (the profile's login screen).\n[General]\n");
+  // Settings named `Section/key` go under `[Section]`; the rest under
+  // `[General]`.
+  let mut sections: BTreeMap<&str, Vec<String>> = BTreeMap::new();
   if let Some(background) = background {
     let source = Path::new(background);
     let bytes =
@@ -122,13 +131,41 @@ fn login_files(action: &SetupAction, root: &Path) -> Result<Vec<(PathBuf, Vec<u8
       .file_name()
       .map(|n| n.to_string_lossy().to_string())
       .ok_or_else(|| format!("{background} is not a file"))?;
-    let target = Path::new(LOGIN_BACKGROUNDS).join(&name);
+    let (target, value) = match background_folder {
+      Some(folder) => (theme_dir.join(folder).join(&name), name.clone()),
+      None => {
+        let target = Path::new(LOGIN_BACKGROUNDS).join(&name);
+        let value = format!("/{}", target.display());
+        (target, value)
+      }
+    };
     let key = background_key.as_deref().unwrap_or("Background");
-    text.push_str(&format!("{key}=\"/{}\"\n", target.display()));
+    let (section, key) = key.rsplit_once('/').unwrap_or(("General", key));
+    sections
+      .entry(section)
+      .or_default()
+      .push(format!("{key}=\"{value}\""));
     files.push((target, bytes));
   }
   for (key, value) in settings {
-    text.push_str(&format!("{key}=\"{value}\"\n"));
+    let (section, key) = key.rsplit_once('/').unwrap_or(("General", key.as_str()));
+    sections
+      .entry(section)
+      .or_default()
+      .push(format!("{key}=\"{value}\""));
+  }
+  let mut text = String::from("# Written by DotForge (the profile's login screen).\n");
+  // [General] first, as before.
+  for (section, lines) in sections
+    .iter()
+    .filter(|(s, _)| **s == "General")
+    .chain(sections.iter().filter(|(s, _)| **s != "General"))
+  {
+    text.push_str(&format!("[{section}]\n"));
+    for line in lines {
+      text.push_str(line);
+      text.push('\n');
+    }
   }
   let config = theme_config_file(&root.join(&theme_dir));
   files.push((theme_dir.join(format!("{config}.user")), text.into_bytes()));
@@ -404,6 +441,8 @@ mod tests {
     let action = |key: Option<&str>| SetupAction::SetLoginTheme {
       theme: "minimal".into(),
       background_key: key.map(String::from),
+      background_folder: None,
+      greeter_settings: BTreeMap::new(),
       background: Some(picture.display().to_string()),
       settings: [("font".to_string(), "Mono".to_string())].into(),
     };
@@ -426,5 +465,59 @@ mod tests {
       "{lower}"
     );
     assert!(lower.contains("font=\"Mono\""), "{lower}");
+  }
+
+  #[test]
+  fn login_files_put_sections_and_a_theme_folder_background() {
+    let root = tempfile::tempdir().unwrap();
+    let theme_dir = root.path().join(SDDM_THEMES).join("silent");
+    fs::create_dir_all(&theme_dir).unwrap();
+    fs::write(
+      theme_dir.join("metadata.desktop"),
+      "[SddmGreeterTheme]\nConfigFile=configs/default.conf\n",
+    )
+    .unwrap();
+    let picture = root.path().join("mountains.jpg");
+    fs::write(&picture, b"jpg").unwrap();
+    let action = SetupAction::SetLoginTheme {
+      theme: "silent".into(),
+      background_key: Some("LoginScreen/background".into()),
+      background_folder: Some("backgrounds".into()),
+      greeter_settings: [("InputMethod".to_string(), "qtvirtualkeyboard".to_string())].into(),
+      background: Some(picture.display().to_string()),
+      settings: [
+        ("LoginScreen/blur".to_string(), "64".to_string()),
+        (
+          "LoginScreen.LoginArea.Avatar/active-size".to_string(),
+          "150".to_string(),
+        ),
+      ]
+      .into(),
+    };
+    let files = login_files(&action, root.path()).unwrap();
+    let text = |end: &str| {
+      let (_, bytes) = files.iter().find(|(p, _)| p.ends_with(end)).expect(end);
+      String::from_utf8(bytes.clone()).unwrap()
+    };
+    let sddm = text("50-dotforge.conf");
+    assert!(
+      sddm.contains("[General]\nInputMethod=qtvirtualkeyboard\n[Theme]\nCurrent=silent\n"),
+      "{sddm}"
+    );
+    let user = text("configs/default.conf.user");
+    assert!(
+      user.contains("[LoginScreen]\nbackground=\"mountains.jpg\"\nblur=\"64\"\n"),
+      "{user}"
+    );
+    assert!(
+      user.contains("[LoginScreen.LoginArea.Avatar]\nactive-size=\"150\"\n"),
+      "{user}"
+    );
+    assert!(!user.contains("[General]"), "{user}");
+    assert!(
+      files
+        .iter()
+        .any(|(p, _)| p.ends_with("usr/share/sddm/themes/silent/backgrounds/mountains.jpg"))
+    );
   }
 }

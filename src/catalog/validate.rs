@@ -305,15 +305,45 @@ fn check_setup(r: &mut Report) {
       SetupAction::SetLoginTheme {
         theme,
         background_key,
+        background_folder,
+        greeter_settings,
         background,
         settings,
       } => {
-        if let Some(key) = background_key
-          && (key.is_empty() || !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
+        if let Some(folder) = background_folder
+          && (folder.is_empty()
+            || folder.starts_with('.')
+            || !folder
+              .chars()
+              .all(|c| c.is_ascii_alphanumeric() || "-_".contains(c)))
         {
           r.error(
             Some(&field),
-            format!("'{key}' should be a setting name like 'Background'"),
+            format!(
+              "'{folder}' should be the name of a folder inside the theme, e.g. 'backgrounds'"
+            ),
+          );
+        }
+        for (key, value) in greeter_settings {
+          let ok_key = !key.is_empty() && key.chars().all(|c| c.is_ascii_alphanumeric());
+          if !ok_key || value.contains('\n') {
+            r.error(
+              Some(&field),
+              format!(
+                "'{key}' should be an SDDM setting name like 'InputMethod', with a one-line value"
+              ),
+            );
+          }
+        }
+        if let Some(key) = background_key
+          && (key.is_empty()
+            || !key
+              .chars()
+              .all(|c| c.is_ascii_alphanumeric() || "_-./".contains(c)))
+        {
+          r.error(
+            Some(&field),
+            format!("'{key}' should be a setting name like 'Background' (or 'Section/name')"),
           );
         }
         let valid = !theme.is_empty()

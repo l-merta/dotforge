@@ -170,7 +170,9 @@ rice:
 `.user` settings file (so the theme's own files stay untouched) and selects
 the theme in `/etc/sddm.conf.d/50-dotforge.conf`. You see it the next time
 the login screen shows. Which settings a theme has is up to the theme;
-look at its `theme.conf` in `/usr/share/sddm/themes/<theme>/`.
+look at its `theme.conf` in `/usr/share/sddm/themes/<theme>/`. Some themes
+group their settings under `[Sections]`; write those as `Section/name`,
+for example `LoginScreen.LoginArea.Avatar/active-size: "150"` for SilentSDDM.
 
 `validate` checks that the theme is a catalog entry with a
 `set_login_theme` step, that the background exists inside the profile, and

@@ -293,6 +293,15 @@ pub enum SetupAction {
     /// Most themes use `Background` (the default); some use `background`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     background_key: Option<String>,
+    /// For themes that only take a file name for the background and look
+    /// for it in a folder of their own (e.g. `backgrounds`): the picture is
+    /// copied into `<theme>/<folder>/` and the setting gets just its name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    background_folder: Option<String>,
+    /// Extra lines for SDDM's own `[General]` settings that the theme needs,
+    /// e.g. `InputMethod: qtvirtualkeyboard`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    greeter_settings: BTreeMap<String, String>,
     /// Absolute path of the background image. Filled in from the profile.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     background: Option<String>,

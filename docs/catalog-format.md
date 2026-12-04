@@ -179,7 +179,7 @@ before doing it (Milestone 5). Any other `action` is rejected.
 | `enable_service` | `service` (a systemd unit: `.service`, `.socket`, `.timer` or `.path`), `user` (optional, `true` for a user service) | Start the service now and at every boot. |
 | `add_user_to_group` | `group` | Add you to a Linux group, e.g. `docker` or `input`. |
 | `set_default_shell` | `shell` (full path, e.g. `/usr/bin/zsh`) | Make it your login shell. |
-| `set_login_theme` | `theme` (the folder name in `/usr/share/sddm/themes`), `background_key` (optional, the theme's setting for its background picture; `Background` if left out) | Use this SDDM login screen theme. A profile can add its own background picture and theme settings with `rice.login_screen` (see [profile-format.md](profile-format.md#login-screen)). |
+| `set_login_theme` | `theme` (the folder name in `/usr/share/sddm/themes`), `background_key` (optional, the theme's setting for its background picture; `Background` if left out; `Section/name` for a setting under a `[Section]`), `background_folder` (optional, for themes that only take a file name: the folder inside the theme the picture is copied to, e.g. `backgrounds`), `greeter_settings` (optional, extra lines for SDDM's own `[General]` settings that the theme needs) | Use this SDDM login screen theme. A profile can add its own background picture and theme settings with `rice.login_screen` (see [profile-format.md](profile-format.md#login-screen)). |
 
 ```yaml
 setup:
