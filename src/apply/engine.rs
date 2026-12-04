@@ -66,15 +66,27 @@ pub fn execute(
 
   runner.note(&format!("profile: {} ({})", plan.profile, plan.file));
 
-  // 1 + 2. Packages: official first, then the AUR.
-  for (kind, step) in [("install", &plan.install), ("aur", &plan.aur)] {
+  // 0 + 1 + 2. Repositories to turn on, then packages: official first,
+  // then the AUR.
+  for (kind, step) in [
+    ("repositories", &plan.repositories),
+    ("install", &plan.install),
+    ("aur", &plan.aur),
+  ] {
     let Some(step) = step else { continue };
-    let description = format!(
-      "install {} package(s){}: {}",
-      step.packages.len(),
-      if kind == "aur" { " from the AUR" } else { "" },
-      step.packages.join(", ")
-    );
+    let description = if kind == "repositories" {
+      format!(
+        "turn on the {} repository in /etc/pacman.conf and update the system",
+        step.packages.join(", ")
+      )
+    } else {
+      format!(
+        "install {} package(s){}: {}",
+        step.packages.len(),
+        if kind == "aur" { " from the AUR" } else { "" },
+        step.packages.join(", ")
+      )
+    };
 
     let result = match &step.command {
       None => StepResult {
