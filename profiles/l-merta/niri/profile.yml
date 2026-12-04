@@ -2,9 +2,6 @@
 # dock, launcher, control center, wallpaper picker, lock screen), snowy
 # mountain blues, blur behind every window, one color theme per wallpaper.
 # See README.md in this folder.
-#
-# Before the first apply, download the wallpapers (they are not in git):
-#   ./get-wallpapers.sh
 format_version: 1
 name: niri (l-merta)
 description: "Luky's desktop: niri + Noctalia, snowy mountains, blur everywhere, a theme per wallpaper"

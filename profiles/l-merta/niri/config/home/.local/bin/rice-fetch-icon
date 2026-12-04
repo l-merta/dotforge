@@ -4,8 +4,8 @@
 # colors). Noctalia runs this after every color change.
 #
 # Where the icon comes from, first match wins:
-#   1. <wallpaper folder>/.icons/<name>.png (get-wallpapers.sh puts the
-#      Viltrumite and Fireflies logos there). An icon fits when its name is
+#   1. <wallpaper folder>/.icons/<name>.png (the Viltrumite and Fireflies
+#      logos are there). An icon fits when its name is
 #      the start of the wallpaper's name, so invincible.png serves
 #      invincible-1.jpg, invincible-2.png and so on.
 #   2. A logo on a dark background (Targaryen, SmartShark): the logo is cut

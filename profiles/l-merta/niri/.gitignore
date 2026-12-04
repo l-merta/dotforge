@@ -1,6 +1,3 @@
-# Wallpapers are downloaded by ./get-wallpapers.sh and never go into git:
-# most of them are fan art from TV shows and games, which we may not share.
-assets/wallpapers/*
 # Made by Noctalia from the current wallpaper on every change.
 config/spicetify/Themes/Noctalia/color.ini
 # Written by Spicetify itself.

@@ -14,7 +14,6 @@ state="$HOME/.local/state/noctalia/settings.toml"
 mkdir -p "$cache" "$(dirname "$state")"
 
 face="$HOME/.face"
-[ -e "$face" ] || face="$HOME/.local/share/dotforge/wallpapers/.avatar.png"
 [ -e "$face" ] || face="$HOME/.local/share/rice/avatar.png"
 round="$cache/avatar-round.png"
 if [ -f "$face" ] && command -v magick >/dev/null &&

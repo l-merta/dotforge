@@ -18,24 +18,20 @@ window, and a color theme for each wallpaper.
    lines `[multilib]` and `Include = /etc/pacman.d/mirrorlist` below it.
 2. Update and reboot, so the new kernel is the one running (Docker needs
    that): `sudo pacman -Syu`, then `reboot`.
-3. Get the wallpapers and apply the profile:
+3. Apply the profile:
 
 ```sh
-sudo pacman -S --needed ffmpeg imagemagick     # used to shrink the animated wallpaper
-cd ~/dotforge/profiles/l-merta/niri
-./get-wallpapers.sh ~/Pictures/Wallpapers   # the folder with your saved wallpapers
 dotforge profile apply ~/dotforge/profiles/l-merta/niri
 ```
 
 Then reboot, pick **niri** on the login screen and log in.
 
-**Why the wallpaper step?** The wallpapers aren't in git. Most are fan art
-from TV shows and games (Invincible, The Last of Us, House Targaryen), and
-those belong to their owners, so they can't be shared in a public repo.
-`get-wallpapers.sh` downloads the ones that are online (the mountains photo
-is free to use, from Unsplash) and copies the rest from your own wallpaper
-folder. The list is in `wallpapers.list`. The mountains picture is required
-(the login screen uses it); the others are optional.
+**Wallpapers** are in `assets/wallpapers/`. The mountains photo is
+"Snow-capped mountain during blue hour" (Giau Pass, Dolomites) by Flavio on
+Unsplash, free to use under the [Unsplash License](https://unsplash.com/license).
+The others are fan art from TV shows and games (Invincible, The Last of Us,
+House Targaryen) plus the SmartShark logo; they belong to their owners and
+are here for personal use.
 
 ## What's in it
 
@@ -98,16 +94,14 @@ Picking a wallpaper also runs `rice-wallpaper-hook`, which:
 - updates the icon next to fastfetch in the terminal: the theme's logo
   (the Targaryen sigil, the Viltrumite logo for Invincible, the Fireflies
   for The Last of Us, the SmartShark fin), painted in the theme's colors.
-  Themes without a logo (mountains) show the Arch logo. The Viltrumite and
-  Fireflies logos are copied by `get-wallpapers.sh` (see `wallpapers.list`);
-  drop a white logo named like a wallpaper into `assets/wallpapers/.icons/`
+  Themes without a logo (mountains) show the Arch logo. Drop a white logo named like a wallpaper into `assets/wallpapers/.icons/`
   to give any theme its own;
 - on bright wallpapers (Invincible), puts a dark see-through band behind
   the top bar and makes terminals a little less see-through, so white
   text stays readable. Dark wallpapers keep the bar fully clear.
 
-To add a theme, drop a picture into `assets/wallpapers/` (or add a line to
-`wallpapers.list`). It shows up in the picker straight away.
+To add a theme, drop a picture into `assets/wallpapers/`. It shows up in
+the picker straight away.
 
 ## Blur in VS Code, Brave and Discord
 
@@ -145,10 +139,9 @@ animated wallpaper: put `ANIMATED_WALLPAPERS=no` in
 - Most things can be changed in Noctalia's settings window (Super+comma).
   Those changes are saved in `~/.local/state/noctalia/settings.toml` and
   win over `config/noctalia/config.toml`.
-- Your profile picture (login screen, lock screen, control center): save a
-  square picture as `profile-pic.png` in your wallpaper folder before
-  `get-wallpapers.sh`. Without one you get a snowflake. To change it later,
-  put a new square picture at `~/.face` and run `scripts/login-avatar.sh`.
+- Your profile picture (login screen, lock screen, control center) is
+  `config/home/.local/share/rice/avatar.png`. To change it on a running
+  system, put a square picture at `~/.face` and run `scripts/login-avatar.sh`.
 - Weather location: `address` under `[location]` in
   `config/noctalia/config.toml`.
 

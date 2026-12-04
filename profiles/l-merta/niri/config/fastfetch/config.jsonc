@@ -6,8 +6,8 @@
   "logo": {
     "type": "kitty-direct",
     "source": "~/.cache/rice/fetch.png",
-    "width": 22,      // a terminal cell is about 2.4x taller than wide,
-    "height": 9,      // so 22x9 cells make a square (round logos stay round)
+    "width": 21,      // a terminal cell is about 2.3x taller than wide,
+    "height": 9,      // so 21x9 cells make a square (round logos stay round)
     "padding": { "top": 1, "left": 2, "right": 4 }
   },
   "display": {
