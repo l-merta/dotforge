@@ -59,12 +59,12 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+A | Control center (weather, calendar, music, sound, system) |
 | Super+E / Super+B | Files / browser |
 | Super+Left / Right | Scroll to the window on the left / right |
-| Super+Ctrl+Left / Right | Move the window left / right |
+| Super+Ctrl+Left / Right | Move the window left / right. A lone window snaps to that edge (same size); the other direction brings it back to the middle |
 | Super+Up / Down | Workspace above / below |
 | Super+1 … 6, Super+Shift+1 … 6 | Go to a workspace / move the window there (the number keys on the top row) |
 | Super+Shift+Left / Right | Other monitor |
 | Super+Shift+Ctrl+Left / Right | Move the window to the other monitor |
-| Super+Tab | Overview of everything |
+| Super+Tab or Super+O | Overview of everything |
 | Super+F / Super+Shift+F | Full width / fullscreen |
 | Super+Alt+Left / Right | Narrower / wider (also Super+- and Super+=; on the Czech keyboard "-" is next to the right Shift, "=" is right of "é") |
 | Super+Shift+R | Cycle through ⅓, ½, ⅔ and full width |
