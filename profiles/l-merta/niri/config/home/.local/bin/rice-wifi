@@ -4,4 +4,4 @@
 # Arrow keys to move, Enter to pick, Esc to go back.
 # Dark colors for nmtui (its default is lavender and beige).
 export NEWT_COLORS='root=white,black;window=white,black;border=brightblue,black;title=brightblue,black;listbox=white,black;actlistbox=black,brightblue;sellistbox=white,black;actsellistbox=black,brightblue;button=black,white;actbutton=black,brightblue;compactbutton=white,black;textbox=white,black;acttextbox=white,black;entry=white,black;disentry=gray,black;label=white,black;checkbox=white,black;actcheckbox=black,brightblue;emptyscale=,black;fullscale=,brightblue;helpline=white,black;roottext=white,black'
-exec "$HOME/.local/bin/rice-term" --class rice-float --title "Wi-Fi" nmtui connect
+exec "$HOME/.local/bin/rice-term" --class rice-wifi --title "Wi-Fi" nmtui connect

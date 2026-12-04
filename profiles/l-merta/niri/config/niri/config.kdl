@@ -181,7 +181,7 @@ window-rule {
 
 window-rule {
     match app-id="^kitty$"
-    match app-id="^rice-float$"
+    match app-id="^(rice-float|rice-wifi)$"
     background-effect {
         blur true
     }
@@ -221,7 +221,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^(org.gnome.Nautilus|obsidian|md\.obsidian\.Obsidian)$"
+    match app-id="^(org.gnome.Nautilus|obsidian|md\\.obsidian\\.Obsidian)$"
     opacity 0.94
     background-effect {
         blur true
@@ -237,12 +237,12 @@ window-rule {
 
 // Small tool windows float in the middle.
 window-rule {
-    match app-id="^(pavucontrol|org.pulseaudio.pavucontrol|nwg-look|imv|mpv|rice-float|dev.noctalia.Noctalia)$"
+    match app-id="^(pavucontrol|org.pulseaudio.pavucontrol|nwg-look|imv|mpv|rice-float|rice-wifi|dev.noctalia.Noctalia)$"
     match title="^(Picture-in-Picture|Friends List)$"
     open-floating true
 }
 window-rule {
-    match app-id="^rice-float$"
+    match app-id="^(rice-float|rice-wifi)$"
     default-column-width { fixed 900; }
     default-window-height { fixed 560; }
 }

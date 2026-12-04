@@ -117,6 +117,9 @@ background see-through, so its text stays sharp. VS Code, Brave and Discord
 can't, so niri makes their whole window a little see-through (92%; Brave
 96%) and blurs what's behind it. That's the `window-rule` blocks in
 `config/niri/config.kdl`; raise `opacity` towards `1.0` if text feels faint.
+Obsidian's dark theme is nearly black, so the blur behind it hardly shows;
+for a real see-through Obsidian you'd need an Obsidian theme with
+transparent backgrounds.
 
 ## Several monitors
 

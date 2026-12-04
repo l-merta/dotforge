@@ -2,7 +2,7 @@
 Type=Application
 Name=Wi-Fi
 Comment=Connect to a Wi-Fi network
-Exec=rice-wifi
+Exec=sh -c '"$HOME/.local/bin/rice-wifi"'
 Icon=network-wireless
-StartupWMClass=rice-float
+StartupWMClass=rice-wifi
 NoDisplay=true
