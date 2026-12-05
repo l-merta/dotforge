@@ -46,7 +46,7 @@ are here for personal use.
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it, and `scripts/keyboard-layout.sh`, which makes the login screen use the Czech keyboard too |
-| Lock screen | Noctalia | Always the mountains: a big clock, your round avatar, one password box and the song that's playing (hidden when nothing plays) on every monitor (set up by `rice-lockscreen-setup`) |
+| Lock screen | Noctalia | Always the mountains: a big clock at the top, the song that's playing in the middle, your round avatar and one password box at the bottom, on every monitor (set up by `rice-lockscreen-setup`). The song card has prev / play / next; tap the cover for a big cover, tap the speech bubble for synced lyrics (from lrclib.net, works with any player). Hidden when nothing plays |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a song plays to see its synced lyrics |

@@ -1,17 +1,17 @@
-# Luky's media card: the song that's playing, as one tidy card. Used on the
-# lock screen (rice-lockscreen-setup places it under the password box) and
-# can be put on the desktop too. Noctalia's own media widget can't show the
-# app or the time, so this small plugin draws the card itself.
+# Luky's media card: the song that's playing on the lock screen
+# (rice-lockscreen-setup places it in the middle). A small glass card; tap
+# the cover for a big cover, tap the lyrics button for synced lyrics from
+# lrclib.net (any player, not only Spotify).
 id = "rice/media_card"
 name = "Media card"
-version = "1.0.0"
+version = "2.0.0"
 plugin_api = 51
 author = "rice"
 license = "MIT"
 dependencies = ["playerctl"]
-tags = ["media", "music", "lockscreen"]
+tags = ["media", "music", "lockscreen", "lyrics"]
 icon = "music"
-description = "Cover, title, artist, app, time and a play/pause button for the song that's playing."
+description = "The song that's playing: cover, title, artist, time, prev/play/next, a big-cover view and synced lyrics."
 
 [[desktop_widget]]
 id = "card"
