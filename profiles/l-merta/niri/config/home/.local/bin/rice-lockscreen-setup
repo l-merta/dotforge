@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Runs at login, just before Noctalia starts.
 #   - Makes a round copy of your avatar (~/.face) for the lock screen.
-#   - The first time only: writes the lock screen layout (clock, date,
-#     round avatar, one password box) for every monitor into Noctalia's
-#     own settings file. Noctalia keeps that layout per monitor, so it
+#   - The first time only: writes the lock screen layout for every monitor
+#     into Noctalia's own settings file: clock and date at the top, then
+#     your round avatar with the song that's playing under it, then the
+#     password box. (The avatar is drawn by the media card plugin, so it
+#     can fade away when you open the big cover.) Noctalia keeps that layout per monitor, so it
 #     can't come from config.toml alone. If you move things around later
 #     (noctalia msg lockscreen-widgets edit-toggle), your layout is kept.
 #     To get this layout back, delete the [lockscreen_widgets] part of
@@ -23,15 +25,78 @@ if [ -f "$face" ] && command -v magick >/dev/null &&
     -compose CopyOpacity -composite "PNG32:$round"
 fi
 
-# Already has a lock screen layout (ours, or one you made): leave it.
-grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null && exit 0
-
 outputs=$(niri msg outputs 2>/dev/null | sed -n 's/^Output .*(\(.*\))$/\1/p')
 [ -n "$outputs" ] || exit 0
 
+# Avatar + the song that's playing, in the middle: the media card plugin in
+# ~/.local/share/noctalia/plugins/media_card. Small card normally; tap the
+# cover for a big cover (the avatar fades away), tap the lyrics button for
+# synced lyrics. Only the avatar when nothing plays. Its box must match
+# BOX_W/BOX_H in card.luau.
+media_widget() {
+  cat <<TOML
+
+[lockscreen_widgets.widget."media@$1"]
+type = "rice/media_card:card"
+output = "$1"
+cx = 960.0
+cy = 615.0
+box_width = 820.0
+box_height = 680.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."media@$1".settings]
+background = false
+TOML
+}
+
+# Bump this when the layout below changes; existing layouts get moved to
+# it once, after that your own changes are kept.
+layout_version=3
+marker="$HOME/.local/state/rice/lockscreen-layout"
+mkdir -p "$(dirname "$marker")"
+
+# Already has a lock screen layout (ours, or one you made).
+if grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null; then
+  [ "$(cat "$marker" 2>/dev/null)" = "$layout_version" ] && exit 0
+  # Add the song widget once if it isn't there yet.
+  if ! grep -q '"media@' "$state"; then
+    add=""
+    for o in $outputs; do add+=", \"media@$o\""; done
+    # Add them at the end of the widget list (one line in Noctalia's file).
+    sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/^\([[:space:]]*widget_order = \[.*[^[:space:]]\)[[:space:]]*\]/\1$add ]/" "$state"
+    { echo; for o in $outputs; do media_widget "$o"; done; } >> "$state"
+  fi
+  # Move our widgets to the new spots (clock top, avatar + song middle,
+  # password bottom) and drop the old avatar sticker (the plugin draws the
+  # avatar now). Only our own widget ids are touched.
+  sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/\"avatar@[^\"]*\", *//g; /^\[lockscreen_widgets\]\$/,/^\[/ s/, *\"avatar@[^\"]*\"//g" "$state"
+  awk '
+    /^\[/ {
+      skip = ($0 ~ /^\[lockscreen_widgets\.widget\."avatar@[^"]*"(\.settings)?\]$/)
+      w = ""
+      if (match($0, /^\[lockscreen_widgets\.widget\."(clock|date|media|lockscreen-login-box)@[^"]*"\]$/)) {
+        w = $0; sub(/^\[lockscreen_widgets\.widget\."/, "", w); sub(/@.*/, "", w)
+      }
+    }
+    w == "clock"  { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 140.0") }
+    w == "date"   { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 240.0") }
+    w == "lockscreen-login-box" { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 995.0") }
+    w == "media"  { sub(/^[[:space:]]*type[[:space:]]*=.*/, "type = \"rice/media_card:card\"")
+                    sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 615.0")
+                    sub(/^[[:space:]]*box_width[[:space:]]*=.*/, "box_width = 820.0")
+                    sub(/^[[:space:]]*box_height[[:space:]]*=.*/, "box_height = 680.0") }
+    !skip { print }
+  ' "$state" > "$state.rice" && mv "$state.rice" "$state"
+  echo "$layout_version" > "$marker"
+  exit 0
+fi
+
 order=""
 for o in $outputs; do
-  order+="\"avatar@$o\", \"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", "
+  order+="\"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", \"media@$o\", "
 done
 
 {
@@ -39,27 +104,11 @@ done
   for o in $outputs; do
     cat <<TOML
 
-[lockscreen_widgets.widget."avatar@$o"]
-type = "sticker"
-output = "$o"
-cx = 960.0
-cy = 540.0
-box_width = 150.0
-box_height = 150.0
-placement_width = 1920.0
-placement_height = 1080.0
-rotation = 0.0
-
-[lockscreen_widgets.widget."avatar@$o".settings]
-background = false
-image_path = "$round"
-opacity = 1.0
-
 [lockscreen_widgets.widget."clock@$o"]
 type = "clock"
 output = "$o"
 cx = 960.0
-cy = 240.0
+cy = 140.0
 box_width = 560.0
 box_height = 160.0
 placement_width = 1920.0
@@ -76,7 +125,7 @@ shadow = true
 type = "clock"
 output = "$o"
 cx = 960.0
-cy = 340.0
+cy = 240.0
 box_width = 560.0
 box_height = 50.0
 placement_width = 1920.0
@@ -93,7 +142,7 @@ shadow = true
 type = "login_box"
 output = "$o"
 cx = 960.0
-cy = 690.0
+cy = 995.0
 box_width = 420.0
 box_height = 60.0
 placement_width = 1920.0
@@ -118,5 +167,7 @@ show_session_buttons = false
 show_unlock_hint = false
 show_weather = false
 TOML
+    media_widget "$o"
   done
 } >> "$state"
+echo "$layout_version" > "$marker"

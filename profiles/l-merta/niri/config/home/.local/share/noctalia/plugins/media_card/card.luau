@@ -1,0 +1,430 @@
+--!nonstrict
+-- The song that's playing, on the lock screen, in three looks:
+--   small:   [cover] Title / Artist, a time bar, prev / play / next, lyrics
+--   big:     tap the cover: a big cover with the controls under it
+--   lyrics:  tap the lyrics button: the words next to the big cover, the
+--            line being sung bright, the rest faded
+-- Works with any player that shows up in the bar (MPRIS). Lyrics come from
+-- lrclib.net (free, no account), looked up by artist + title, so they work
+-- for Spotify, YouTube in the browser, local files and so on.
+-- It also draws your round avatar (~/.cache/rice/avatar-round.png, made by
+-- rice-lockscreen-setup) above the card, so the lock screen reads: time,
+-- avatar, song, password. When you open the song (big cover or lyrics) the
+-- avatar shrinks and fades away; with nothing playing only the avatar shows.
+-- Covers are saved to ~/.cache/rice/covers/ first (Noctalia only shows
+-- local images).
+
+-- The widget's box on the lock screen (rice-lockscreen-setup must match).
+local BOX_W = 820
+local BOX_H = 680
+
+local AVATAR = 120
+local AVATAR_GAP = 28
+local FADE_MS = 320
+
+local SMALL_W = 400
+local SMALL_COVER = 64
+local BIG_COVER = 260
+local BIG_W = 260
+local LYRICS_W = 420
+local LYRICS_LINES = 7
+
+local CARD_FILL = "surface/0.45"
+local CARD_BORDER = "on_surface/0.12"
+
+local big = false
+local hidden = 0.0 -- 0 = avatar shown, 1 = avatar gone
+local fadeFrom, fadeTo, fadeStart = 0.0, 0.0, 0
+local showLyrics = false
+
+local coverFor = "" -- artUrl the current cover belongs to
+local coverPath = nil -- local file, once it is there
+local pending = {} -- artUrls being fetched
+
+local lyricsFor = "" -- "artist\ntitle" the lyrics belong to
+local lyrics = nil -- { synced = bool, lines = { { ms, text } } } or {} when none
+local lyricsBusy = false
+
+local function fmt(ms)
+  if ms == nil or ms <= 0 then
+    return "0:00"
+  end
+  local s = math.floor(ms / 1000)
+  return string.format("%d:%02d", s // 60, s % 60)
+end
+
+-- "org.mpris.MediaPlayer2.spotify.instance123" -> "spotify.instance123"
+local function playerName(busName)
+  local name = string.gsub(busName or "", "^org%.mpris%.MediaPlayer2%.", "")
+  return name
+end
+
+local function cacheName(url)
+  -- Hash only the ends and the length: a data: URL can be hundreds of KB,
+  -- and hashing all of it runs over Noctalia's per-call CPU budget.
+  local key = #url .. ":" .. string.sub(url, 1, 128) .. string.sub(url, -128)
+  local h = 5381
+  for i = 1, #key do
+    h = (h * 33 + string.byte(key, i)) % 4294967296
+  end
+  return noctalia.expandPath("~/.cache/rice/covers/" .. string.format("%08x", h))
+end
+
+-- Make sure the cover for this artUrl is a local file; render again when it is.
+local function fetchCover(url, player)
+  if url == coverFor then
+    return
+  end
+  coverFor = url
+  coverPath = nil
+  if url == "" then
+    return
+  end
+  if string.sub(url, 1, 7) == "file://" then
+    coverPath = noctalia.string.urlDecode(string.sub(url, 8))
+    return
+  end
+  local dest = cacheName(url)
+  if noctalia.fileExists(dest) then
+    coverPath = dest
+    return
+  end
+  if pending[url] then
+    return
+  end
+  pending[url] = true
+  local function done(ok)
+    pending[url] = nil
+    if ok and coverFor == url then
+      coverPath = dest
+      update()
+    end
+  end
+  if string.sub(url, 1, 5) == "data:" then
+    -- Too big to pass as an argument (Linux caps one at 128 KB), so ask
+    -- playerctl for it again inside the shell and decode it there.
+    noctalia.runAsync({ "sh", "-c", 'mkdir -p "$(dirname "$1")" && playerctl --player="$2" metadata mpris:artUrl | sed "s/^data:[^,]*,//" | base64 -d > "$1.part" && mv "$1.part" "$1"', "sh", dest, player },
+      function(result)
+        done(result.exitCode == 0)
+      end)
+  else
+    noctalia.runAsync({ "mkdir", "-p", noctalia.expandPath("~/.cache/rice/covers") }, function()
+      noctalia.download(url, dest, done)
+    end)
+  end
+end
+
+-- "[01:23.45] words" lines -> { {83450, "words"}, ... }
+local function parseSynced(text)
+  local lines = {}
+  for line in string.gmatch(text .. "\n", "([^\n]*)\n") do
+    local m, s, rest = string.match(line, "^%[(%d+):(%d+%.?%d*)%]%s*(.*)$")
+    if m ~= nil then
+      lines[#lines + 1] = { math.floor((tonumber(m) * 60 + tonumber(s)) * 1000), rest }
+    end
+  end
+  return lines
+end
+
+local function parsePlain(text)
+  local lines = {}
+  for line in string.gmatch(text .. "\n", "([^\n]*)\n") do
+    if line ~= "" then
+      lines[#lines + 1] = { -1, line }
+    end
+  end
+  return lines
+end
+
+-- Look the song up on lrclib.net once per song.
+local function fetchLyrics(player, artists)
+  local key = artists .. "\n" .. (player.title or "")
+  if key == lyricsFor or lyricsBusy then
+    return
+  end
+  lyricsFor = key
+  lyrics = nil
+  if (player.title or "") == "" then
+    lyrics = { synced = false, lines = {} }
+    return
+  end
+  lyricsBusy = true
+  local enc = noctalia.string.urlEncode
+  local url = "https://lrclib.net/api/get?artist_name=" .. enc(artists) .. "&track_name=" .. enc(player.title)
+  if (player.album or "") ~= "" then
+    url = url .. "&album_name=" .. enc(player.album)
+  end
+  if (player.lengthMs or 0) > 0 then
+    url = url .. "&duration=" .. tostring(math.floor(player.lengthMs / 1000 + 0.5))
+  end
+  local function finish(found)
+    lyricsBusy = false
+    if lyricsFor == key then
+      lyrics = found or { synced = false, lines = {} }
+      update()
+    end
+  end
+  local function parse(res)
+    if res == nil or not res.ok or res.body == nil then
+      return nil
+    end
+    local okDecode, obj = pcall(noctalia.json.decode, res.body)
+    if not okDecode or type(obj) ~= "table" then
+      return nil
+    end
+    if type(obj.syncedLyrics) == "string" and obj.syncedLyrics ~= "" then
+      return { synced = true, lines = parseSynced(obj.syncedLyrics) }
+    end
+    if type(obj.plainLyrics) == "string" and obj.plainLyrics ~= "" then
+      return { synced = false, lines = parsePlain(obj.plainLyrics) }
+    end
+    return nil
+  end
+  noctalia.http({ url = url, method = "GET" }, function(res)
+    local found = parse(res)
+    if found ~= nil then
+      finish(found)
+      return
+    end
+    -- No exact match (album or length differ): try a looser search.
+    local search = "https://lrclib.net/api/search?artist_name=" .. enc(artists) .. "&track_name=" .. enc(player.title)
+    noctalia.http({ url = search, method = "GET" }, function(res2)
+      local result = nil
+      if res2 ~= nil and res2.ok and res2.body ~= nil then
+        local okDecode, list = pcall(noctalia.json.decode, res2.body)
+        if okDecode and type(list) == "table" and list[1] ~= nil then
+          result = parse({ ok = true, body = noctalia.json.encode(list[1]) })
+        end
+      end
+      finish(result)
+    end)
+  end)
+end
+
+function onToggle()
+  local player = noctalia.mediaPlayer()
+  if player ~= nil then
+    noctalia.runAsync({ "playerctl", "--player=" .. playerName(player.busName), "play-pause" })
+  end
+end
+
+function onPrev()
+  local player = noctalia.mediaPlayer()
+  if player ~= nil then
+    noctalia.runAsync({ "playerctl", "--player=" .. playerName(player.busName), "previous" })
+  end
+end
+
+function onNext()
+  local player = noctalia.mediaPlayer()
+  if player ~= nil then
+    noctalia.runAsync({ "playerctl", "--player=" .. playerName(player.busName), "next" })
+  end
+end
+
+-- Start sliding the avatar away (or back) from where it is now.
+local function fadeAvatar()
+  fadeFrom, fadeTo, fadeStart = hidden, big and 1.0 or 0.0, noctalia.nowMs()
+end
+
+function onCover()
+  big = not big
+  if not big then
+    showLyrics = false
+  end
+  fadeAvatar()
+  update()
+end
+
+function onLyrics()
+  showLyrics = not showLyrics
+  if showLyrics then
+    big = true
+  end
+  fadeAvatar()
+  update()
+end
+
+local function coverNode(size, radius)
+  local inner
+  if coverPath ~= nil then
+    inner = ui.image({ path = coverPath, width = size, height = size, radius = radius, fit = "cover" })
+  else
+    inner = ui.box({ width = size, height = size, radius = radius, fill = "surface_container/0.6" })
+  end
+  -- A box can't hold children, so a column carries the click.
+  return ui.column({ width = size, height = size, onClick = "onCover" }, { inner })
+end
+
+local function timeRow(position, length, width)
+  return ui.row({ gap = 8, align = "center", width = width }, {
+    ui.label({ text = fmt(position), fontSize = 11, color = "on_surface/0.7" }),
+    ui.progress({ progress = length > 0 and position / length or 0, fill = "on_surface/0.85",
+      track = "on_surface/0.2", radius = 2, height = 4, flexGrow = 1 }),
+    ui.label({ text = length > 0 and ("-" .. fmt(length - position)) or "--:--", fontSize = 11, color = "on_surface/0.7" }),
+  })
+end
+
+local function controls(playing, width)
+  local function btn(glyph, handler, size)
+    return ui.button({ glyph = glyph, variant = "ghost", controlSize = size or "md", onClick = handler })
+  end
+  -- prev / play / next in the middle, the lyrics button on the right; an
+  -- empty box of the same size on the left keeps play centred.
+  -- A little narrower than the time bar, so the lyrics button doesn't sit
+  -- on the card's edge.
+  return ui.row({ align = "center", gap = 8, width = width - 12 }, {
+    ui.box({ width = 32, height = 32 }),
+    ui.spacer({ flexGrow = 1 }),
+    btn("media-prev", "onPrev"),
+    btn(playing and "media-pause" or "media-play", "onToggle", "lg"),
+    btn("media-next", "onNext"),
+    ui.spacer({ flexGrow = 1 }),
+    ui.button({ glyph = "message-2", variant = showLyrics and "primary" or "ghost", controlSize = "sm",
+      width = 32, height = 32, onClick = "onLyrics" }),
+  })
+end
+
+local function smallCard(player, artists, playing, position, length)
+  local inner = SMALL_W - 32
+  return ui.column({ width = SMALL_W, padding = 16, gap = 12, fill = CARD_FILL, radius = 22,
+    borderWidth = 1, border = CARD_BORDER }, {
+    ui.row({ gap = 14, align = "center", width = inner }, {
+      coverNode(SMALL_COVER, 10),
+      ui.column({ gap = 2, flexGrow = 1, justify = "center" }, {
+        ui.label({ text = player.title ~= "" and player.title or "Unknown title", fontSize = 16, fontWeight = "semibold",
+          color = "on_surface", maxWidth = inner - SMALL_COVER - 14, maxLines = 1 }),
+        ui.label({ text = artists ~= "" and artists or " ", fontSize = 14, color = "on_surface/0.7",
+          maxWidth = inner - SMALL_COVER - 14, maxLines = 1 }),
+      }),
+    }),
+    timeRow(position, length, inner),
+    controls(playing, inner),
+  })
+end
+
+local function bigColumn(player, artists, playing, position, length)
+  local inner = BIG_W - 28
+  return ui.column({ gap = 12, align = "center", width = BIG_W }, {
+    coverNode(BIG_COVER, 18),
+    ui.column({ width = BIG_W, padding = 14, gap = 6, fill = CARD_FILL, radius = 22, align = "center",
+      borderWidth = 1, border = CARD_BORDER }, {
+      ui.label({ text = player.title ~= "" and player.title or "Unknown title", fontSize = 15, fontWeight = "semibold",
+        color = "on_surface", maxWidth = inner, maxLines = 1, textAlign = "center" }),
+      ui.label({ text = artists ~= "" and artists or " ", fontSize = 13, color = "on_surface/0.7",
+        maxWidth = inner, maxLines = 1, textAlign = "center" }),
+      timeRow(position, length, inner),
+      controls(playing, inner),
+    }),
+  })
+end
+
+local function lyricsColumn(position)
+  local rows = {}
+  if lyrics == nil then
+    rows[1] = ui.label({ text = "Looking for lyrics…", fontSize = 18, color = "on_surface/0.5" })
+  elseif #lyrics.lines == 0 then
+    rows[1] = ui.label({ text = "No lyrics for this song", fontSize = 18, color = "on_surface/0.5" })
+  else
+    -- The line being sung: the last one whose time has passed.
+    local current = 1
+    if lyrics.synced then
+      for i, line in ipairs(lyrics.lines) do
+        if line[1] <= position then
+          current = i
+        end
+      end
+    end
+    local first = math.max(1, current - 1)
+    for i = first, math.min(#lyrics.lines, first + LYRICS_LINES - 1) do
+      local text = lyrics.lines[i][2]
+      if text == "" then
+        text = "♪"
+      end
+      local now = lyrics.synced and i == current
+      local before = lyrics.synced and i < current
+      rows[#rows + 1] = ui.label({ text = text, fontSize = now and 22 or 20, fontWeight = "semibold",
+        color = now and "on_surface" or (before and "on_surface/0.25" or "on_surface/0.4"),
+        maxWidth = LYRICS_W, maxLines = 2 })
+    end
+  end
+  return ui.column({ width = LYRICS_W, gap = 14, justify = "center", height = BIG_COVER + 140 }, rows)
+end
+
+-- The avatar, scaled by how far it has faded (0 = full size, 1 = gone).
+local function avatarNode(amount)
+  local size = math.floor(AVATAR * (1 - amount) + 0.5)
+  if size < 2 then
+    return nil
+  end
+  local path = noctalia.expandPath("~/.cache/rice/avatar-round.png")
+  if not noctalia.fileExists(path) then
+    return nil
+  end
+  return ui.image({ path = path, width = size, height = size, radius = size / 2, fit = "cover",
+    opacity = 1 - amount })
+end
+
+local function render(player)
+  local eased = hidden * hidden * (3 - 2 * hidden) -- smoothstep
+  local children = {}
+  local avatar = avatarNode(eased)
+  if avatar ~= nil then
+    children[#children + 1] = avatar
+    -- (a spacer would stretch to fill the box, so a plain box makes the gap)
+    children[#children + 1] = ui.box({ width = 1, height = math.floor(AVATAR_GAP * (1 - eased)) })
+  end
+  if player == nil then
+    desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, children))
+    return
+  end
+
+  local artists = table.concat(player.artists or {}, ", ")
+  local playing = player.status == "Playing"
+  local length = player.lengthMs or 0
+  local position = math.min(player.positionMs or 0, length > 0 and length or math.huge)
+
+  local content
+  if showLyrics then
+    fetchLyrics(player, artists)
+    content = ui.row({ gap = 40, align = "start" }, {
+      bigColumn(player, artists, playing, position, length),
+      lyricsColumn(position),
+    })
+  elseif big then
+    content = bigColumn(player, artists, playing, position, length)
+  else
+    content = smallCard(player, artists, playing, position, length)
+  end
+
+  children[#children + 1] = content
+  desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, children))
+end
+
+function update()
+  desktopWidget.setWantsSecondTicks(true)
+
+  -- Move the avatar fade along; ask for a frame per screen refresh while it
+  -- is moving, and stop asking once it has arrived.
+  local t = (noctalia.nowMs() - fadeStart) / FADE_MS
+  if t >= 1 then
+    hidden = fadeTo
+  else
+    hidden = fadeFrom + (fadeTo - fadeFrom) * math.max(t, 0)
+  end
+  desktopWidget.setNeedsFrameTick(hidden ~= fadeTo)
+
+  local player = noctalia.mediaPlayer()
+  local show = player ~= nil and player.status ~= "Stopped" and (player.title ~= "" or player.artUrl ~= "")
+  if not show then
+    -- Nothing playing: just the avatar, and the song closes again.
+    if big then
+      big, showLyrics = false, false
+      fadeAvatar()
+    end
+    render(nil)
+    return
+  end
+  fetchCover(player.artUrl or "", playerName(player.busName))
+  render(player)
+end

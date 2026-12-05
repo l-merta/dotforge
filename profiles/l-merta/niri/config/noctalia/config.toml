@@ -160,8 +160,8 @@ blurred_desktop = false
 wallpaper       = "~/.local/share/dotforge/wallpapers/mountains.jpg"
 transition      = ["disc"]
 
-# A big clock, the date, your round avatar and one password box, on every
-# monitor. Noctalia keeps this layout per monitor in
+# Clock and date, then your round avatar with the song that's playing
+# (media card plugin), then one password box, on every monitor. Noctalia keeps this layout per monitor in
 # ~/.local/state/noctalia/settings.toml, so rice-lockscreen-setup writes it
 # there before Noctalia's first start (one copy per monitor). The two
 # widgets below are only a fallback. Move things with:
@@ -318,3 +318,10 @@ sidebar = "compact"
 
 [control_center.media]
 show_visualizer = true
+
+# ---------------------------------------------------------------------------
+# Plugins: the media card on the lock screen (cover, title, artist, app, time,
+# play/pause). It lives in ~/.local/share/noctalia/plugins/media_card.
+# ---------------------------------------------------------------------------
+[plugins]
+enabled = ["rice/media_card"]

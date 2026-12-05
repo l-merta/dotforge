@@ -1,0 +1,10 @@
+id: wtype
+name: wtype
+description: Types text or presses keys on Wayland from a script, like a tiny virtual keyboard
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [wtype]
