@@ -18,7 +18,9 @@
 local BOX_W = 820
 local BOX_H = 680
 
-local AVATAR = 120
+-- The avatar now sits under the clock as its own lock screen widget, so the
+-- card doesn't draw it (set this to 120 to draw it above the card again).
+local AVATAR = 0
 local AVATAR_GAP = 28
 local FADE_MS = 320
 
