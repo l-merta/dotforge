@@ -147,7 +147,8 @@ if grep -q '^[[:space:]]*\[lockscreen_widgets\]' "$state" 2>/dev/null; then
     w == "avatar" { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 350.0")
                     sub(/^[[:space:]]*box_width[[:space:]]*=.*/, "box_width = 120.0")
                     sub(/^[[:space:]]*box_height[[:space:]]*=.*/, "box_height = 120.0") }
-    w == "lockscreen-login-box" { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 465.0") }
+    w == "lockscreen-login-box" { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 465.0")
+                                  sub(/^[[:space:]]*cx[[:space:]]*=.*/, "cx = 983.0") }
     w == "media"  { sub(/^[[:space:]]*type[[:space:]]*=.*/, "type = \"rice/media_card:card\"")
                     sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 690.0")
                     sub(/^[[:space:]]*box_width[[:space:]]*=.*/, "box_width = 820.0")
@@ -205,7 +206,9 @@ shadow = true
 [lockscreen_widgets.widget."lockscreen-login-box@$o"]
 type = "login_box"
 output = "$o"
-cx = 960.0
+# Shifted right by half the eye button, so the password field itself
+# (not field + button) sits in the middle under the avatar.
+cx = 983.0
 cy = 465.0
 box_width = 420.0
 box_height = 60.0
