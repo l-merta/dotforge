@@ -52,23 +52,64 @@ background = false
 TOML
 }
 
+# Status icons (network, Bluetooth, volume) at the top, from the same
+# plugin, and Noctalia's own weather in the bottom-left corner. The weather
+# scales its text to the box height, so keep the box low.
+extra_widgets() {
+  cat <<TOML
+
+[lockscreen_widgets.widget."status@$1"]
+type = "rice/media_card:status"
+output = "$1"
+cx = 960.0
+cy = 26.0
+box_width = 400.0
+box_height = 40.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."status@$1".settings]
+background = false
+
+[lockscreen_widgets.widget."weather@$1"]
+type = "weather"
+output = "$1"
+cx = 130.0
+cy = 1035.0
+box_width = 200.0
+box_height = 48.0
+placement_width = 1920.0
+placement_height = 1080.0
+rotation = 0.0
+
+[lockscreen_widgets.widget."weather@$1".settings]
+background = false
+shadow = true
+TOML
+}
+
 # Bump this when the layout below changes; existing layouts get moved to
 # it once, after that your own changes are kept.
-layout_version=4
+layout_version=5
 marker="$HOME/.local/state/rice/lockscreen-layout"
 mkdir -p "$(dirname "$marker")"
 
 # Already has a lock screen layout (ours, or one you made).
 if grep -q '^[[:space:]]*\[lockscreen_widgets\]' "$state" 2>/dev/null; then
   [ "$(cat "$marker" 2>/dev/null)" = "$layout_version" ] && exit 0
-  # Add the song widget once if it isn't there yet.
-  if ! grep -q '"media@' "$state"; then
+  # Add the widgets this layout has that an older one may lack, once.
+  add_widgets() { # $1 = function that writes one output, then its id prefixes
+    fn=$1; shift
+    grep -q "\"$1@" "$state" && return
     add=""
-    for o in $outputs; do add+=", \"media@$o\""; done
+    for o in $outputs; do for id in "$@"; do add+=", \"$id@$o\""; done; done
     # Add them at the end of the widget list (one line in Noctalia's file).
     sed -i "/^[[:space:]]*\[lockscreen_widgets\][[:space:]]*\$/,/^[[:space:]]*\[/ s/^\([[:space:]]*widget_order = \[.*[^[:space:]]\)[[:space:]]*\]/\1$add ]/" "$state"
-    { echo; for o in $outputs; do media_widget "$o"; done; } >> "$state"
-  fi
+    { echo; for o in $outputs; do "$fn" "$o"; done; } >> "$state"
+  }
+  add_widgets media_widget media
+  add_widgets extra_widgets status weather
   # Move our widgets to the new spots (clock top, avatar + song middle,
   # password bottom) and drop the old avatar sticker (the plugin draws the
   # avatar now). Only our own widget ids are touched.
@@ -97,7 +138,7 @@ fi
 
 order=""
 for o in $outputs; do
-  order+="\"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", \"media@$o\", "
+  order+="\"status@$o\", \"clock@$o\", \"date@$o\", \"lockscreen-login-box@$o\", \"media@$o\", \"weather@$o\", "
 done
 
 {
@@ -169,6 +210,7 @@ show_unlock_hint = false
 show_weather = false
 TOML
     media_widget "$o"
+    extra_widgets "$o"
   done
 } >> "$state"
 echo "$layout_version" > "$marker"

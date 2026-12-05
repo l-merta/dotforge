@@ -16,3 +16,8 @@ description = "The song that's playing: cover, title, artist, time, prev/play/ne
 [[desktop_widget]]
 id = "card"
 entry = "card.luau"
+
+# Small status row (network, Bluetooth, volume) at the top of the lock screen.
+[[desktop_widget]]
+id = "status"
+entry = "status.luau"
