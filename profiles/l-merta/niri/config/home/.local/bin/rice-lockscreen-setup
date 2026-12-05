@@ -54,31 +54,32 @@ TOML
 
 # Bump this when the layout below changes; existing layouts get moved to
 # it once, after that your own changes are kept.
-layout_version=3
+layout_version=4
 marker="$HOME/.local/state/rice/lockscreen-layout"
 mkdir -p "$(dirname "$marker")"
 
 # Already has a lock screen layout (ours, or one you made).
-if grep -q '^\[lockscreen_widgets\]' "$state" 2>/dev/null; then
+if grep -q '^[[:space:]]*\[lockscreen_widgets\]' "$state" 2>/dev/null; then
   [ "$(cat "$marker" 2>/dev/null)" = "$layout_version" ] && exit 0
   # Add the song widget once if it isn't there yet.
   if ! grep -q '"media@' "$state"; then
     add=""
     for o in $outputs; do add+=", \"media@$o\""; done
     # Add them at the end of the widget list (one line in Noctalia's file).
-    sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/^\([[:space:]]*widget_order = \[.*[^[:space:]]\)[[:space:]]*\]/\1$add ]/" "$state"
+    sed -i "/^[[:space:]]*\[lockscreen_widgets\][[:space:]]*\$/,/^[[:space:]]*\[/ s/^\([[:space:]]*widget_order = \[.*[^[:space:]]\)[[:space:]]*\]/\1$add ]/" "$state"
     { echo; for o in $outputs; do media_widget "$o"; done; } >> "$state"
   fi
   # Move our widgets to the new spots (clock top, avatar + song middle,
   # password bottom) and drop the old avatar sticker (the plugin draws the
   # avatar now). Only our own widget ids are touched.
-  sed -i "/^\[lockscreen_widgets\]\$/,/^\[/ s/\"avatar@[^\"]*\", *//g; /^\[lockscreen_widgets\]\$/,/^\[/ s/, *\"avatar@[^\"]*\"//g" "$state"
+  sed -i "/^[[:space:]]*\[lockscreen_widgets\][[:space:]]*\$/,/^[[:space:]]*\[/ s/\"avatar@[^\"]*\", *//g; /^[[:space:]]*\[lockscreen_widgets\][[:space:]]*\$/,/^[[:space:]]*\[/ s/, *\"avatar@[^\"]*\"//g" "$state"
   awk '
-    /^\[/ {
-      skip = ($0 ~ /^\[lockscreen_widgets\.widget\."avatar@[^"]*"(\.settings)?\]$/)
+    # Noctalia indents the tables it writes, so allow leading spaces.
+    /^[[:space:]]*\[/ {
+      skip = ($0 ~ /^[[:space:]]*\[lockscreen_widgets\.widget\."avatar@[^"]*"(\.settings)?\][[:space:]]*$/)
       w = ""
-      if (match($0, /^\[lockscreen_widgets\.widget\."(clock|date|media|lockscreen-login-box)@[^"]*"\]$/)) {
-        w = $0; sub(/^\[lockscreen_widgets\.widget\."/, "", w); sub(/@.*/, "", w)
+      if (match($0, /^[[:space:]]*\[lockscreen_widgets\.widget\."(clock|date|media|lockscreen-login-box)@[^"]*"\][[:space:]]*$/)) {
+        w = $0; sub(/^[[:space:]]*\[lockscreen_widgets\.widget\."/, "", w); sub(/@.*/, "", w)
       }
     }
     w == "clock"  { sub(/^[[:space:]]*cy[[:space:]]*=.*/, "cy = 140.0") }
