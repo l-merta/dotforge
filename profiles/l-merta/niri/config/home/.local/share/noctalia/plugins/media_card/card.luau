@@ -7,12 +7,20 @@
 -- Works with any player that shows up in the bar (MPRIS). Lyrics come from
 -- lrclib.net (free, no account), looked up by artist + title, so they work
 -- for Spotify, YouTube in the browser, local files and so on.
--- Hidden when nothing plays. Covers are saved to ~/.cache/rice/covers/ first
--- (Noctalia only shows local images).
+-- It also draws your round avatar (~/.cache/rice/avatar-round.png, made by
+-- rice-lockscreen-setup) above the card, so the lock screen reads: time,
+-- avatar, song, password. When you open the song (big cover or lyrics) the
+-- avatar shrinks and fades away; with nothing playing only the avatar shows.
+-- Covers are saved to ~/.cache/rice/covers/ first (Noctalia only shows
+-- local images).
 
 -- The widget's box on the lock screen (rice-lockscreen-setup must match).
 local BOX_W = 820
-local BOX_H = 520
+local BOX_H = 680
+
+local AVATAR = 120
+local AVATAR_GAP = 28
+local FADE_MS = 320
 
 local SMALL_W = 400
 local SMALL_COVER = 64
@@ -24,8 +32,9 @@ local LYRICS_LINES = 7
 local CARD_FILL = "surface/0.45"
 local CARD_BORDER = "on_surface/0.12"
 
-local visible = nil
 local big = false
+local hidden = 0.0 -- 0 = avatar shown, 1 = avatar gone
+local fadeFrom, fadeTo, fadeStart = 0.0, 0.0, 0
 local showLyrics = false
 
 local coverFor = "" -- artUrl the current cover belongs to
@@ -213,11 +222,17 @@ function onNext()
   end
 end
 
+-- Start sliding the avatar away (or back) from where it is now.
+local function fadeAvatar()
+  fadeFrom, fadeTo, fadeStart = hidden, big and 1.0 or 0.0, noctalia.nowMs()
+end
+
 function onCover()
   big = not big
   if not big then
     showLyrics = false
   end
+  fadeAvatar()
   update()
 end
 
@@ -226,6 +241,7 @@ function onLyrics()
   if showLyrics then
     big = true
   end
+  fadeAvatar()
   update()
 end
 
@@ -335,7 +351,34 @@ local function lyricsColumn(position)
   return ui.column({ width = LYRICS_W, gap = 14, justify = "center", height = BIG_COVER + 140 }, rows)
 end
 
+-- The avatar, scaled by how far it has faded (0 = full size, 1 = gone).
+local function avatarNode(amount)
+  local size = math.floor(AVATAR * (1 - amount) + 0.5)
+  if size < 2 then
+    return nil
+  end
+  local path = noctalia.expandPath("~/.cache/rice/avatar-round.png")
+  if not noctalia.fileExists(path) then
+    return nil
+  end
+  return ui.image({ path = path, width = size, height = size, radius = size / 2, fit = "cover",
+    opacity = 1 - amount })
+end
+
 local function render(player)
+  local eased = hidden * hidden * (3 - 2 * hidden) -- smoothstep
+  local children = {}
+  local avatar = avatarNode(eased)
+  if avatar ~= nil then
+    children[#children + 1] = avatar
+    -- (a spacer would stretch to fill the box, so a plain box makes the gap)
+    children[#children + 1] = ui.box({ width = 1, height = math.floor(AVATAR_GAP * (1 - eased)) })
+  end
+  if player == nil then
+    desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, children))
+    return
+  end
+
   local artists = table.concat(player.artists or {}, ", ")
   local playing = player.status == "Playing"
   local length = player.lengthMs or 0
@@ -354,18 +397,32 @@ local function render(player)
     content = smallCard(player, artists, playing, position, length)
   end
 
-  desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, { content }))
+  children[#children + 1] = content
+  desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, children))
 end
 
 function update()
   desktopWidget.setWantsSecondTicks(true)
+
+  -- Move the avatar fade along; ask for a frame per screen refresh while it
+  -- is moving, and stop asking once it has arrived.
+  local t = (noctalia.nowMs() - fadeStart) / FADE_MS
+  if t >= 1 then
+    hidden = fadeTo
+  else
+    hidden = fadeFrom + (fadeTo - fadeFrom) * math.max(t, 0)
+  end
+  desktopWidget.setNeedsFrameTick(hidden ~= fadeTo)
+
   local player = noctalia.mediaPlayer()
   local show = player ~= nil and player.status ~= "Stopped" and (player.title ~= "" or player.artUrl ~= "")
-  if show ~= visible then
-    visible = show
-    desktopWidget.setVisible(show)
-  end
   if not show then
+    -- Nothing playing: just the avatar, and the song closes again.
+    if big then
+      big, showLyrics = false, false
+      fadeAvatar()
+    end
+    render(nil)
     return
   end
   fetchCover(player.artUrl or "", playerName(player.busName))
