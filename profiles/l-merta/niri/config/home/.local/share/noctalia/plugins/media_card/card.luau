@@ -254,13 +254,16 @@ local function controls(playing, width)
     return ui.button({ glyph = glyph, variant = "ghost", controlSize = size or "md", onClick = handler })
   end
   -- prev / play / next in the middle, the lyrics button on the right; an
-  -- empty box of the same size on the left keeps play centred.
-  return ui.row({ align = "center", gap = 10, width = width }, {
+  -- empty box of the same size on the left keeps play centred. Small gaps:
+  -- the spacers do the spacing, so the row fits the narrow big card too.
+  return ui.row({ align = "center", gap = 4, width = width }, {
     ui.box({ width = 32, height = 32 }),
     ui.spacer({ flexGrow = 1 }),
-    btn("media-prev", "onPrev"),
-    btn(playing and "media-pause" or "media-play", "onToggle", "lg"),
-    btn("media-next", "onNext"),
+    ui.row({ align = "center", gap = 10 }, {
+      btn("media-prev", "onPrev"),
+      btn(playing and "media-pause" or "media-play", "onToggle", "lg"),
+      btn("media-next", "onNext"),
+    }),
     ui.spacer({ flexGrow = 1 }),
     ui.button({ glyph = "message-2", variant = showLyrics and "primary" or "ghost", controlSize = "sm",
       width = 32, height = 32, onClick = "onLyrics" }),
