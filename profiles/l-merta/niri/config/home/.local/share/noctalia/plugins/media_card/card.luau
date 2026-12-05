@@ -375,7 +375,7 @@ local function render(player)
     children[#children + 1] = ui.box({ width = 1, height = math.floor(AVATAR_GAP * (1 - eased)) })
   end
   if player == nil then
-    desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, children))
+    desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "end" }, children))
     return
   end
 
@@ -398,7 +398,7 @@ local function render(player)
   end
 
   children[#children + 1] = content
-  desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "center" }, children))
+  desktopWidget.render(ui.column({ width = BOX_W, height = BOX_H, align = "center", justify = "end" }, children))
 end
 
 function update()
