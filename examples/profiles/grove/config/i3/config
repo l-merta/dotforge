@@ -24,7 +24,7 @@ gaps outer 4
 smart_gaps off
 
 # Start-up: wallpaper, bar, effects, notifications, clipboard, lock on idle
-exec_always --no-startup-id rice-wallpaper --restore
+exec_always --no-startup-id $HOME/.local/bin/rice-wallpaper --restore
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 exec --no-startup-id picom
 exec --no-startup-id dunst
@@ -41,12 +41,12 @@ bindsym $mod+Tab exec rofi -show window
 bindsym $mod+e exec thunar
 bindsym $mod+b exec firefox
 bindsym $mod+v exec clipmenu
-bindsym $mod+w exec rice-wallpaper --next
-bindsym $mod+Shift+w exec rice-wallpaper --random
+bindsym $mod+w exec $HOME/.local/bin/rice-wallpaper --next
+bindsym $mod+Shift+w exec $HOME/.local/bin/rice-wallpaper --random
 bindsym Print exec flameshot gui
 bindsym $mod+Shift+s exec flameshot gui
 bindsym $mod+l exec betterlockscreen --lock blur
-bindsym $mod+Escape exec rice-powermenu
+bindsym $mod+Escape exec $HOME/.local/bin/rice-powermenu
 
 # Windows
 bindsym $mod+c kill
@@ -110,7 +110,7 @@ bindsym $mod+Mod1+r mode "resize"
 # Reload / restart / quit
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
-bindsym $mod+Shift+e exec rice-powermenu
+bindsym $mod+Shift+e exec $HOME/.local/bin/rice-powermenu
 
 # Small windows float
 for_window [window_role="pop-up"] floating enable
