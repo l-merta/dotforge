@@ -57,4 +57,6 @@ Add your own by putting pictures in `assets/wallpapers/`.
 - The first lock after a new wallpaper can take a few seconds longer,
   because the blurred copy is made in the background.
 - picom's blur needs a real graphics driver. In a virtual machine, set
-  `backend = "xrender";` in `config/picom/picom.conf` if windows look broken.
+  `backend = "xrender";` in `config/picom/picom.conf` if windows look broken,
+  and also change `blur-method = "dual_kawase";` to `blur-method = "box";` (xrender
+  can't do dual_kawase blur), or set `blur-method = "none";` to turn blur off.
