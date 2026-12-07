@@ -67,6 +67,20 @@ pub fn execute(
 
   runner.note(&format!("profile: {} ({})", plan.profile, plan.file));
 
+  // Entries with no package for this system (e.g. Spotify on Fedora) are
+  // listed as skipped, so the result counts them.
+  for entry in &comparison.entries {
+    if entry.status == crate::system::compare::Status::Unsupported {
+      steps.push(StepResult {
+        kind: "install",
+        description: format!("install {}", entry.name),
+        command: None,
+        status: StepStatus::Skipped,
+        detail: entry.reason.clone(),
+      });
+    }
+  }
+
   // 0 + 1 + 2. Repositories to turn on, then packages: official first,
   // then the AUR.
   for (kind, step) in [

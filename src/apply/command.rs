@@ -69,7 +69,22 @@ impl CommandSpec {
 
 impl fmt::Display for CommandSpec {
   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    write!(f, "{}", self.argv().join(" "))
+    let words: Vec<String> = self.argv().iter().map(|arg| shell_quote(arg)).collect();
+    write!(f, "{}", words.join(" "))
+  }
+}
+
+/// Quotes a word the way a shell needs it, so a shown command can be
+/// copied and pasted as is.
+fn shell_quote(word: &str) -> String {
+  let plain = !word.is_empty()
+    && word
+      .chars()
+      .all(|c| c.is_ascii_alphanumeric() || "-_./=:,+@%".contains(c));
+  if plain {
+    word.to_string()
+  } else {
+    format!("'{}'", word.replace('\'', "'\\''"))
   }
 }
 
@@ -85,5 +100,18 @@ mod tests {
 
     let aur = CommandSpec::user("paru", ["-S"], &packages);
     assert_eq!(aur.to_string(), "paru -S kitty git");
+  }
+
+  #[test]
+  fn quotes_words_the_shell_would_split() {
+    let script = CommandSpec::user(
+      "sh",
+      ["-c", "apt-get update && echo \"$@\""],
+      &["it's".to_string()],
+    );
+    assert_eq!(
+      script.to_string(),
+      "sh -c 'apt-get update && echo \"$@\"' 'it'\\''s'"
+    );
   }
 }

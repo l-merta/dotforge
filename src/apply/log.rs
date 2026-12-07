@@ -239,7 +239,7 @@ mod tests {
     assert!(missing.error.unwrap().contains("was not found"));
 
     let log = fs::read_to_string(runner.log_path().unwrap()).unwrap();
-    assert!(log.contains("$ sh -c echo hello"));
+    assert!(log.contains("$ sh -c 'echo hello; echo oops >&2'"));
     assert!(log.contains("hello"));
     assert!(log.contains("= exit code 3"));
   }
