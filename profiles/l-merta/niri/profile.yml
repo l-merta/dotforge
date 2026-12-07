@@ -15,7 +15,7 @@ device:
 applications:
   terminal: kitty
   development: [vscode, docker, git, claude-code]
-  social: [discord]
+  social: [vesktop]
   gaming: [steam, lutris]
   media: [spotify, spicetify, sptlrx, playerctl, mpv, mpv-mpris, imv]
   productivity: [brave, nautilus, obsidian]

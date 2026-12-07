@@ -50,7 +50,7 @@ are here for personal use.
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a song plays to see its synced lyrics |
-| Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
 | Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 
@@ -83,6 +83,8 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+C | Close the window |
 | Super+V | Clipboard history |
 | Super+N | Do not disturb |
+| Super+. | Emoji picker (search, Enter copies and pastes it) |
+| Super+Shift+G | Game mode on/off by hand (it also turns on by itself while a game has focus: animations off) |
 | Super+L | Lock |
 | Super+Escape | Task manager (Mission Center: what is using the CPU and memory; end a stuck app) |
 | Super+Delete | Power menu, with Lock already selected (Enter locks, Esc closes) |

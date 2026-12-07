@@ -128,6 +128,8 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 spawn-sh-at-startup "mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; \"$HOME/.local/bin/rice-lockscreen-setup\"; exec \"$HOME/.local/bin/rice-vm-safe\" noctalia"
 spawn-sh-at-startup "$HOME/.local/bin/rice-session-setup"
 spawn-sh-at-startup "sleep 3; $HOME/.local/bin/rice-wallpaper-hook --restore"
+// Game mode: turns animations off while a game has focus (Super+Shift+G by hand).
+spawn-sh-at-startup "$HOME/.local/bin/rice-gamemode --watch"
 
 // ---------------------------------------------------------------------------
 // Animations: smooth, quick, no bounce
@@ -295,6 +297,8 @@ binds {
     Mod+W      hotkey-overlay-title="Wallpapers and themes" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Mod+A      hotkey-overlay-title="Control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+V      hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+Period hotkey-overlay-title="Emoji picker" { spawn-sh "noctalia msg panel-toggle launcher '/emo '"; }
+    Mod+Shift+G hotkey-overlay-title="Game mode on/off" { spawn-sh "$HOME/.local/bin/rice-gamemode --toggle"; }
     Mod+N      hotkey-overlay-title="Do not disturb" { spawn-sh "noctalia msg notification-dnd-toggle"; }
     Mod+Escape hotkey-overlay-title="Task manager" { spawn "mission-center"; }
     // Opens the power menu with Lock already selected (Enter locks). Noctalia
@@ -396,3 +400,6 @@ binds {
 // and on every wallpaper change). Keep this line last so it wins over the
 // colors above; "optional" means niri starts fine before the file exists.
 include optional=true "colors.kdl"
+
+// Game mode (rice-gamemode writes this file while a game has focus).
+include optional=true "gamemode.kdl"
