@@ -81,7 +81,7 @@ jobs:
           - { name: Fedora, image: "fedora:latest", family: fedora, setup: "dnf -y -q install python3 dnf-plugins-core && dnf -q makecache" }
           - { name: Debian, image: "debian:stable", family: debian, setup: "apt-get update -qq && apt-get install -y -qq python3 > /dev/null" }
           - { name: Ubuntu, image: "ubuntu:latest", family: debian, setup: "apt-get update -qq && apt-get install -y -qq python3 > /dev/null" }
-          - { name: openSUSE Tumbleweed, image: "opensuse/tumbleweed", family: opensuse, setup: "zypper -n -q refresh && zypper -n -q install python3" }
+          - { name: openSUSE Tumbleweed, image: "opensuse/tumbleweed", family: opensuse, setup: "for i in 1 2 3 4; do zypper -n -q refresh && break; sleep 30; done; zypper -n -q install python3" }
     container: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v4
