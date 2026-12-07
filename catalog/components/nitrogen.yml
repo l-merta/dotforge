@@ -8,7 +8,7 @@ protocols: [x11]
 
 installation:
   arch:
-    packages: [nitrogen]
+    aur: [nitrogen]
 
 capabilities: [wallpaper]
 
