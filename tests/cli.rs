@@ -949,7 +949,7 @@ for arg in "$@"; do
     exit 1
   fi
   case "$mode" in
-    -S) mkdir -p "$db/$arg-1.0-1" && printf '%%NAME%%\n%s\n\n' "$arg" > "$db/$arg-1.0-1/desc"
+    -S|-Syu) mkdir -p "$db/$arg-1.0-1" && printf '%%NAME%%\n%s\n\n' "$arg" > "$db/$arg-1.0-1/desc"
         # Files a test wants this package to ship: ships/<name>/ in the system folder.
         if [ -d "$DOTFORGE_SYSTEM_ROOT/ships/$arg" ]; then cp -r "$DOTFORGE_SYSTEM_ROOT/ships/$arg/." "$DOTFORGE_SYSTEM_ROOT/"; fi ;;
     -Rs) rm -rf "$db/$arg-1.0-1" ;;
@@ -1076,7 +1076,7 @@ fn apply_dry_run_shows_the_plan_and_changes_nothing() {
   assert_eq!(output.status.code(), Some(0), "{stdout}");
   assert!(stdout.contains("Already installed: git"), "{stdout}");
   assert!(
-    stdout.contains("pacman -S --needed --noconfirm htop"),
+    stdout.contains("pacman -Syu --needed --noconfirm htop"),
     "{stdout}"
   );
   assert!(stdout.contains("Dry run"), "{stdout}");
@@ -1219,6 +1219,22 @@ fn dropped_entries_can_be_ignored() {
   // Ignored: DotForge stopped tracking it and won't ask again.
   let output = env.run(&["--json", "profile", "apply", "box"], "");
   assert_eq!(json(&output)["data"]["result"], "nothing_to_do");
+}
+
+#[test]
+fn a_wrong_answer_to_the_dropped_question_does_not_loop_forever() {
+  let env = ApplyEnv::new(&[]);
+  env.profile("git, htop");
+  env.run(&["profile", "apply", "box", "--yes"], "");
+  env.profile("git");
+
+  // Like `yes y | dotforge profile apply`: "y" is not an answer to
+  // remove / ignore / keep, so after a few tries htop is kept.
+  let output = env.run(&["profile", "apply", "box"], &"y\n".repeat(1000));
+  assert!(output.status.success());
+  assert!(env.installed("htop"));
+  let stderr = String::from_utf8_lossy(&output.stderr);
+  assert!(stderr.contains("No valid answer, keeping it for now."));
 }
 
 #[test]
@@ -1621,7 +1637,7 @@ fn a_partly_installed_machine_only_gets_what_is_missing() {
   env.run(&["profile", "apply", "box", "--yes"], "");
   let calls = env.calls();
   assert!(
-    calls.contains("pacman -S --needed --noconfirm htop"),
+    calls.contains("pacman -Syu --needed --noconfirm htop"),
     "{calls}"
   );
   assert!(!calls.contains("git"), "{calls}");

@@ -1,0 +1,24 @@
+id: awesome
+name: awesome
+description: Tiling window manager for X11, configured in Lua, with its own bar and widgets
+category: compositor
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [awesome]
+
+dependencies: [xorg]
+
+capabilities: [compositor, window-management, keybindings, workspaces, panel]
+
+configuration:
+  directory: ~/.config/awesome
+  defaults: /etc/xdg/awesome
+
+integration:
+  themes: true
+  wallpapers: true
+  keybindings: true

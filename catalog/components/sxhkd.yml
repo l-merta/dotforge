@@ -1,0 +1,16 @@
+id: sxhkd
+name: sxhkd
+description: Keyboard shortcut daemon for X11 (used by bspwm)
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [sxhkd]
+
+capabilities: [keybindings]
+
+configuration:
+  directory: ~/.config/sxhkd

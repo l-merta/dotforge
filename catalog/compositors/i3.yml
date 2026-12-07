@@ -1,0 +1,24 @@
+id: i3
+name: i3
+description: Classic tiling window manager for X11
+category: compositor
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [i3-wm]
+
+dependencies: [xorg]
+
+capabilities: [compositor, window-management, keybindings, workspaces]
+
+configuration:
+  directory: ~/.config/i3
+  defaults: /etc/i3/config
+
+integration:
+  themes: true
+  wallpapers: true
+  keybindings: true

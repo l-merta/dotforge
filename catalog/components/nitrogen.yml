@@ -1,0 +1,16 @@
+id: nitrogen
+name: Nitrogen
+description: Wallpaper picker for X11
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    aur: [nitrogen]
+
+capabilities: [wallpaper]
+
+configuration:
+  directory: ~/.config/nitrogen

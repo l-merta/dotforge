@@ -1,0 +1,35 @@
+# Grove notifications. Colors: Everforest.
+[global]
+    monitor = 0
+    follow = mouse
+    width = 340
+    height = (0, 200)
+    origin = top-right
+    offset = (14, 50)
+    corner_radius = 10
+    frame_width = 2
+    frame_color = "#a7c080"
+    gap_size = 8
+    padding = 12
+    horizontal_padding = 14
+    font = JetBrainsMono Nerd Font 10
+    icon_theme = Papirus-Dark
+    enable_recursive_icon_lookup = true
+    max_icon_size = 48
+    format = "<b>%s</b>\n%b"
+
+[urgency_low]
+    background = "#2d353bee"
+    foreground = "#d3c6aa"
+    timeout = 4
+
+[urgency_normal]
+    background = "#2d353bee"
+    foreground = "#d3c6aa"
+    timeout = 6
+
+[urgency_critical]
+    background = "#2d353bee"
+    foreground = "#d3c6aa"
+    frame_color = "#e67e80"
+    timeout = 0

@@ -1,0 +1,13 @@
+id: clipmenu
+name: clipmenu
+description: Clipboard history for X11, picked from a menu
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [clipmenu]
+
+capabilities: [clipboard]

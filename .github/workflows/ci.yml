@@ -78,7 +78,7 @@ jobs:
     steps:
       - name: Install build tools and the rice tools
         run: |
-          pacman -Syu --noconfirm --needed base-devel rust git python lua niri noctalia
+          pacman -Syu --noconfirm --needed base-devel rust git python lua niri noctalia i3-wm
           # matugen and wallust: from the repos if they're there, otherwise from crates.io.
           pacman -S --noconfirm --needed matugen || cargo install --locked matugen
           pacman -S --noconfirm --needed wallust || cargo install --locked wallust

@@ -1,0 +1,23 @@
+id: openbox
+name: Openbox
+description: Lightweight floating window manager for X11
+category: compositor
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [openbox]
+
+dependencies: [xorg]
+
+capabilities: [compositor, window-management, keybindings, workspaces]
+
+configuration:
+  directory: ~/.config/openbox
+  defaults: /etc/xdg/openbox
+
+integration:
+  themes: true
+  keybindings: true

@@ -71,7 +71,11 @@ impl PackageBackend for ArchBackend {
   fn install_command(&self, packages: &[String]) -> CommandSpec {
     // DotForge has already asked for confirmation, so pacman doesn't need
     // to ask again. `--needed` skips anything that is already installed.
-    CommandSpec::sudo("pacman", ["-S", "--needed", "--noconfirm"], packages)
+    // `-Syu` refreshes the package lists and updates the system in the same
+    // step: with old lists pacman asks the mirrors for versions they've
+    // already deleted (404), and installing new packages without updating
+    // the rest is a "partial upgrade", which Arch doesn't support.
+    CommandSpec::sudo("pacman", ["-Syu", "--needed", "--noconfirm"], packages)
   }
 
   fn aur_install_command(&self, packages: &[String]) -> Option<CommandSpec> {

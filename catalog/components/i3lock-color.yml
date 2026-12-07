@@ -1,0 +1,13 @@
+id: i3lock-color
+name: i3lock-color
+description: Screen locker for X11 with colors, clock and blur
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    aur: [i3lock-color]
+
+capabilities: [lockscreen]

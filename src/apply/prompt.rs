@@ -26,6 +26,18 @@ pub trait Prompter {
 
 pub struct StdinPrompter;
 
+/// How often a question is asked again after an answer it doesn't understand.
+const MAX_TRIES: usize = 3;
+
+fn parse_dropped(answer: &str) -> Option<DroppedChoice> {
+  match answer {
+    "r" | "remove" => Some(DroppedChoice::Remove),
+    "i" | "ignore" => Some(DroppedChoice::Ignore),
+    "" | "k" | "keep" => Some(DroppedChoice::Keep),
+    _ => None,
+  }
+}
+
 impl StdinPrompter {
   fn ask(&mut self, question: &str) -> String {
     eprint!("{question} ");
@@ -48,19 +60,17 @@ impl Prompter for StdinPrompter {
   }
 
   fn dropped(&mut self, question: &str) -> DroppedChoice {
-    loop {
-      match self
-        .ask(&format!(
-          "{question} [r]emove / [i]gnore / [k]eep for now (default)"
-        ))
-        .as_str()
-      {
-        "r" | "remove" => return DroppedChoice::Remove,
-        "i" | "ignore" => return DroppedChoice::Ignore,
-        "" | "k" | "keep" => return DroppedChoice::Keep,
-        _ => eprintln!("Please answer r, i or k."),
+    let question = format!("{question} [r]emove / [i]gnore / [k]eep for now (default)");
+    // A few tries, then the safe choice: a script piping answers in (for
+    // example `yes y | dotforge profile apply`) must not loop forever.
+    for _ in 0..MAX_TRIES {
+      match parse_dropped(&self.ask(&question)) {
+        Some(choice) => return choice,
+        None => eprintln!("Please answer r, i or k."),
       }
     }
+    eprintln!("No valid answer, keeping it for now.");
+    DroppedChoice::Keep
   }
 }
 
@@ -75,5 +85,18 @@ impl Prompter for YesPrompter {
 
   fn dropped(&mut self, _question: &str) -> DroppedChoice {
     DroppedChoice::Keep
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn dropped_answers() {
+    assert_eq!(parse_dropped("r"), Some(DroppedChoice::Remove));
+    assert_eq!(parse_dropped("ignore"), Some(DroppedChoice::Ignore));
+    assert_eq!(parse_dropped(""), Some(DroppedChoice::Keep));
+    assert_eq!(parse_dropped("y"), None);
   }
 }

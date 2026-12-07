@@ -35,14 +35,14 @@ dotforge profile apply desktop
 
 - **Profiles:** create, edit, validate and compare them with your machine.
   Mistakes are caught early, with "did you mean" tips.
-- **A catalog of about 160 components and apps:** compositors and shells
-  (Hyprland, niri, Sway, GNOME, KDE Plasma, Noctalia, ...), ricing tools
-  (Waybar, rofi, matugen, wallust, Waypaper, awww, hyprlock, wlogout, ...),
+- **A catalog of about 200 components and apps:** compositors and shells
+  (Hyprland, niri, Sway, i3, bspwm, awesome, GNOME, KDE Plasma, Noctalia,
+  ...), ricing tools on Wayland and X11 (Waybar, Polybar, picom, rofi, matugen, wallust, Waypaper, awww, hyprlock, wlogout, ...),
   terminal eye candy (cmatrix, pipes.sh, cava, tty-clock, cbonsai, ...)
   and everyday apps (Spotify, Discord, Obsidian, Steam, Docker, ...). You
   can add your own entries.
-- **Three showcase desktops** you can apply as they are: Frost, Paper and
-  Matrix, with wallpapers, colors that follow the wallpaper and themed
+- **Four showcase desktops** you can apply as they are: Frost, Paper,
+  Matrix (Wayland) and Grove (i3 on X11), with wallpapers, colors that follow the wallpaper and themed
   login screens. See [showcases](docs/showcases.md).
 - **Safe installs:** a plan first, then one confirmation. Packages come
   from pacman and the AUR (through paru or yay), and setup steps cover

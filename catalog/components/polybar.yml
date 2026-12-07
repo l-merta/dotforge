@@ -1,0 +1,16 @@
+id: polybar
+name: Polybar
+description: Fast, customisable status bar for X11
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [polybar]
+
+capabilities: [panel]
+
+configuration:
+  directory: ~/.config/polybar

@@ -1,0 +1,23 @@
+id: qtile
+name: Qtile
+description: Tiling window manager for X11, configured in Python, with its own bar
+category: compositor
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [qtile]
+
+dependencies: [xorg]
+
+capabilities: [compositor, window-management, keybindings, workspaces, panel]
+
+configuration:
+  directory: ~/.config/qtile
+
+integration:
+  themes: true
+  wallpapers: true
+  keybindings: true

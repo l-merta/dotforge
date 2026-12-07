@@ -1,0 +1,42 @@
+# Grove: a calm, misty-forest rice for i3 on X11.
+# Soft green "Everforest" colors, a slim bar, rounded see-through windows
+# with fades (picom) and a blurred lock screen. See README.md in this folder.
+format_version: 1
+name: Grove
+description: "i3 rice on X11: misty forest, soft green colors, slim Polybar, rounded windows with fades, blurred lock screen"
+
+device:
+  type: desktop
+  os:
+    family: arch
+    distribution: arch
+
+applications:
+  terminal: kitty
+  utilities: [fastfetch, btop, cava, yazi, neovim]
+  media: [playerctl, mpv, imv]
+  productivity: [firefox, thunar, zathura]
+  system: [pipewire, libnotify, networkmanager, xdg-user-dirs, pavucontrol, brightnessctl, nm-applet]
+
+rice:
+  compositor: i3
+  components:
+    taskbar: polybar
+    launcher: rofi
+    notifications: dunst
+    display_manager: sddm
+    lockscreen: betterlockscreen
+    wallpaper: feh
+    idle: xss-lock
+  extras: [picom, flameshot, clipmenu, adw-gtk-theme, jetbrains-mono-nerd, noto-fonts, papirus-icons, bibata-cursor]
+  login_screen:
+    theme: where-is-my-sddm-theme
+    background: assets/wallpapers/grove-forest.jpg
+    settings:
+      font: "JetBrainsMono Nerd Font"
+      passwordFontSize: "32"
+      passwordCursorColor: "#a7c080"
+      passwordTextColor: "#d3c6aa"
+      passwordInputWidth: "0.35"
+      showSessionsByDefault: "true"
+      showUsersByDefault: "true"

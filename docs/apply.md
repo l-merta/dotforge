@@ -24,7 +24,7 @@ stops with exit code 4 before doing anything.
 
 | Step | Command |
 |---|---|
-| Official packages | `sudo pacman -S --needed --noconfirm <packages>` |
+| Official packages | `sudo pacman -Syu --needed --noconfirm <packages>` (also updates the system: Arch doesn't support installing new packages from old package lists) |
 | AUR packages | `paru -S --needed --noconfirm <packages>` (or `yay`), as you, not root |
 | `enable_service` | `sudo systemctl enable --now <service>` (or `systemctl --user enable --now` for user services) |
 | `add_user_to_group` | `sudo usermod -aG <group> <you>` |

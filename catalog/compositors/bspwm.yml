@@ -1,0 +1,23 @@
+id: bspwm
+name: bspwm
+description: Tiling window manager for X11 that splits the screen like a tree, keys come from sxhkd
+category: compositor
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [bspwm]
+
+dependencies: [xorg, sxhkd]
+
+capabilities: [compositor, window-management, workspaces]
+
+configuration:
+  directory: ~/.config/bspwm
+  defaults: /usr/share/doc/bspwm/examples/bspwmrc
+
+integration:
+  themes: true
+  wallpapers: true
