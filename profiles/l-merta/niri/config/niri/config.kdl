@@ -130,6 +130,8 @@ spawn-sh-at-startup "$HOME/.local/bin/rice-session-setup"
 spawn-sh-at-startup "sleep 3; $HOME/.local/bin/rice-wallpaper-hook --restore"
 // Night wallpapers: darker copies in the evening (moon button in the bar).
 spawn-sh-at-startup "$HOME/.local/bin/rice-nightwall --watch"
+// Obsidian tasks with due dates in Noctalia's calendar (refreshes every 5 minutes).
+spawn-sh-at-startup "$HOME/.local/bin/rice-obsidian-calendar --watch"
 // Game mode: turns animations off while a game has focus (Super+Shift+G by hand).
 spawn-sh-at-startup "$HOME/.local/bin/rice-gamemode --watch"
 

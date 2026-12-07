@@ -132,6 +132,21 @@ input_path  = "templates/vesktop-theme.css"
 output_path = "$XDG_CONFIG_HOME/vesktop/settings/quickCss.css"
 
 # ---------------------------------------------------------------------------
+# Calendar: tasks with a due date (📅) and dated notes from your Obsidian
+# vault, made into calendar files by rice-obsidian-calendar. Click the clock.
+# ---------------------------------------------------------------------------
+[calendar]
+enabled         = true
+refresh_minutes = 5
+
+[calendar.account.obsidian]
+type      = "vdir"
+name      = "Obsidian"
+path      = "~/.local/share/calendars"
+calendars = []
+color     = "primary"
+
+# ---------------------------------------------------------------------------
 # Weather (top bar and control center)
 # ---------------------------------------------------------------------------
 [location]
