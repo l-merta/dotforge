@@ -125,11 +125,11 @@ input_path  = "templates/spicetify-color.ini"
 output_path = "$XDG_CONFIG_HOME/spicetify/Themes/Noctalia/color.ini"
 post_hook   = "\"$HOME/.local/bin/rice-spicetify\" --refresh"
 
-# Discord (Vesktop) colors from the wallpaper.
+# Discord (Vesktop) colors from the wallpaper. Written as Vesktop's "Quick
+# CSS", which is always on and reloads by itself.
 [theme.templates.user.vesktop]
 input_path  = "templates/vesktop-theme.css"
-output_path = "$XDG_CONFIG_HOME/vesktop/themes/noctalia.theme.css"
-post_hook   = "\"$HOME/.local/bin/rice-vesktop\""
+output_path = "$XDG_CONFIG_HOME/vesktop/settings/quickCss.css"
 
 # ---------------------------------------------------------------------------
 # Weather (top bar and control center)
