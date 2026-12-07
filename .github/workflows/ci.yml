@@ -71,6 +71,25 @@ jobs:
       - name: Check every package name
         run: bash ci/catalog-packages-test.sh
 
+  catalog-packages-other-distros:
+    name: Catalog packages exist (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Fedora, image: "fedora:latest", family: fedora, setup: "dnf -y -q install python3 dnf-plugins-core && dnf -q makecache" }
+          - { name: Debian, image: "debian:stable", family: debian, setup: "apt-get update -qq && apt-get install -y -qq python3 > /dev/null" }
+          - { name: Ubuntu, image: "ubuntu:latest", family: debian, setup: "apt-get update -qq && apt-get install -y -qq python3 > /dev/null" }
+          - { name: openSUSE Tumbleweed, image: "opensuse/tumbleweed", family: opensuse, setup: "for i in 1 2 3 4; do zypper -n -q refresh && break; sleep 30; done; zypper -n -q install python3" }
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python and refresh the package lists
+        run: ${{ matrix.setup }}
+      - name: Check every package name
+        run: python3 ci/catalog-native-packages-test.py ${{ matrix.family }}
+
   showcases:
     name: Showcase desktops (Arch container)
     runs-on: ubuntu-latest

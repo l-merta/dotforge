@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [gnome]
+  fedora:
+    packages: [gnome-shell]
+  debian:
+    packages: [gnome]
+  opensuse:
+    packages: [gnome-shell]
 
 dependencies: [gdm]
 

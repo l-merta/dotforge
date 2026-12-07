@@ -9,6 +9,12 @@ protocols: [x11]
 installation:
   arch:
     packages: [i3-wm]
+  fedora:
+    packages: [i3]
+  debian:
+    packages: [i3-wm]
+  opensuse:
+    packages: [i3]
 
 dependencies: [xorg]
 

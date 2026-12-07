@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [ripgrep]
+  fedora:
+    packages: [ripgrep]
+  debian:
+    packages: [ripgrep]
+  opensuse:
+    packages: [ripgrep]

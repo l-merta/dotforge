@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [xdg-user-dirs]
+  fedora:
+    packages: [xdg-user-dirs]
+  debian:
+    packages: [xdg-user-dirs]
+  opensuse:
+    packages: [xdg-user-dirs]

@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [fastfetch]
+  fedora:
+    packages: [fastfetch]
+  debian:
+    packages: [fastfetch]
+  opensuse:
+    packages: [fastfetch]
 
 configuration:
   directory: ~/.config/fastfetch

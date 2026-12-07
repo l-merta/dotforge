@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [bluez, bluez-utils]
+  fedora:
+    packages: [bluez]
+  debian:
+    packages: [bluez]
+  opensuse:
+    packages: [bluez]
 
 setup:
   - action: enable_service

@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [nautilus]
+  fedora:
+    packages: [nautilus]
+  debian:
+    packages: [nautilus]
+  opensuse:
+    packages: [nautilus]

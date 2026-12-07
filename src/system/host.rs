@@ -4,7 +4,8 @@ use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 
-use super::backend::{ArchBackend, PackageBackend, package_manager_for};
+use super::backend::{ArchBackend, NativeBackend, PackageBackend, package_manager_for};
+use super::native;
 use super::os_release::{self, OsRelease};
 use super::pacman;
 use crate::profile::model::OsFamily;
@@ -61,6 +62,14 @@ impl Host {
           repositories: pacman::enabled_repositories(root),
         }) as Box<dyn PackageBackend>
       }),
+      Some(family) => {
+        let installed = match family {
+          OsFamily::Debian => native::dpkg_installed(root),
+          _ => native::rpm_installed(root),
+        };
+        installed
+          .map(|installed| Box::new(NativeBackend { family, installed }) as Box<dyn PackageBackend>)
+      }
       None => None,
     };
 
@@ -68,7 +77,7 @@ impl Host {
       Some(OsFamily::Arch) => {
         pacman::enabled_repositories(root).map(|repos| repos.into_iter().collect())
       }
-      None => None,
+      _ => None,
     };
 
     Self {
@@ -101,13 +110,20 @@ impl Host {
 
     Some(match self.family {
       None => format!(
-        "DotForge can't check packages on {} yet; only the Arch family (Arch, EndeavourOS, Manjaro, ...) is supported",
+        "DotForge can't check packages on {} yet; supported: Arch (and Arch-based), Fedora, Debian/Ubuntu (and Mint, Pop!_OS) and openSUSE",
         self.name()
       ),
       Some(family) => format!(
         "could not read the {} package database at {}",
         package_manager_for(family),
-        self.root.join("var/lib/pacman/local").display()
+        self
+          .root
+          .join(match family {
+            OsFamily::Arch => "var/lib/pacman/local",
+            OsFamily::Debian => "var/lib/dpkg/status",
+            OsFamily::Fedora | OsFamily::Opensuse => "var/lib/rpm",
+          })
+          .display()
       ),
     })
   }

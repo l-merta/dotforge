@@ -23,6 +23,15 @@ pub fn is_valid_package(name: &str) -> bool {
       .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || "@._+-".contains(c))
 }
 
+/// Package names for a family. Fedora and openSUSE (rpm) also allow
+/// capital letters, e.g. `NetworkManager` or `ImageMagick`.
+pub fn is_valid_package_for(family: &str, name: &str) -> bool {
+  match family {
+    "fedora" | "opensuse" => is_valid_package(&name.to_ascii_lowercase()),
+    _ => is_valid_package(name),
+  }
+}
+
 /// Linux group names: start with a lowercase letter or `_`, then lowercase
 /// letters, digits, `_` or `-`.
 pub fn is_valid_group(name: &str) -> bool {

@@ -8,6 +8,8 @@ platforms: [linux]
 installation:
   arch:
     packages: [zellij]
+  opensuse:
+    packages: [zellij]
 
 configuration:
   directory: ~/.config/zellij

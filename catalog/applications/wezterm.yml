@@ -9,6 +9,8 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [wezterm]
+  opensuse:
+    packages: [wezterm]
 
 capabilities: [terminal]
 

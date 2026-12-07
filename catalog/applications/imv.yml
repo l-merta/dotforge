@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [imv]
+  fedora:
+    packages: [imv]
+  debian:
+    packages: [imv]
+  opensuse:
+    packages: [imv]
 
 configuration:
   directory: ~/.config/imv

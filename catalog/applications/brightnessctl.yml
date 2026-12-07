@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [brightnessctl]
+  fedora:
+    packages: [brightnessctl]
+  debian:
+    packages: [brightnessctl]
+  opensuse:
+    packages: [brightnessctl]

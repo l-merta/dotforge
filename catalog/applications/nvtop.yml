@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [nvtop]
+  fedora:
+    packages: [nvtop]
+  debian:
+    packages: [nvtop]
+  opensuse:
+    packages: [nvtop]

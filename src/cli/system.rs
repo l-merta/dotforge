@@ -68,7 +68,8 @@ impl Render for HostSummary {
         .map(|n| n.to_string())
         .unwrap_or("-".into()),
     );
-    if self.family.is_some() {
+    // The AUR and pacman.conf only exist on Arch.
+    if self.family == Some(crate::profile::model::OsFamily::Arch) {
       row(
         &mut text,
         "AUR helper",

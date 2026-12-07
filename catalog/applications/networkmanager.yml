@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [networkmanager]
+  fedora:
+    packages: [NetworkManager]
+  debian:
+    packages: [network-manager]
+  opensuse:
+    packages: [NetworkManager]
 
 setup:
   - action: enable_service

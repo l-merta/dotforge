@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [mangohud]
+  fedora:
+    packages: [mangohud]
+  debian:
+    packages: [mangohud]
+  opensuse:
+    packages: [mangohud]
 
 configuration:
   directory: ~/.config/MangoHud

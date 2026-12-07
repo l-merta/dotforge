@@ -8,3 +8,7 @@ platforms: [linux]
 installation:
   arch:
     packages: [lolcat]
+  fedora:
+    packages: [lolcat]
+  debian:
+    packages: [lolcat]

@@ -312,14 +312,16 @@ fn check_id(
 
   if !allowed.contains(&entry.category) {
     let expected: Vec<&str> = allowed.iter().map(|category| category.id()).collect();
-    issues.push(Issue::error(
-      location,
-      format!(
-        "'{id}' is a {}, but this field needs a {}",
-        entry.category.id(),
-        expected.join(" or ")
-      ),
-    ));
+    let mut message = format!(
+      "'{id}' is a {}, but this field needs a {}",
+      entry.category.id(),
+      expected.join(" or ")
+    );
+    // The usual mix-up: a window manager such as i3 or niri under `desktop`.
+    if entry.category.id() == "compositor" {
+      message.push_str(&format!(" (put it under rice.compositor: {id})"));
+    }
+    issues.push(Issue::error(location, message));
   }
 }
 

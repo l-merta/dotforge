@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [thunar]
+  fedora:
+    packages: [Thunar]
+  debian:
+    packages: [thunar]
+  opensuse:
+    packages: [thunar]

@@ -9,6 +9,10 @@ protocols: [x11]
 installation:
   arch:
     aur: [nitrogen]
+  fedora:
+    packages: [nitrogen]
+  opensuse:
+    packages: [nitrogen]
 
 capabilities: [wallpaper]
 

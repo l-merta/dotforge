@@ -9,5 +9,11 @@ protocols: [x11]
 installation:
   arch:
     packages: [feh]
+  fedora:
+    packages: [feh]
+  debian:
+    packages: [feh]
+  opensuse:
+    packages: [feh]
 
 capabilities: [wallpaper]

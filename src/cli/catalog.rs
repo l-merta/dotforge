@@ -248,9 +248,10 @@ pub struct PlanStep {
   pub id: String,
   pub name: String,
   pub category: Category,
-  /// Official repository packages for the Arch family.
+  /// Official repository packages for the Arch family (`catalog show`
+  /// lists every family).
   pub packages: Vec<String>,
-  /// AUR packages for the Arch family.
+  /// AUR packages (Arch only).
   pub aur: Vec<String>,
   pub setup: Vec<SetupAction>,
 }

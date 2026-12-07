@@ -209,6 +209,14 @@ pub fn compare(
             backend.catalog_key(),
             entry.name
           ));
+          notes.push(Issue::warning(
+            id.as_str(),
+            format!(
+              "{} has no '{}' package in the catalog, so it won't be installed (its configs are still linked); install it yourself, e.g. with Flatpak",
+              entry.name,
+              backend.catalog_key()
+            ),
+          ));
         }
         Some(install) => {
           state.packages = install.packages.clone();
@@ -403,7 +411,7 @@ mod tests {
     fs::create_dir_all(root.path().join("etc")).unwrap();
     fs::write(
       root.path().join("etc/os-release"),
-      "NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n",
+      "NAME=\"Gentoo\"\nID=gentoo\n",
     )
     .unwrap();
 
@@ -417,7 +425,7 @@ mod tests {
         .reason
         .as_deref()
         .unwrap()
-        .contains("Ubuntu")
+        .contains("Gentoo")
     );
   }
 

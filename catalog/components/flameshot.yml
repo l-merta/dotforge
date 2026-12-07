@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [flameshot]
+  fedora:
+    packages: [flameshot]
+  debian:
+    packages: [flameshot]
+  opensuse:
+    packages: [flameshot]
 
 capabilities: [screenshot]
 

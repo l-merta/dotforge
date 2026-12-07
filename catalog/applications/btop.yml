@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [btop]
+  fedora:
+    packages: [btop]
+  debian:
+    packages: [btop]
+  opensuse:
+    packages: [btop]
 
 configuration:
   directory: ~/.config/btop

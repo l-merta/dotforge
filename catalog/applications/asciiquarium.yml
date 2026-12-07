@@ -8,3 +8,5 @@ platforms: [linux]
 installation:
   arch:
     packages: [asciiquarium]
+  fedora:
+    packages: [asciiquarium]

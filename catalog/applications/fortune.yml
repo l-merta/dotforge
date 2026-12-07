@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [fortune-mod]
+  fedora:
+    packages: [fortune-mod]
+  debian:
+    packages: [fortune-mod]
+  opensuse:
+    packages: [fortune]

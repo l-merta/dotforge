@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [dunst]
+  fedora:
+    packages: [dunst]
+  debian:
+    packages: [dunst]
+  opensuse:
+    packages: [dunst]
 
 capabilities: [notifications]
 

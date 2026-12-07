@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [blueman]
+  fedora:
+    packages: [blueman]
+  debian:
+    packages: [blueman]
+  opensuse:
+    packages: [blueman]

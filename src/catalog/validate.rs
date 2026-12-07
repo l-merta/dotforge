@@ -4,13 +4,13 @@ use std::collections::HashSet;
 use std::path::Path;
 
 use super::catalog::Catalog;
-use super::conventions::{is_valid_group, is_valid_id, is_valid_package};
+use super::conventions::{is_valid_group, is_valid_id, is_valid_package_for};
 use super::model::{Capability, CatalogEntry, Category, SetupAction, SourceKind};
 use super::resolve::find_cycles;
 use crate::validation::Issue;
 
 /// The OS families DotForge knows. Only Arch is supported for now.
-pub const KNOWN_FAMILIES: [&str; 1] = ["arch"];
+pub const KNOWN_FAMILIES: [&str; 4] = ["arch", "fedora", "debian", "opensuse"];
 
 pub fn validate(catalog: &Catalog) -> Vec<Issue> {
   let mut issues = Vec::new();
@@ -178,12 +178,21 @@ fn check_installation(r: &mut Report) {
     if !KNOWN_FAMILIES.contains(&family.as_str()) {
       r.warning(
         Some(&field),
-        format!("'{family}' is not a supported OS family yet (supported: arch)"),
+        format!(
+          "'{family}' is not a supported OS family yet (supported: arch, fedora, debian, opensuse)"
+        ),
       );
     }
 
     if install.is_empty() {
       r.error(Some(&field), "lists no packages");
+    }
+
+    if family != "arch" && !install.repositories.is_empty() {
+      r.error(
+        Some(&format!("{field}.repositories")),
+        "'repositories' is only supported for Arch (pacman.conf)",
+      );
     }
 
     for repository in &install.repositories {
@@ -211,7 +220,7 @@ fn check_installation(r: &mut Report) {
 
     let mut seen = HashSet::new();
     for package in install.packages.iter().chain(&install.aur) {
-      if !is_valid_package(package) {
+      if !is_valid_package_for(family, package) {
         r.error(
           Some(&field),
           format!("'{package}' is not a valid package name"),
@@ -460,6 +469,15 @@ mod tests {
     );
     let issues = check("demo", "applications", &yaml);
     assert_eq!(count(&issues, Severity::Error), 2, "{issues:#?}");
-    assert_eq!(count(&issues, Severity::Warning), 1, "{issues:#?}");
+    assert_eq!(count(&issues, Severity::Warning), 0, "{issues:#?}");
+  }
+
+  #[test]
+  fn repositories_only_on_arch() {
+    let yaml = format!(
+      "{BASE}category: application\ninstallation:\n  arch:\n    packages: [demo]\n  fedora:\n    packages: [demo]\n    repositories: [extra]\n"
+    );
+    let issues = check("demo", "applications", &yaml);
+    assert_eq!(count(&issues, Severity::Error), 1, "{issues:#?}");
   }
 }

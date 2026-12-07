@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [plasma-meta]
+  fedora:
+    packages: [plasma-desktop]
+  debian:
+    packages: [kde-plasma-desktop]
+  opensuse:
+    packages: [plasma6-workspace]
 
 dependencies: [sddm]
 

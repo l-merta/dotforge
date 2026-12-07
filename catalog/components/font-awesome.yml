@@ -9,5 +9,11 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [otf-font-awesome]
+  fedora:
+    packages: [fontawesome-fonts-all]
+  debian:
+    packages: [fonts-font-awesome]
+  opensuse:
+    packages: [fontawesome-fonts]
 
 capabilities: [theme]

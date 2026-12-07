@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [network-manager-applet]
+  fedora:
+    packages: [network-manager-applet]
+  debian:
+    packages: [network-manager-gnome]
+  opensuse:
+    packages: [NetworkManager-applet]

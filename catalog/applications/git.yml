@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [git]
+  fedora:
+    packages: [git]
+  debian:
+    packages: [git]
+  opensuse:
+    packages: [git]

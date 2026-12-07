@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [inkscape]
+  fedora:
+    packages: [inkscape]
+  debian:
+    packages: [inkscape]
+  opensuse:
+    packages: [inkscape]

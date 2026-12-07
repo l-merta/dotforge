@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [fish]
+  fedora:
+    packages: [fish]
+  debian:
+    packages: [fish]
+  opensuse:
+    packages: [fish]
 
 configuration:
   directory: ~/.config/fish

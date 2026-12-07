@@ -9,5 +9,11 @@ protocols: [wayland]
 installation:
   arch:
     packages: [cliphist, wl-clipboard]
+  fedora:
+    packages: [cliphist, wl-clipboard]
+  debian:
+    packages: [cliphist, wl-clipboard]
+  opensuse:
+    packages: [cliphist, wl-clipboard]
 
 capabilities: [clipboard]

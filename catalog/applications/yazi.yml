@@ -8,6 +8,8 @@ platforms: [linux]
 installation:
   arch:
     packages: [yazi]
+  opensuse:
+    packages: [yazi]
 
 configuration:
   directory: ~/.config/yazi

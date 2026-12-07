@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [kvantum]
+  fedora:
+    packages: [kvantum]
+  debian:
+    packages: [qt-style-kvantum]
+  opensuse:
+    packages: [kvantum-manager]
 
 capabilities: [theme]
 

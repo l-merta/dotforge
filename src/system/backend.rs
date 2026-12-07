@@ -92,10 +92,119 @@ impl PackageBackend for ArchBackend {
   }
 }
 
+/// Fedora, Debian/Ubuntu and openSUSE: one package manager, no AUR.
+pub struct NativeBackend {
+  pub family: OsFamily,
+  pub installed: InstalledPackages,
+}
+
+impl PackageBackend for NativeBackend {
+  fn catalog_key(&self) -> &'static str {
+    self.family.key()
+  }
+
+  fn package_manager(&self) -> &'static str {
+    package_manager_for(self.family)
+  }
+
+  fn aur_helper(&self) -> Option<&str> {
+    None
+  }
+
+  fn is_installed(&self, package: &str) -> bool {
+    self.installed.has(package)
+  }
+
+  fn repository_enabled(&self, _repository: &str) -> Option<bool> {
+    None
+  }
+
+  fn installed_count(&self) -> usize {
+    self.installed.count()
+  }
+
+  fn install_command(&self, packages: &[String]) -> CommandSpec {
+    // DotForge has already asked for confirmation, so the package manager
+    // doesn't need to ask again.
+    match self.family {
+      OsFamily::Fedora => CommandSpec::sudo("dnf", ["install", "-y"], packages),
+      // apt's package list can be weeks old on a fresh install, so refresh
+      // it first. The package names are passed as "$@", never pasted into
+      // the script.
+      OsFamily::Debian => CommandSpec::sudo(
+        "sh",
+        [
+          "-c",
+          "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \"$@\"",
+          "apt-get",
+        ],
+        packages,
+      ),
+      OsFamily::Opensuse => CommandSpec::sudo("zypper", ["--non-interactive", "install"], packages),
+      OsFamily::Arch => unreachable!("Arch uses ArchBackend"),
+    }
+  }
+
+  fn aur_install_command(&self, _packages: &[String]) -> Option<CommandSpec> {
+    None
+  }
+
+  fn remove_command(&self, packages: &[String]) -> CommandSpec {
+    match self.family {
+      OsFamily::Fedora => CommandSpec::sudo("dnf", ["remove", "-y"], packages),
+      OsFamily::Debian => CommandSpec::sudo("apt-get", ["autoremove", "-y"], packages),
+      OsFamily::Opensuse => CommandSpec::sudo(
+        "zypper",
+        ["--non-interactive", "remove", "--clean-deps"],
+        packages,
+      ),
+      OsFamily::Arch => unreachable!("Arch uses ArchBackend"),
+    }
+  }
+}
+
 /// The package manager each supported family uses (for display before a
 /// backend is built).
 pub fn package_manager_for(family: OsFamily) -> &'static str {
   match family {
     OsFamily::Arch => "pacman",
+    OsFamily::Fedora => "dnf",
+    OsFamily::Debian => "apt",
+    OsFamily::Opensuse => "zypper",
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn native_commands() {
+    let packages = vec!["kitty".to_string(), "i3".to_string()];
+    let backend = |family| NativeBackend {
+      family,
+      installed: InstalledPackages::default(),
+    };
+    assert_eq!(
+      backend(OsFamily::Fedora)
+        .install_command(&packages)
+        .to_string(),
+      "sudo dnf install -y kitty i3"
+    );
+    assert_eq!(
+      backend(OsFamily::Opensuse)
+        .install_command(&packages)
+        .to_string(),
+      "sudo zypper --non-interactive install kitty i3"
+    );
+    let apt = backend(OsFamily::Debian).install_command(&packages).argv();
+    assert_eq!(&apt[..3], ["sudo", "sh", "-c"]);
+    assert_eq!(&apt[4..], ["apt-get", "kitty", "i3"]);
+    assert!(
+      backend(OsFamily::Debian)
+        .aur_install_command(&packages)
+        .is_none()
+    );
+    assert_eq!(backend(OsFamily::Debian).catalog_key(), "debian");
   }
 }

@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [wtype]
+  fedora:
+    packages: [wtype]
+  debian:
+    packages: [wtype]
+  opensuse:
+    packages: [wtype]

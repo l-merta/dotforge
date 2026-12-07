@@ -9,5 +9,9 @@ protocols: [wayland]
 installation:
   arch:
     packages: [nwg-look]
+  debian:
+    packages: [nwg-look]
+  opensuse:
+    packages: [nwg-look]
 
 capabilities: [theme]

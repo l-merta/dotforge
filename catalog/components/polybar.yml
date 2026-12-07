@@ -9,6 +9,12 @@ protocols: [x11]
 installation:
   arch:
     packages: [polybar]
+  fedora:
+    packages: [polybar]
+  debian:
+    packages: [polybar]
+  opensuse:
+    packages: [polybar]
 
 capabilities: [panel]
 

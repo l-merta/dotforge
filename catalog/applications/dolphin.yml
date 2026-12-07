@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [dolphin]
+  fedora:
+    packages: [dolphin]
+  debian:
+    packages: [dolphin]
+  opensuse:
+    packages: [dolphin]

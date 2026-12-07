@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [rustup]
+  fedora:
+    packages: [rustup]
+  debian:
+    packages: [rustup]
+  opensuse:
+    packages: [rustup]

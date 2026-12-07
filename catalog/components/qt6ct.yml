@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [qt6ct]
+  fedora:
+    packages: [qt6ct]
+  debian:
+    packages: [qt6ct]
+  opensuse:
+    packages: [qt6ct]
 
 capabilities: [theme]
 

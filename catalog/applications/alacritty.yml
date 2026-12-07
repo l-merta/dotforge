@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [alacritty]
+  fedora:
+    packages: [alacritty]
+  debian:
+    packages: [alacritty]
+  opensuse:
+    packages: [alacritty]
 
 capabilities: [terminal, theme]
 

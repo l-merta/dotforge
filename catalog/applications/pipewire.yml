@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [pipewire, pipewire-pulse, pipewire-alsa, wireplumber]
+  fedora:
+    packages: [pipewire, pipewire-pulseaudio, pipewire-alsa, wireplumber]
+  debian:
+    packages: [pipewire, pipewire-pulse, pipewire-alsa, wireplumber]
+  opensuse:
+    packages: [pipewire, pipewire-pulseaudio, pipewire-alsa, wireplumber]

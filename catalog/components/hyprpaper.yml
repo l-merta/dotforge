@@ -9,5 +9,7 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hyprpaper]
+  opensuse:
+    packages: [hyprpaper]
 
 capabilities: [wallpaper]

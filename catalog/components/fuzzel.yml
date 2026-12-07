@@ -9,6 +9,12 @@ protocols: [wayland]
 installation:
   arch:
     packages: [fuzzel]
+  fedora:
+    packages: [fuzzel]
+  debian:
+    packages: [fuzzel]
+  opensuse:
+    packages: [fuzzel]
 
 capabilities: [launcher]
 

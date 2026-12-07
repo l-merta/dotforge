@@ -9,6 +9,8 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hyprland]
+  opensuse:
+    packages: [hyprland]
 
 dependencies: [xdg-desktop-portal-hyprland]
 

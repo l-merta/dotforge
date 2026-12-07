@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [podman]
+  fedora:
+    packages: [podman]
+  debian:
+    packages: [podman]
+  opensuse:
+    packages: [podman]

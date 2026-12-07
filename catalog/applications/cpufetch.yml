@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [cpufetch]
+  fedora:
+    packages: [cpufetch]
+  debian:
+    packages: [cpufetch]
+  opensuse:
+    packages: [cpufetch]

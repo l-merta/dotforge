@@ -125,10 +125,11 @@ pub fn apply(name_or_path: &str, options: Options) -> Result<Report, AppError> {
 
   // pacman can't run while another pacman holds its lock. A lock left
   // behind by an interrupted pacman looks the same, so explain both.
-  let needs_pacman = plan.repositories.is_some()
-    || plan.install.is_some()
-    || plan.aur.is_some()
-    || plan.dropped.iter().any(|d| d.remove_command.is_some());
+  let needs_pacman = host.family == Some(crate::profile::model::OsFamily::Arch)
+    && (plan.repositories.is_some()
+      || plan.install.is_some()
+      || plan.aur.is_some()
+      || plan.dropped.iter().any(|d| d.remove_command.is_some()));
   let lock = host.root.join("var/lib/pacman/db.lck");
   if needs_pacman && lock.exists() {
     let message = format!("pacman is busy: its lock file {} exists", lock.display());

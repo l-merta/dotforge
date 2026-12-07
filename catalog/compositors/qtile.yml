@@ -9,6 +9,10 @@ protocols: [x11]
 installation:
   arch:
     packages: [qtile]
+  fedora:
+    packages: [qtile]
+  debian:
+    packages: [qtile]
 
 dependencies: [xorg]
 

@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [docker]
+  fedora:
+    packages: [moby-engine]
+  debian:
+    packages: [docker.io]
+  opensuse:
+    packages: [docker]
 
 setup:
   - action: enable_service

@@ -5,5 +5,6 @@
 pub mod backend;
 pub mod compare;
 pub mod host;
+pub mod native;
 pub mod os_release;
 pub mod pacman;

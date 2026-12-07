@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [jq]
+  fedora:
+    packages: [jq]
+  debian:
+    packages: [jq]
+  opensuse:
+    packages: [jq]

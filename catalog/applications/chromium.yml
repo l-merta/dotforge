@@ -9,3 +9,7 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [chromium]
+  fedora:
+    packages: [chromium]
+  opensuse:
+    packages: [chromium]

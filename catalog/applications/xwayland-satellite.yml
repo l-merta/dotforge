@@ -9,3 +9,7 @@ protocols: [wayland]
 installation:
   arch:
     packages: [xwayland-satellite]
+  fedora:
+    packages: [xwayland-satellite]
+  opensuse:
+    packages: [xwayland-satellite]

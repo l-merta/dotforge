@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [ranger]
+  fedora:
+    packages: [ranger]
+  debian:
+    packages: [ranger]
+  opensuse:
+    packages: [ranger]
 
 configuration:
   directory: ~/.config/ranger

@@ -9,3 +9,7 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [mpv-mpris]
+  debian:
+    packages: [mpv-mpris]
+  opensuse:
+    packages: [mpv-mpris]

@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [vim]
+  fedora:
+    packages: [vim-enhanced]
+  debian:
+    packages: [vim]
+  opensuse:
+    packages: [vim]

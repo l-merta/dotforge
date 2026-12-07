@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [gamemode]
+  fedora:
+    packages: [gamemode]
+  debian:
+    packages: [gamemode]
+  opensuse:
+    packages: [gamemode]
 
 setup:
   - action: add_user_to_group

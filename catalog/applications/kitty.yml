@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [kitty]
+  fedora:
+    packages: [kitty]
+  debian:
+    packages: [kitty]
+  opensuse:
+    packages: [kitty]
 
 capabilities: [terminal, theme]
 

@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [gdm]
+  fedora:
+    packages: [gdm]
+  debian:
+    packages: [gdm3]
+  opensuse:
+    packages: [gdm]
 
 capabilities: [display-manager]
 

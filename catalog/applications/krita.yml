@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [krita]
+  fedora:
+    packages: [krita]
+  debian:
+    packages: [krita]
+  opensuse:
+    packages: [krita]

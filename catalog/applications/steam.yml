@@ -10,3 +10,5 @@ installation:
   arch:
     packages: [steam]
     repositories: [multilib]
+  opensuse:
+    packages: [steam]

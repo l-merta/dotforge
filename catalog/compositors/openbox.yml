@@ -9,6 +9,12 @@ protocols: [x11]
 installation:
   arch:
     packages: [openbox]
+  fedora:
+    packages: [openbox]
+  debian:
+    packages: [openbox]
+  opensuse:
+    packages: [openbox]
 
 dependencies: [xorg]
 

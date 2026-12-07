@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [neovim]
+  fedora:
+    packages: [neovim]
+  debian:
+    packages: [neovim]
+  opensuse:
+    packages: [neovim]
 
 configuration:
   directory: ~/.config/nvim

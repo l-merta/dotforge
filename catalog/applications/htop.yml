@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [htop]
+  fedora:
+    packages: [htop]
+  debian:
+    packages: [htop]
+  opensuse:
+    packages: [htop]
 
 configuration:
   directory: ~/.config/htop

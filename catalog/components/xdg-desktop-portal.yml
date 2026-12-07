@@ -8,5 +8,11 @@ platforms: [linux]
 installation:
   arch:
     packages: [xdg-desktop-portal]
+  fedora:
+    packages: [xdg-desktop-portal]
+  debian:
+    packages: [xdg-desktop-portal]
+  opensuse:
+    packages: [xdg-desktop-portal]
 
 capabilities: [portal]

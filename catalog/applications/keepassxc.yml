@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [keepassxc]
+  fedora:
+    packages: [keepassxc]
+  debian:
+    packages: [keepassxc]
+  opensuse:
+    packages: [keepassxc]

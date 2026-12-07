@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [playerctl]
+  fedora:
+    packages: [playerctl]
+  debian:
+    packages: [playerctl]
+  opensuse:
+    packages: [playerctl]

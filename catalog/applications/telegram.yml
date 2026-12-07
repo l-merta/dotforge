@@ -9,3 +9,5 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [telegram-desktop]
+  opensuse:
+    packages: [telegram-desktop]

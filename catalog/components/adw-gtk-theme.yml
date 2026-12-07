@@ -9,5 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [adw-gtk-theme]
+  fedora:
+    packages: [adw-gtk3-theme]
+  opensuse:
+    packages: [gtk3-metatheme-adwaita]
 
 capabilities: [theme]

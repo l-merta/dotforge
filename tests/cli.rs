@@ -773,7 +773,7 @@ fn system_show_detects_an_arch_based_system() {
 
 #[test]
 fn system_show_on_an_unsupported_system() {
-  let system = fake_system("NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n", &[], None);
+  let system = fake_system("NAME=\"Gentoo\"\nID=gentoo\n", &[], None);
   let config = TempDir::new().unwrap();
 
   let output = dotforge_on(
@@ -786,7 +786,37 @@ fn system_show_on_an_unsupported_system() {
 
   let data = &json(&output)["data"];
   assert_eq!(data["supported"], false);
-  assert!(data["problem"].as_str().unwrap().contains("Ubuntu"));
+  assert!(data["problem"].as_str().unwrap().contains("Gentoo"));
+}
+
+#[test]
+fn system_show_on_linux_mint_uses_apt() {
+  let system = fake_system(
+    "NAME=\"Linux Mint\"\nID=linuxmint\nID_LIKE=\"ubuntu debian\"\n",
+    &[],
+    None,
+  );
+  std::fs::create_dir_all(system.path().join("var/lib/dpkg")).unwrap();
+  std::fs::write(
+    system.path().join("var/lib/dpkg/status"),
+    "Package: kitty\nStatus: install ok installed\n\nPackage: git\nStatus: install ok installed\n",
+  )
+  .unwrap();
+  let config = TempDir::new().unwrap();
+
+  let output = dotforge_on(
+    system.path(),
+    config.path(),
+    None,
+    &["--json", "system", "show"],
+  );
+  assert_eq!(output.status.code(), Some(0));
+
+  let data = &json(&output)["data"];
+  assert_eq!(data["supported"], true);
+  assert_eq!(data["family"], "debian");
+  assert_eq!(data["package_manager"], "apt");
+  assert_eq!(data["installed_packages"], 2);
 }
 
 #[test]
@@ -864,7 +894,7 @@ fn profile_status_refuses_an_invalid_profile() {
 
 #[test]
 fn profile_status_on_an_unsupported_system() {
-  let system = fake_system("NAME=\"Fedora Linux\"\nID=fedora\n", &[], None);
+  let system = fake_system("NAME=\"Gentoo\"\nID=gentoo\n", &[], None);
   let config = TempDir::new().unwrap();
   write_profile(config.path(), "desk", PROFILE);
 

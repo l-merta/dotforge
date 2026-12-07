@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [go]
+  fedora:
+    packages: [golang]
+  debian:
+    packages: [golang]
+  opensuse:
+    packages: [go]

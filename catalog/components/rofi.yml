@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [rofi]
+  fedora:
+    packages: [rofi]
+  debian:
+    packages: [rofi]
+  opensuse:
+    packages: [rofi]
 
 capabilities: [launcher]
 

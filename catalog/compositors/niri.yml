@@ -9,6 +9,10 @@ protocols: [wayland]
 installation:
   arch:
     packages: [niri]
+  fedora:
+    packages: [niri]
+  opensuse:
+    packages: [niri]
 
 dependencies: [xdg-desktop-portal-gnome, xwayland-satellite]
 

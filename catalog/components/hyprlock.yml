@@ -9,6 +9,8 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hyprlock]
+  opensuse:
+    packages: [hyprlock]
 
 capabilities: [lockscreen]
 

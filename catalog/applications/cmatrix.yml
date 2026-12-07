@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [cmatrix]
+  fedora:
+    packages: [cmatrix]
+  debian:
+    packages: [cmatrix]
+  opensuse:
+    packages: [cmatrix]
