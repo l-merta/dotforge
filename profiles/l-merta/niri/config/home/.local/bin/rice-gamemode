@@ -23,11 +23,11 @@ is_on() { [ -s "$file" ]; }
 
 set_mode() {
   if [ "$1" = on ]; then
-    is_on && return
+    is_on && return 0
     printf '// Written by rice-gamemode while a game is running. Do not edit.\nanimations {\n    off\n}\n' > "$file"
     notify-send -a "Game mode" -i input-gaming "Game mode on" "Animations are off until the game closes." 2>/dev/null
   else
-    is_on || return
+    is_on || return 0
     : > "$file"
     notify-send -a "Game mode" -i input-gaming "Game mode off" 2>/dev/null
   fi

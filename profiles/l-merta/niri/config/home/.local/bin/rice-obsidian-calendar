@@ -5,8 +5,9 @@
 # What becomes an event: every open task with a due date (📅) or, without
 # one, a scheduled date (⏳), on that day:
 #     - [ ] Math exam prep 📅 2026-12-10
-# Tasks with a "!" in their text are important: they go into a second
-# calendar, "Obsidian !", which has its own color.
+# Tasks with *!* in their text are important: they go into a second
+# calendar, "Obsidian !", which has its own color. Open tasks whose date
+# has passed are shown on today, marked "overdue".
 #
 #   rice-obsidian-calendar --watch   started at login: refreshes every 5 minutes
 #   rice-obsidian-calendar           refresh once
@@ -17,6 +18,8 @@
 #   OBSIDIAN_VAULT="$HOME/path/to/vault"
 # in ~/.config/rice/settings.
 set -u
+# The emoji matching below needs a UTF-8 locale (cron and ssh may have none).
+export LC_ALL=C.UTF-8
 settings="$HOME/.config/rice/settings"
 [ -f "$settings" ] && . "$settings"
 calendars="$HOME/.local/share/calendars"
@@ -35,6 +38,7 @@ collect() {
   find "$vault" -type f -name '*.md' -not -path '*/.obsidian/*' -not -path '*/.trash/*' -not -path '*/100 Trash/*' -print0 |
   while IFS= read -r -d '' f; do
     awk -v file="${f#"$vault"/}" '
+      BEGIN { nsigns = split("📅 ⏳ 🛫 ✅ ➕ 🔁 ⏫ 🔼 🔽 ⏬ 🔺 ❌ 🆔 ⛔", signs, " ") }
       /^[[:space:]]*[-*] \[ \]/ {
         d = ""
         if (match($0, /📅 ?[0-9]{4}-[0-9]{2}-[0-9]{2}/)) d = substr($0, RSTART, RLENGTH)
@@ -43,7 +47,13 @@ collect() {
         gsub(/[^0-9-]/, "", d)
         text = $0
         sub(/^[[:space:]]*[-*] \[ \][[:space:]]*/, "", text)
-        gsub(/[📅⏳🛫✅➕🔁⏫🔼🔽⏬🔺] ?[0-9-]*/, "", text)
+        # "🔁 every week on Tuesday": the repeat rule runs until the next sign.
+        if (p = index(text, "🔁")) {
+          rest = substr(text, p); cut = length(rest) + 1
+          for (i = 1; i <= nsigns; i++) if (signs[i] != "🔁" && (q = index(rest, signs[i])) && q < cut) cut = q
+          text = substr(text, 1, p - 1) substr(rest, cut)
+        }
+        for (i = 1; i <= nsigns; i++) gsub(signs[i] " ?[0-9-]*", "", text)
         gsub(/#[^ ]+/, "", text); gsub(/\[\[|\]\]/, "", text)
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", text)
         if (text != "") print d "||" text "|" file
@@ -57,13 +67,20 @@ ics_escape() { sed -e 's/\\/\\\\/g' -e 's/,/\\,/g' -e 's/;/\;/g'; }
 refresh() {
   local vault tmp n=0 d t title file uid start end cal
   vault=$(find_vault)
+  # Empty calendars when there's no vault, so Noctalia doesn't warn about
+  # missing folders every few minutes.
+  mkdir -p "$calendars/obsidian/tasks" "$calendars/obsidian-important/tasks"
   [ -n "$vault" ] || { echo "rice-obsidian-calendar: no Obsidian vault found; set OBSIDIAN_VAULT in $settings" >&2; return 1; }
   tmp=$(mktemp -d)
   mkdir -p "$tmp/obsidian" "$tmp/obsidian-important"
   while IFS='|' read -r d t title file; do
     date -d "$d" >/dev/null 2>&1 || continue
+    cal=obsidian; case "$title" in *'*!*'*) cal=obsidian-important ;; esac
+    title=${title//\*!\*/!}
+    if [ "$(date -d "$d" +%Y%m%d)" -lt "$(date +%Y%m%d)" ]; then
+      title="$title (overdue, $(date -d "$d" '+%-d %b'))"; d=$(date +%F)
+    fi
     uid=$(printf '%s|%s|%s' "$file" "$d" "$title" | md5sum | cut -c1-24)
-    cal=obsidian; case "$title" in *'!'*) cal=obsidian-important ;; esac
     {
       printf 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//rice//obsidian//EN\r\nBEGIN:VEVENT\r\n'
       printf 'UID:%s@obsidian\r\nDTSTAMP:%s\r\n' "$uid" "$(date -u +%Y%m%dT%H%M%SZ)"

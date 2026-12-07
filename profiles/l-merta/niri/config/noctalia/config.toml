@@ -134,7 +134,7 @@ output_path = "$XDG_CONFIG_HOME/vesktop/settings/quickCss.css"
 # ---------------------------------------------------------------------------
 # Calendar: open tasks with a due (📅) or scheduled (⏳) date from your
 # Obsidian vault, made into calendar files by rice-obsidian-calendar.
-# Tasks with a "!" in them are in their own calendar, in a warning color.
+# Tasks with *!* in them are in their own calendar, in a warning color.
 # Click the clock to see them.
 # ---------------------------------------------------------------------------
 [calendar]

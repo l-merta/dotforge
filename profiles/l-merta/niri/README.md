@@ -132,8 +132,9 @@ switches it by hand.
 
 **Obsidian in the calendar.** Click the clock: Noctalia's calendar shows
 every open task from your vault that has a due date (📅) or, without one,
-a scheduled date (⏳), refreshed every 5 minutes. Tasks with a `!` in their
-text are important and show in a warning color. It only reads the vault
+a scheduled date (⏳), refreshed every 5 minutes. Tasks with `*!*` in their
+text are important and show in a warning color. Open tasks whose date has
+passed move to today, marked "overdue". It only reads the vault
 (`/shared/Obsidian Notes`; to use another, put
 `OBSIDIAN_VAULT="$HOME/path/to/vault"` in `~/.config/rice/settings`).
 

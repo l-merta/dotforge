@@ -96,7 +96,7 @@ apply() {
   # The moon/sun button in the bar shows what's on.
   local glyph=sun; [ "$mode" = night ] && glyph=moon
   if [ "$(cat "$state/nightwall-shown" 2>/dev/null)" != "$mode" ]; then
-    noctalia msg config-set widget.nightwall.glyph "$glyph" >/dev/null 2>&1 &&
+    noctalia msg config-set widget.nightwall.glyph "\"$glyph\"" >/dev/null 2>&1 &&
       echo "$mode" > "$state/nightwall-shown"
   fi
 }
