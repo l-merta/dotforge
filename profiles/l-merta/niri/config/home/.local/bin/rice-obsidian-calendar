@@ -2,49 +2,45 @@
 # Shows dates from your Obsidian vault in Noctalia's calendar (the clock
 # in the bar opens it). Read-only: nothing in the vault is changed.
 #
-# What becomes an event:
-#   - an open task with a due date:   - [ ] Math exam prep 📅 2026-12-10
-#   - a note with a date property:    ---
-#                                     date: 2026-12-10        (or 2026-12-10 09:30)
-#                                     ---
-#     (the note's name is the event; `due:` works too)
+# What becomes an event: every open task with a due date (📅) or, without
+# one, a scheduled date (⏳), on that day:
+#     - [ ] Math exam prep 📅 2026-12-10
+# Tasks with a "!" in their text are important: they go into a second
+# calendar, "Obsidian !", which has its own color.
 #
 #   rice-obsidian-calendar --watch   started at login: refreshes every 5 minutes
 #   rice-obsidian-calendar           refresh once
 #
-# The vault is found by itself (the first folder with a .obsidian folder in
-# it, up to 4 levels under your home). To choose it, put
+# The vault is "/shared/Obsidian Notes" when that exists, otherwise the first
+# folder with a .obsidian folder in it, up to 4 levels under your home. To
+# choose another, put
 #   OBSIDIAN_VAULT="$HOME/path/to/vault"
 # in ~/.config/rice/settings.
 set -u
 settings="$HOME/.config/rice/settings"
 [ -f "$settings" ] && . "$settings"
-out="$HOME/.local/share/calendars/obsidian"
+calendars="$HOME/.local/share/calendars"
 
 find_vault() {
   if [ -n "${OBSIDIAN_VAULT:-}" ] && [ -d "$OBSIDIAN_VAULT" ]; then echo "$OBSIDIAN_VAULT"; return; fi
+  if [ -d "/shared/Obsidian Notes" ]; then echo "/shared/Obsidian Notes"; return; fi
   find "$HOME" -maxdepth 4 -type d -name .obsidian \
     -not -path '*/.local/*' -not -path '*/.cache/*' -not -path '*/.config/*' 2>/dev/null \
     | head -n 1 | xargs -r dirname
 }
 
-# Prints "date|time|title|file" for every dated item in the vault.
+# Prints "date|time|title|file" for every open task with a date.
 collect() {
   local vault="$1"
   find "$vault" -type f -name '*.md' -not -path '*/.obsidian/*' -not -path '*/.trash/*' -print0 |
   while IFS= read -r -d '' f; do
     awk -v file="${f#"$vault"/}" '
-      BEGIN { title = file; sub(/.*\//, "", title); sub(/\.md$/, "", title) }
-      NR == 1 && /^---[[:space:]]*$/ { fm = 1; next }
-      fm && /^---[[:space:]]*$/ { fm = 0; next }
-      fm && match($0, /^(date|due):[[:space:]]*"?[0-9]{4}-[0-9]{2}-[0-9]{2}/) {
-        v = $0; sub(/^(date|due):[[:space:]]*"?/, "", v)
-        d = substr(v, 1, 10); t = ""
-        if (match(v, /[ T][0-9]{1,2}:[0-9]{2}/)) t = substr(v, RSTART + 1, RLENGTH - 1)
-        print d "|" t "|" title "|" file; next
-      }
-      /^[[:space:]]*[-*] \[ \]/ && match($0, /📅 ?[0-9]{4}-[0-9]{2}-[0-9]{2}/) {
-        d = substr($0, RSTART, RLENGTH); gsub(/[^0-9-]/, "", d)
+      /^[[:space:]]*[-*] \[ \]/ {
+        d = ""
+        if (match($0, /📅 ?[0-9]{4}-[0-9]{2}-[0-9]{2}/)) d = substr($0, RSTART, RLENGTH)
+        else if (match($0, /⏳ ?[0-9]{4}-[0-9]{2}-[0-9]{2}/)) d = substr($0, RSTART, RLENGTH)
+        if (d == "") next
+        gsub(/[^0-9-]/, "", d)
         text = $0
         sub(/^[[:space:]]*[-*] \[ \][[:space:]]*/, "", text)
         gsub(/[📅⏳🛫✅➕🔁⏫🔼🔽⏬🔺] ?[0-9-]*/, "", text)
@@ -59,13 +55,15 @@ collect() {
 ics_escape() { sed -e 's/\\/\\\\/g' -e 's/,/\\,/g' -e 's/;/\;/g'; }
 
 refresh() {
-  local vault tmp n=0 d t title file uid start end
+  local vault tmp n=0 d t title file uid start end cal
   vault=$(find_vault)
   [ -n "$vault" ] || { echo "rice-obsidian-calendar: no Obsidian vault found; set OBSIDIAN_VAULT in $settings" >&2; return 1; }
   tmp=$(mktemp -d)
+  mkdir -p "$tmp/obsidian" "$tmp/obsidian-important"
   while IFS='|' read -r d t title file; do
     date -d "$d" >/dev/null 2>&1 || continue
     uid=$(printf '%s|%s|%s' "$file" "$d" "$title" | md5sum | cut -c1-24)
+    cal=obsidian; case "$title" in *'!'*) cal=obsidian-important ;; esac
     {
       printf 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//rice//obsidian//EN\r\nBEGIN:VEVENT\r\n'
       printf 'UID:%s@obsidian\r\nDTSTAMP:%s\r\n' "$uid" "$(date -u +%Y%m%dT%H%M%SZ)"
@@ -77,19 +75,23 @@ refresh() {
       fi
       printf 'SUMMARY:%s\r\nDESCRIPTION:%s\r\n' "$(printf '%s' "$title" | ics_escape)" "$(printf '%s' "$file" | ics_escape)"
       printf 'END:VEVENT\r\nEND:VCALENDAR\r\n'
-    } > "$tmp/$uid.ics"
+    } > "$tmp/$cal/$uid.ics"
     n=$((n + 1))
   done < <(collect "$vault")
   # Swap in the new set only if something changed, so Noctalia doesn't
-  # reload for nothing.
-  mkdir -p "$out"
-  if ! diff -rq <(cd "$tmp" && ls) <(cd "$out" && ls) >/dev/null 2>&1; then
-    rm -f "$out"/*.ics
-    cp "$tmp"/*.ics "$out"/ 2>/dev/null
-  fi
-  printf '%s\n' "Obsidian" > "$out/displayname"
+  # reload for nothing. Each calendar is a folder of .ics files (a "vdir").
+  for cal in obsidian obsidian-important; do
+    out="$calendars/$cal/tasks"
+    mkdir -p "$out"
+    if ! diff -q <(cd "$tmp/$cal" && ls) <(cd "$out" && ls | grep '\.ics$') >/dev/null 2>&1; then
+      rm -f "$out"/*.ics
+      cp "$tmp/$cal"/*.ics "$out"/ 2>/dev/null
+    fi
+  done
+  echo "Obsidian" > "$calendars/obsidian/tasks/displayname"
+  echo "Obsidian !" > "$calendars/obsidian-important/tasks/displayname"
   rm -rf "$tmp"
-  echo "rice-obsidian-calendar: $n event(s) from $vault"
+  echo "rice-obsidian-calendar: $n task(s) from $vault"
 }
 
 case "${1:-}" in

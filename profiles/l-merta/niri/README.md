@@ -131,10 +131,11 @@ Wine, Minecraft, RetroArch), niri's animations are turned off; Super+Shift+G
 switches it by hand.
 
 **Obsidian in the calendar.** Click the clock: Noctalia's calendar shows
-your vault's open tasks with a due date (`- [ ] Math exam prep 📅 2026-12-10`)
-and notes with a `date:` property, refreshed every 5 minutes. It only reads
-the vault. It finds the vault by itself; to pick one, put
-`OBSIDIAN_VAULT="$HOME/path/to/vault"` in `~/.config/rice/settings`.
+every open task from your vault that has a due date (📅) or, without one,
+a scheduled date (⏳), refreshed every 5 minutes. Tasks with a `!` in their
+text are important and show in a warning color. It only reads the vault
+(`/shared/Obsidian Notes`; to use another, put
+`OBSIDIAN_VAULT="$HOME/path/to/vault"` in `~/.config/rice/settings`).
 
 **Discord** is Vesktop (Discord with themes): Noctalia writes its colors
 into Vesktop's "Quick CSS", so it changes with the wallpaper too. Log in
