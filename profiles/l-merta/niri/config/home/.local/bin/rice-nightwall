@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# Night wallpapers: in the evening every monitor gets a darker, slightly
+# blue copy of its wallpaper (made once, then kept in ~/.cache/rice/night),
+# and in the morning the normal picture comes back. The colors of the bar,
+# terminal and apps follow, because Noctalia re-reads the wallpaper.
+# If a wallpaper has a real night photo next to it (mountains-night.jpg
+# next to mountains.jpg), that one is used instead of the darker copy.
+#
+#   rice-nightwall --watch    started at login: switches at the set times
+#   rice-nightwall --toggle   the moon/sun button in the bar: switch now
+#                             (it goes back to automatic at the next switch)
+#   rice-nightwall day|night  switch now, the same way
+#
+# Times, in ~/.config/rice/settings (24-hour clock):
+#   NIGHT_START=19:30
+#   NIGHT_END=07:00
+set -u
+settings="$HOME/.config/rice/settings"
+[ -f "$settings" ] && . "$settings"
+start="${NIGHT_START:-19:30}"
+end="${NIGHT_END:-07:00}"
+nightdir="$HOME/.cache/rice/night"
+state="$HOME/.local/state/rice"
+override="$state/nightwall-override"   # "<mode> <scheduled mode when set>"
+mkdir -p "$nightdir" "$state"
+
+minutes() { local h=${1%%:*} m=${1##*:}; echo $((10#$h * 60 + 10#$m)); }
+
+# What the clock says: night or day.
+scheduled() {
+  local now s e
+  now=$(minutes "$(date +%H:%M)"); s=$(minutes "$start"); e=$(minutes "$end")
+  if [ "$s" -gt "$e" ]; then
+    { [ "$now" -ge "$s" ] || [ "$now" -lt "$e" ]; } && echo night || echo day
+  else
+    { [ "$now" -ge "$s" ] && [ "$now" -lt "$e" ]; } && echo night || echo day
+  fi
+}
+
+# What should show now: a by-hand choice wins until the clock switches.
+wanted() {
+  local sched mode since
+  sched=$(scheduled)
+  if read -r mode since < "$override" 2>/dev/null; then
+    if [ "$since" = "$sched" ]; then echo "$mode"; return; fi
+    rm -f "$override"
+  fi
+  echo "$sched"
+}
+
+is_night_picture() {
+  case "$1" in "$nightdir"/*) return 0 ;; esac
+  local b; b=$(basename "${1%.*}"); [ "${b%-night}" != "$b" ]
+}
+
+# The day picture for a night one.
+day_of() {
+  local p="$1" src
+  case "$p" in
+    "$nightdir"/*) src=$(cat "${p%.*}.src" 2>/dev/null); echo "${src:-$p}" ;;
+    *) local dir base ext; dir=$(dirname "$p"); base=$(basename "$p"); ext="${base##*.}"
+       echo "$dir/${base%-night.*}.$ext" ;;
+  esac
+}
+
+# The night picture for a day one (made if needed). Empty when there is none.
+night_of() {
+  local p="$1" dir base f out
+  dir=$(dirname "$p"); base=$(basename "${p%.*}")
+  for f in "$dir/$base-night".*; do [ -f "$f" ] && { echo "$f"; return; }; done
+  # Animated wallpapers keep playing; they aren't darkened.
+  for f in "$dir/.animated/$base".*; do [ -f "$f" ] && return; done
+  command -v magick >/dev/null || return
+  out="$nightdir/$base.night.jpg"
+  if [ ! -f "$out" ] || [ "$p" -nt "$out" ]; then
+    magick "$p[0]" -modulate 62,72,100 -fill '#0b1a44' -colorize 22% -quality 92 "$out" || return
+    echo "$p" > "${out%.*}.src"
+  fi
+  echo "$out"
+}
+
+outputs() { niri msg outputs 2>/dev/null | sed -n 's/^Output .*(\([^)]*\))$/\1/p'; }
+
+apply() {
+  local mode="$1" out cur new
+  for out in $(outputs); do
+    cur=$(noctalia msg wallpaper-get "$out" 2>/dev/null | tail -n 1)
+    cur="${cur/#\~/$HOME}"
+    [ -f "$cur" ] || continue
+    new=""
+    if [ "$mode" = night ] && ! is_night_picture "$cur"; then new=$(night_of "$cur")
+    elif [ "$mode" = day ] && is_night_picture "$cur"; then new=$(day_of "$cur")
+    fi
+    [ -n "$new" ] && [ -f "$new" ] && noctalia msg wallpaper-set "$out" "$new" >/dev/null 2>&1
+  done
+  # The moon/sun button in the bar shows what's on.
+  local glyph=sun; [ "$mode" = night ] && glyph=moon
+  if [ "$(cat "$state/nightwall-shown" 2>/dev/null)" != "$mode" ]; then
+    noctalia msg config-set widget.nightwall.glyph "\"$glyph\"" >/dev/null 2>&1 &&
+      echo "$mode" > "$state/nightwall-shown"
+  fi
+}
+
+case "${1:-}" in
+  --watch)
+    rm -f "$state/nightwall-shown"
+    sleep 5
+    while true; do apply "$(wanted)"; sleep 60; done ;;
+  --toggle)
+    if [ "$(wanted)" = night ]; then set -- day; else set -- night; fi
+    echo "$1 $(scheduled)" > "$override"; apply "$1" ;;
+  day | night) echo "$1 $(scheduled)" > "$override"; apply "$1" ;;
+  *) sed -n '2,18p' "$0" ;;
+esac

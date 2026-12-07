@@ -50,7 +50,7 @@ are here for personal use.
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a song plays to see its synced lyrics |
-| Apps | Brave, VS Code, Obsidian, Discord, Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
 | Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 
@@ -83,6 +83,8 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+C | Close the window |
 | Super+V | Clipboard history |
 | Super+N | Do not disturb |
+| Super+. | Emoji picker (search, Enter copies and pastes it) |
+| Super+Shift+G | Game mode on/off by hand (it also turns on by itself while a game has focus: animations off) |
 | Super+L | Lock |
 | Super+Escape | Task manager (Mission Center: what is using the CPU and memory; end a stuck app) |
 | Super+Delete | Power menu, with Lock already selected (Enter locks, Esc closes) |
@@ -94,7 +96,7 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 
 Pick a wallpaper with Super+W. Noctalia shows it and makes a set of colors
 from it. Then it fills in the templates in `config/noctalia/templates/`
-(niri's window border, kitty, the Starship prompt, Spotify) and its own
+(niri's window border, kitty, the Starship prompt, Spotify, Discord) and its own
 built-in ones (GTK, Qt, btop, cava). Every app reloads by itself, except
 Spotify, which picks up the new colors when it restarts.
 
@@ -115,7 +117,32 @@ Picking a wallpaper also runs `rice-wallpaper-hook`, which:
 To add a theme, drop a picture into `assets/wallpapers/`. It shows up in
 the picker straight away.
 
-## Blur in VS Code, Brave and Discord
+**Night wallpapers.** From 19:30 to 07:00 every monitor shows a darker,
+slightly blue copy of its wallpaper (made automatically, kept in
+`~/.cache/rice/night/`), and all the colors follow it. If you have a real
+night photo of a wallpaper, name it like the wallpaper plus `-night`
+(`mountains-night.jpg`) and it's used instead. The moon/sun button in the
+top bar switches by hand; at the next switch time it goes back to
+automatic. Change the times in `~/.config/rice/settings`:
+`NIGHT_START=20:00` and `NIGHT_END=06:30`.
+
+**Game mode.** While a game has focus (Steam and Proton games, gamescope,
+Wine, Minecraft, RetroArch), niri's animations are turned off; Super+Shift+G
+switches it by hand.
+
+**Obsidian in the calendar.** Click the clock: Noctalia's calendar shows
+every open task from your vault that has a due date (📅) or, without one,
+a scheduled date (⏳), refreshed every 5 minutes. Tasks with `*!*` in their
+text are important and show in a warning color. Open tasks whose date has
+passed move to today, marked "overdue". It only reads the vault
+(`/shared/Obsidian Notes`; to use another, put
+`OBSIDIAN_VAULT="$HOME/path/to/vault"` in `~/.config/rice/settings`).
+
+**Discord** is Vesktop (Discord with themes): Noctalia writes its colors
+into Vesktop's "Quick CSS", so it changes with the wallpaper too. Log in
+once as usual.
+
+## Blur in VS Code, Brave and Discord (Vesktop)
 
 Blur only shows through something see-through. kitty can make just its
 background see-through, so its text stays sharp. VS Code, Brave and Discord

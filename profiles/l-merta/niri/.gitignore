@@ -6,6 +6,7 @@ config/spicetify/Backup/
 config/spicetify/Extracted/
 # Colors Noctalia writes from the current wallpaper.
 config/niri/colors.kdl
+config/niri/gamemode.kdl
 config/kitty/colors.conf
 config/cava/themes/
 # Settings these apps write themselves (adopted into the profile by apply).
