@@ -11,7 +11,5 @@ installation:
     packages: [lutris]
   fedora:
     packages: [lutris]
-  debian:
-    packages: [lutris]
   opensuse:
     packages: [lutris]

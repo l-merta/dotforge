@@ -9,7 +9,5 @@ protocols: [x11]
 installation:
   arch:
     packages: [clipmenu]
-  debian:
-    packages: [clipmenu]
 
 capabilities: [clipboard]

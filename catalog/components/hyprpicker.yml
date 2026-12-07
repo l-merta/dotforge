@@ -9,10 +9,6 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hyprpicker]
-  fedora:
-    packages: [hyprpicker]
-  debian:
-    packages: [hyprpicker]
   opensuse:
     packages: [hyprpicker]
 

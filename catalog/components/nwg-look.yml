@@ -9,8 +9,6 @@ protocols: [wayland]
 installation:
   arch:
     packages: [nwg-look]
-  fedora:
-    packages: [nwg-look]
   debian:
     packages: [nwg-look]
   opensuse:

@@ -9,9 +9,3 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [bitwarden]
-  fedora:
-    packages: [bitwarden]
-  debian:
-    packages: [bitwarden]
-  opensuse:
-    packages: [bitwarden]

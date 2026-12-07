@@ -9,10 +9,6 @@ protocols: [wayland]
 installation:
   arch:
     packages: [xdg-desktop-portal-hyprland]
-  fedora:
-    packages: [xdg-desktop-portal-hyprland]
-  debian:
-    packages: [xdg-desktop-portal-hyprland]
   opensuse:
     packages: [xdg-desktop-portal-hyprland]
 

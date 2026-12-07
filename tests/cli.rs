@@ -894,7 +894,7 @@ fn profile_status_refuses_an_invalid_profile() {
 
 #[test]
 fn profile_status_on_an_unsupported_system() {
-  let system = fake_system("NAME=\"Fedora Linux\"\nID=fedora\n", &[], None);
+  let system = fake_system("NAME=\"Gentoo\"\nID=gentoo\n", &[], None);
   let config = TempDir::new().unwrap();
   write_profile(config.path(), "desk", PROFILE);
 

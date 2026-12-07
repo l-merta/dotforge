@@ -9,10 +9,6 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hyprpaper]
-  fedora:
-    packages: [hyprpaper]
-  debian:
-    packages: [hyprpaper]
   opensuse:
     packages: [hyprpaper]
 

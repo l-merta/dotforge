@@ -8,10 +8,6 @@ platforms: [linux]
 installation:
   arch:
     packages: [zellij]
-  fedora:
-    packages: [zellij]
-  debian:
-    packages: [zellij]
   opensuse:
     packages: [zellij]
 

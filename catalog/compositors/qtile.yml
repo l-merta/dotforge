@@ -13,8 +13,6 @@ installation:
     packages: [qtile]
   debian:
     packages: [qtile]
-  opensuse:
-    packages: [qtile]
 
 dependencies: [xorg]
 

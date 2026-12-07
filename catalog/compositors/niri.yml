@@ -11,8 +11,6 @@ installation:
     packages: [niri]
   fedora:
     packages: [niri]
-  debian:
-    packages: [niri]
   opensuse:
     packages: [niri]
 

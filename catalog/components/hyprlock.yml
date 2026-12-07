@@ -9,10 +9,6 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hyprlock]
-  fedora:
-    packages: [hyprlock]
-  debian:
-    packages: [hyprlock]
   opensuse:
     packages: [hyprlock]
 

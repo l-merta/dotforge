@@ -10,7 +10,3 @@ installation:
     packages: [asciiquarium]
   fedora:
     packages: [asciiquarium]
-  debian:
-    packages: [asciiquarium]
-  opensuse:
-    packages: [asciiquarium]

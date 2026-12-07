@@ -11,8 +11,6 @@ installation:
     packages: [adw-gtk-theme]
   fedora:
     packages: [adw-gtk3-theme]
-  debian:
-    packages: [adw-gtk3]
   opensuse:
     packages: [gtk3-metatheme-adwaita]
 

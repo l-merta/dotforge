@@ -12,5 +12,3 @@ installation:
     packages: [lolcat]
   debian:
     packages: [lolcat]
-  opensuse:
-    packages: [lolcat]

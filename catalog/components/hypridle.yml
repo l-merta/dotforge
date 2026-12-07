@@ -9,10 +9,6 @@ protocols: [wayland]
 installation:
   arch:
     packages: [hypridle]
-  fedora:
-    packages: [hypridle]
-  debian:
-    packages: [hypridle]
   opensuse:
     packages: [hypridle]
 

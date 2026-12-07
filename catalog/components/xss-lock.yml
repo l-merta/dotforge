@@ -13,7 +13,5 @@ installation:
     packages: [xss-lock]
   debian:
     packages: [xss-lock]
-  opensuse:
-    packages: [xss-lock]
 
 capabilities: [idle]
