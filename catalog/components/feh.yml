@@ -1,0 +1,13 @@
+id: feh
+name: feh
+description: Image viewer that also sets the wallpaper on X11
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [feh]
+
+capabilities: [wallpaper]

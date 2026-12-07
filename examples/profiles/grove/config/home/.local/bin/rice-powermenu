@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Grove power menu (Super+Escape or the power icon in the bar).
+choice=$(printf '󰌾  Lock\n󰍃  Log out\n󰤄  Sleep\n󰜉  Restart\n󰐥  Shut down\n' \
+  | rofi -dmenu -i -p "Power" -theme-str 'window {width: 260px;} listview {lines: 5;}')
+case "$choice" in
+  *Lock)      betterlockscreen --lock blur ;;
+  *"Log out") i3-msg exit ;;
+  *Sleep)     systemctl suspend ;;
+  *Restart)   systemctl reboot ;;
+  *"Shut down") systemctl poweroff ;;
+esac

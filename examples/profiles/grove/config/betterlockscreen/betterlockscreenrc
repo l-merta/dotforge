@@ -1,0 +1,21 @@
+# Grove lock screen: blurred wallpaper, green ring, clock.
+fx_list=(blur)
+blur_level=1
+font="JetBrainsMono Nerd Font"
+locktext="Welcome back"
+loginbox=2d353bcc
+ringcolor=a7c080ff
+insidecolor=00000000
+separatorcolor=00000000
+ringvercolor=83c092ff
+insidevercolor=00000000
+ringwrongcolor=e67e80ff
+insidewrongcolor=00000000
+keyhlcolor=dbbc7fff
+bshlcolor=e67e80ff
+timecolor=d3c6aaff
+time_format="%H:%M"
+verifcolor=d3c6aaff
+wrongcolor=e67e80ff
+modifcolor=e67e80ff
+layoutcolor=d3c6aaff

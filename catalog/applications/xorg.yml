@@ -1,0 +1,11 @@
+id: xorg
+name: X.Org
+description: The X11 display server that X11 window managers run on
+category: application
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [xorg-server, xorg-xinit, xorg-xrandr, xorg-xsetroot, xorg-xprop]

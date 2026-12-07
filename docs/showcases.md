@@ -1,20 +1,20 @@
 # Showcase desktops
 
-DotForge comes with three complete, ready-to-use desktops ("rices") in
+DotForge comes with four complete, ready-to-use desktops ("rices") in
 [`examples/profiles/`](../examples/profiles/). Each one shows a different
-way of building a Linux desktop, and each has its own wallpapers,
-recolors itself when you change the wallpaper, and themes the login
-screen and the lock screen to match.
+way of building a Linux desktop, and each has its own wallpapers and
+themes the login screen and the lock screen to match. Three are Wayland
+desktops; Grove runs on X11.
 
-| | Frost | Paper | Matrix |
-|---|---|---|---|
-| Look | Snowy mountains at night, glass and blur | Light pastel, rounded "paper cards" | Dark terminal green, hacker style |
-| Window manager | Hyprland | Hyprland | niri (scrolling) |
-| Built from | Separate programs: Waybar, rofi, SwayNC, hyprlock, SwayOSD | One all-in-one shell: Noctalia | Separate programs: Waybar, fuzzel, mako, swaylock-effects |
-| Colors from the wallpaper | matugen (Material You colors) | Noctalia (built in) | wallust (16-color terminal palette) |
-| Wallpaper picker | rofi strip (Super+W) and Waypaper | Noctalia's picker (Super+W) | Waypaper (Super+W) |
-| Login screen | Astronaut theme, dark | Astronaut theme, light | Where is my SDDM theme (just a password field) |
-| Good for learning | How a classic rice fits together | How little config a full shell needs | Scrolling tiling and terminal eye candy |
+| | Frost | Paper | Matrix | Grove |
+|---|---|---|---|---|
+| Look | Snowy mountains at night, glass and blur | Light pastel, rounded "paper cards" | Dark terminal green, hacker style | Misty forest, soft greens |
+| Window manager | Hyprland | Hyprland | niri (scrolling) | i3 (tiling, X11) |
+| Built from | Separate programs: Waybar, rofi, SwayNC, hyprlock, SwayOSD | One all-in-one shell: Noctalia | Separate programs: Waybar, fuzzel, mako, swaylock-effects | Separate programs: Polybar, picom, rofi, Dunst, betterlockscreen |
+| Colors from the wallpaper | matugen (Material You colors) | Noctalia (built in) | wallust (16-color terminal palette) | Fixed Everforest palette |
+| Wallpaper picker | rofi strip (Super+W) and Waypaper | Noctalia's picker (Super+W) | Waypaper (Super+W) | Next wallpaper (Super+W) |
+| Login screen | Astronaut theme, dark | Astronaut theme, light | Where is my SDDM theme (just a password field) | Where is my SDDM theme, forest |
+| Good for learning | How a classic rice fits together | How little config a full shell needs | Scrolling tiling and terminal eye candy | Classic X11 ricing (i3, Polybar, picom) |
 
 Each folder has a `README.md` with every key and an explanation of how
 the colors work.
@@ -29,7 +29,7 @@ dotforge profile apply frost
 ```
 
 `apply` shows the plan (packages, configs to link, the login screen
-theme) and asks once. Log out and pick the session (Hyprland or niri) on
+theme) and asks once. Log out and pick the session (Hyprland, niri or i3) on
 the login screen.
 
 > **Try them in a virtual machine first.** A showcase replaces the

@@ -1,0 +1,17 @@
+id: lightdm
+name: LightDM
+description: Lightweight graphical login screen (display manager)
+category: component
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    packages: [lightdm, lightdm-gtk-greeter]
+
+capabilities: [display-manager]
+
+setup:
+  - action: enable_service
+    service: lightdm.service

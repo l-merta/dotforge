@@ -1,0 +1,18 @@
+id: betterlockscreen
+name: betterlockscreen
+description: Pretty X11 lock screen built on i3lock-color, with blurred wallpaper
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    aur: [betterlockscreen]
+
+dependencies: [i3lock-color]
+
+capabilities: [lockscreen]
+
+configuration:
+  directory: ~/.config/betterlockscreen

@@ -1,0 +1,16 @@
+id: picom
+name: picom
+description: "X11 compositor: transparency, blur, shadows, rounded corners and fades"
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [picom]
+
+capabilities: [animations]
+
+configuration:
+  directory: ~/.config/picom

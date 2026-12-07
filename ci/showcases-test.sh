@@ -109,4 +109,9 @@ done
 luac -p "$work/hyprland-colors.lua"
 cat "$work/hyprland-colors.lua"
 
+echo "== Grove (i3 on X11): the i3 config loads and the bar script parses"
+i3 -C -c examples/profiles/grove/config/i3/config
+bash -n examples/profiles/grove/config/polybar/launch.sh
+grep -q '^\[bar/grove\]' examples/profiles/grove/config/polybar/config.ini
+
 echo "All showcase checks passed."

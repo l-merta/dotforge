@@ -1,0 +1,13 @@
+id: xss-lock
+name: xss-lock
+description: Locks the screen on X11 when the system goes idle or to sleep
+category: component
+
+platforms: [linux]
+protocols: [x11]
+
+installation:
+  arch:
+    packages: [xss-lock]
+
+capabilities: [idle]
