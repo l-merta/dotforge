@@ -240,7 +240,7 @@ capsule            = false
 
 start  = ["workspaces", "media"]
 center = ["clock"]
-end    = ["tray", "weather", "caffeine", "notifications", "wifi", "volume", "battery"]
+end    = ["tray", "weather", "nightwall", "caffeine", "notifications", "wifi", "volume", "battery"]
 
 # Dots, with the current workspace as a wider pill. No numbers.
 [widget.workspaces]
@@ -291,6 +291,17 @@ show_label = false
 [widget.tray]
 color        = "#ffffff"
 hide_passive = true
+
+# Moon / sun: night wallpapers (rice-nightwall). Switches by itself in the
+# evening and morning; a click switches now. The icon shows what's on.
+[widget.nightwall]
+type    = "custom_button"
+glyph   = "sun"
+color   = "#ffffff"
+tooltip = "Night wallpaper: click to switch (automatic again at the next change)"
+
+[widget.nightwall.actions]
+left = "exec sh -c '$HOME/.local/bin/rice-nightwall --toggle'"
 
 # Caffeine: while it's on, the screen doesn't dim, lock or sleep.
 [widget.caffeine]

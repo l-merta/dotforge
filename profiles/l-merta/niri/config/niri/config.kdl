@@ -128,6 +128,8 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 spawn-sh-at-startup "mkdir -p \"$HOME/.local/state/noctalia\" && touch \"$HOME/.local/state/noctalia/.setup-complete\"; \"$HOME/.local/bin/rice-lockscreen-setup\"; exec \"$HOME/.local/bin/rice-vm-safe\" noctalia"
 spawn-sh-at-startup "$HOME/.local/bin/rice-session-setup"
 spawn-sh-at-startup "sleep 3; $HOME/.local/bin/rice-wallpaper-hook --restore"
+// Night wallpapers: darker copies in the evening (moon button in the bar).
+spawn-sh-at-startup "$HOME/.local/bin/rice-nightwall --watch"
 // Game mode: turns animations off while a game has focus (Super+Shift+G by hand).
 spawn-sh-at-startup "$HOME/.local/bin/rice-gamemode --watch"
 
