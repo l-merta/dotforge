@@ -1252,6 +1252,22 @@ fn dropped_entries_can_be_ignored() {
 }
 
 #[test]
+fn a_wrong_answer_to_the_dropped_question_does_not_loop_forever() {
+  let env = ApplyEnv::new(&[]);
+  env.profile("git, htop");
+  env.run(&["profile", "apply", "box", "--yes"], "");
+  env.profile("git");
+
+  // Like `yes y | dotforge profile apply`: "y" is not an answer to
+  // remove / ignore / keep, so after a few tries htop is kept.
+  let output = env.run(&["profile", "apply", "box"], &"y\n".repeat(1000));
+  assert!(output.status.success());
+  assert!(env.installed("htop"));
+  let stderr = String::from_utf8_lossy(&output.stderr);
+  assert!(stderr.contains("No valid answer, keeping it for now."));
+}
+
+#[test]
 fn apply_refuses_an_invalid_profile() {
   let env = ApplyEnv::new(&[]);
   env.profile("not-a-real-app");
