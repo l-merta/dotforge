@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [lightdm, lightdm-gtk-greeter]
+  fedora:
+    packages: [lightdm, lightdm-gtk]
+  debian:
+    packages: [lightdm, lightdm-gtk-greeter]
+  opensuse:
+    packages: [lightdm, lightdm-gtk-greeter]
 
 capabilities: [display-manager]
 

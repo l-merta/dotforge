@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [blender]
+  fedora:
+    packages: [blender]
+  debian:
+    packages: [blender]
+  opensuse:
+    packages: [blender]

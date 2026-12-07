@@ -75,8 +75,16 @@ Unknown field names are rejected, so typos are caught.
 
 ## Installation
 
-Packages are listed per OS family. Only `arch` is supported for now, and
-every built-in entry must have it.
+Packages are listed per OS family, because the same program often has a
+different package name on each one. Every built-in entry must have `arch`;
+the others are optional.
+
+| Family | Distributions | Package manager |
+|---|---|---|
+| `arch` | Arch, EndeavourOS, Manjaro, CachyOS, Garuda, ... | pacman, plus paru or yay for the AUR |
+| `fedora` | Fedora, Nobara, ... | dnf |
+| `debian` | Debian, Ubuntu, Linux Mint, Pop!_OS, ... | apt |
+| `opensuse` | openSUSE Tumbleweed and Leap | zypper |
 
 ```yaml
 installation:
@@ -84,7 +92,18 @@ installation:
     packages: [steam]                     # official repositories, installed with pacman
     aur: [heroic-games-launcher-bin]      # the AUR, installed with paru or yay
     repositories: [multilib]              # repositories `packages` need (optional)
+  fedora:
+    packages: [xorg-x11-server-Xorg]      # dnf
+  debian:
+    packages: [xserver-xorg]              # apt (one name list for Debian and Ubuntu)
+  opensuse:
+    packages: [xorg-x11-server]           # zypper
 ```
+
+`aur` and `repositories` are Arch only. When an entry has no packages for
+your family (for example an app that is only in the AUR), `profile status`
+shows it as "can't check here" and `apply` skips installing it; its
+configs are still linked.
 
 - `packages` and `aur` can be used together. At least one must have a
   package in it.

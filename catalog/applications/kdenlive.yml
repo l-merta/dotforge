@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [kdenlive]
+  fedora:
+    packages: [kdenlive]
+  debian:
+    packages: [kdenlive]
+  opensuse:
+    packages: [kdenlive]

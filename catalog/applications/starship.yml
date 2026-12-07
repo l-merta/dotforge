@@ -8,3 +8,7 @@ platforms: [linux]
 installation:
   arch:
     packages: [starship]
+  debian:
+    packages: [starship]
+  opensuse:
+    packages: [starship]

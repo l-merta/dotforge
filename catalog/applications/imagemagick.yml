@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [imagemagick]
+  fedora:
+    packages: [ImageMagick]
+  debian:
+    packages: [imagemagick]
+  opensuse:
+    packages: [ImageMagick]

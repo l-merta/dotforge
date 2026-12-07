@@ -108,12 +108,26 @@ pub fn handle(command: ProfileCommands) -> Result<Report, AppError> {
       display_name,
       description,
       device,
-    } => create(NewProfile {
-      name: &name,
-      display_name: display_name.as_deref(),
-      description: description.as_deref(),
-      device_type: device,
-    }),
+    } => {
+      // Write this machine's family and distribution when DotForge knows
+      // them, so the new profile matches the machine it was made on.
+      let host = crate::system::host::Host::detect();
+      let family = host.family.unwrap_or(crate::profile::model::OsFamily::Arch);
+      let distribution = host
+        .os
+        .as_ref()
+        .filter(|_| host.family.is_some())
+        .map(|os| os.id.clone())
+        .unwrap_or_else(|| family.to_string());
+      create(NewProfile {
+        name: &name,
+        display_name: display_name.as_deref(),
+        description: description.as_deref(),
+        device_type: device,
+        family,
+        distribution: &distribution,
+      })
+    }
 
     ProfileCommands::Edit { profile } => edit(&profile),
 

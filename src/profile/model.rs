@@ -75,19 +75,35 @@ pub struct Os {
   pub distribution: String,
 }
 
-/// Only the Arch family is supported for now. More families
-/// (Debian, Fedora, ...) are added when they get a package-manager backend.
+/// A group of distributions that share a package manager.
 #[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum OsFamily {
+  /// Arch and Arch-based (EndeavourOS, Manjaro, CachyOS, ...): pacman + AUR.
   Arch,
+  /// Fedora (and Fedora-based like Nobara): dnf.
+  Fedora,
+  /// Debian, Ubuntu and their children (Linux Mint, Pop!_OS, ...): apt.
+  Debian,
+  /// openSUSE Tumbleweed and Leap: zypper.
+  Opensuse,
+}
+
+impl OsFamily {
+  /// The key used under `installation:` in catalog entries.
+  pub fn key(self) -> &'static str {
+    match self {
+      OsFamily::Arch => "arch",
+      OsFamily::Fedora => "fedora",
+      OsFamily::Debian => "debian",
+      OsFamily::Opensuse => "opensuse",
+    }
+  }
 }
 
 impl fmt::Display for OsFamily {
   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    match self {
-      OsFamily::Arch => write!(f, "arch"),
-    }
+    write!(f, "{}", self.key())
   }
 }
 

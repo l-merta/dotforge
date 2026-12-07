@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [qbittorrent]
+  fedora:
+    packages: [qbittorrent]
+  debian:
+    packages: [qbittorrent]
+  opensuse:
+    packages: [qbittorrent]

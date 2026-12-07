@@ -9,5 +9,11 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [inter-font]
+  fedora:
+    packages: [rsms-inter-fonts]
+  debian:
+    packages: [fonts-inter]
+  opensuse:
+    packages: [inter-fonts]
 
 capabilities: [theme]

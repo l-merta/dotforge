@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [rtkit]
+  fedora:
+    packages: [rtkit]
+  debian:
+    packages: [rtkit]
+  opensuse:
+    packages: [rtkit]

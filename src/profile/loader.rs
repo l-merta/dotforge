@@ -164,7 +164,10 @@ mod tests {
       } => {
         assert_eq!(field.as_deref(), Some("device.os.family"));
         assert_eq!(line, Some(6));
-        assert_eq!(message, "unknown variant `windows`, expected `arch`");
+        assert_eq!(
+          message,
+          "unknown variant `windows`, expected one of `arch`, `fedora`, `debian`, `opensuse`"
+        );
       }
       other => panic!("expected a parse error, got {other:?}"),
     }

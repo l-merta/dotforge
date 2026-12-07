@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [audacity]
+  fedora:
+    packages: [audacity]
+  debian:
+    packages: [audacity]
+  opensuse:
+    packages: [audacity]

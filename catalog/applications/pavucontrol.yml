@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [pavucontrol]
+  fedora:
+    packages: [pavucontrol]
+  debian:
+    packages: [pavucontrol]
+  opensuse:
+    packages: [pavucontrol]

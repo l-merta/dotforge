@@ -9,3 +9,7 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [retroarch]
+  debian:
+    packages: [retroarch]
+  opensuse:
+    packages: [retroarch]

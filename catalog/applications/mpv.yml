@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [mpv]
+  fedora:
+    packages: [mpv]
+  debian:
+    packages: [mpv]
+  opensuse:
+    packages: [mpv]
 
 configuration:
   directory: ~/.config/mpv

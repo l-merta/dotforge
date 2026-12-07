@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [nwg-displays]
+  fedora:
+    packages: [nwg-displays]
+  debian:
+    packages: [nwg-displays]
+  opensuse:
+    packages: [nwg-displays]

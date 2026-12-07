@@ -8,6 +8,10 @@ platforms: [linux]
 installation:
   arch:
     packages: [helix]
+  fedora:
+    packages: [helix]
+  opensuse:
+    packages: [helix]
 
 configuration:
   directory: ~/.config/helix

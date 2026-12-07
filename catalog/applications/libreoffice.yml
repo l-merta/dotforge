@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [libreoffice-fresh]
+  fedora:
+    packages: [libreoffice]
+  debian:
+    packages: [libreoffice]
+  opensuse:
+    packages: [libreoffice]

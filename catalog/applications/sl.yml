@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [sl]
+  fedora:
+    packages: [sl]
+  debian:
+    packages: [sl]
+  opensuse:
+    packages: [sl]

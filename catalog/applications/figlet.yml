@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [figlet]
+  fedora:
+    packages: [figlet]
+  debian:
+    packages: [figlet]
+  opensuse:
+    packages: [figlet]

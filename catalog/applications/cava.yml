@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [cava]
+  fedora:
+    packages: [cava]
+  debian:
+    packages: [cava]
+  opensuse:
+    packages: [cava]
 
 configuration:
   directory: ~/.config/cava

@@ -9,6 +9,12 @@ protocols: [wayland]
 installation:
   arch:
     packages: [sway]
+  fedora:
+    packages: [sway]
+  debian:
+    packages: [sway]
+  opensuse:
+    packages: [sway]
 
 dependencies: [xdg-desktop-portal-wlr]
 

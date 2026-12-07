@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [gimp]
+  fedora:
+    packages: [gimp]
+  debian:
+    packages: [gimp]
+  opensuse:
+    packages: [gimp]

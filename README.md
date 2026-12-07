@@ -58,7 +58,8 @@ dotforge profile apply desktop
   asking.
 - **Scripting:** `--json` on every command, plus stable exit codes.
 
-DotForge supports **Arch Linux** and Arch-based distributions for now. See
+DotForge supports **Arch** (and Arch-based distributions), **Fedora**,
+**Debian/Ubuntu** (and Linux Mint, Pop!_OS) and **openSUSE**. See
 [supported systems and known limitations](docs/supported-systems.md).
 
 ## Install

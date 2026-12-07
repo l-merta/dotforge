@@ -8,3 +8,7 @@ platforms: [linux]
 installation:
   arch:
     packages: [eza]
+  debian:
+    packages: [eza]
+  opensuse:
+    packages: [eza]

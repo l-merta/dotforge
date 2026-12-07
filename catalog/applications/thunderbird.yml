@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [thunderbird]
+  fedora:
+    packages: [thunderbird]
+  debian:
+    packages: [thunderbird]
+  opensuse:
+    packages: [MozillaThunderbird]

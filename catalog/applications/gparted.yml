@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [gparted]
+  fedora:
+    packages: [gparted]
+  debian:
+    packages: [gparted]
+  opensuse:
+    packages: [gparted]

@@ -8,6 +8,8 @@ platforms: [linux]
 installation:
   arch:
     packages: [ncspot]
+  opensuse:
+    packages: [ncspot]
 
 configuration:
   directory: ~/.config/ncspot

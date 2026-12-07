@@ -9,3 +9,9 @@ protocols: [x11]
 installation:
   arch:
     packages: [xorg-server, xorg-xinit, xorg-xrandr, xorg-xsetroot, xorg-xprop]
+  fedora:
+    packages: [xorg-x11-server-Xorg, xorg-x11-xinit, xrandr, xsetroot, xprop]
+  debian:
+    packages: [xserver-xorg, xinit, x11-xserver-utils, x11-utils]
+  opensuse:
+    packages: [xorg-x11-server, xinit, xrandr, xsetroot, xprop]

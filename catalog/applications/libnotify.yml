@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [libnotify]
+  fedora:
+    packages: [libnotify]
+  debian:
+    packages: [libnotify-bin]
+  opensuse:
+    packages: [libnotify-tools]

@@ -9,5 +9,11 @@ protocols: [x11]
 installation:
   arch:
     packages: [xss-lock]
+  fedora:
+    packages: [xss-lock]
+  debian:
+    packages: [xss-lock]
+  opensuse:
+    packages: [xss-lock]
 
 capabilities: [idle]

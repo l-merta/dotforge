@@ -9,3 +9,7 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [obs-studio]
+  fedora:
+    packages: [obs-studio]
+  debian:
+    packages: [obs-studio]

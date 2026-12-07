@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [vlc]
+  fedora:
+    packages: [vlc]
+  debian:
+    packages: [vlc]
+  opensuse:
+    packages: [vlc]

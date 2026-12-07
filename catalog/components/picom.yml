@@ -9,6 +9,12 @@ protocols: [x11]
 installation:
   arch:
     packages: [picom]
+  fedora:
+    packages: [picom]
+  debian:
+    packages: [picom]
+  opensuse:
+    packages: [picom]
 
 capabilities: [animations]
 

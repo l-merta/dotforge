@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [flatpak]
+  fedora:
+    packages: [flatpak]
+  debian:
+    packages: [flatpak]
+  opensuse:
+    packages: [flatpak]

@@ -9,6 +9,12 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [zathura, zathura-pdf-mupdf]
+  fedora:
+    packages: [zathura, zathura-pdf-mupdf]
+  debian:
+    packages: [zathura]
+  opensuse:
+    packages: [zathura, zathura-plugin-pdf-mupdf]
 
 configuration:
   directory: ~/.config/zathura

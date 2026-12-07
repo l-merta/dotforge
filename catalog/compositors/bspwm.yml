@@ -9,6 +9,12 @@ protocols: [x11]
 installation:
   arch:
     packages: [bspwm]
+  fedora:
+    packages: [bspwm]
+  debian:
+    packages: [bspwm]
+  opensuse:
+    packages: [bspwm]
 
 dependencies: [xorg, sxhkd]
 

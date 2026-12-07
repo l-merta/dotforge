@@ -8,6 +8,12 @@ platforms: [linux]
 installation:
   arch:
     packages: [zsh]
+  fedora:
+    packages: [zsh]
+  debian:
+    packages: [zsh]
+  opensuse:
+    packages: [zsh]
 
 setup:
   - action: set_default_shell

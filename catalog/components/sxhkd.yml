@@ -9,6 +9,12 @@ protocols: [x11]
 installation:
   arch:
     packages: [sxhkd]
+  fedora:
+    packages: [sxhkd]
+  debian:
+    packages: [sxhkd]
+  opensuse:
+    packages: [sxhkd]
 
 capabilities: [keybindings]
 

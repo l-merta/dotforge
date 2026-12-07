@@ -4,7 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::loader::PROFILE_FILE;
-use super::model::{CURRENT_FORMAT_VERSION, DeviceType};
+use super::model::{CURRENT_FORMAT_VERSION, DeviceType, OsFamily};
 use super::naming;
 use crate::error::AppError;
 
@@ -24,6 +24,9 @@ pub struct NewProfile<'a> {
   pub display_name: Option<&'a str>,
   pub description: Option<&'a str>,
   pub device_type: DeviceType,
+  /// The OS family and distribution to write; the machine's own when known.
+  pub family: OsFamily,
+  pub distribution: &'a str,
 }
 
 /// Creates `<profiles_dir>/<name>/` with a `profile.yml` and the standard
@@ -84,8 +87,8 @@ description: {description}
 device:
   type: {device_type}   # desktop, laptop or virtual-machine
   os:
-    family: arch
-    distribution: arch
+    family: {family}
+    distribution: {distribution}
 
 # Remove the '#' in front of the lines you want to use.
 # Every value is a catalog ID: see 'dotforge catalog list'.
@@ -128,6 +131,8 @@ device:
     display_name = yaml_string(display_name),
     description = yaml_string(description),
     device_type = new.device_type,
+    family = new.family,
+    distribution = yaml_string(new.distribution),
   )
 }
 
@@ -148,6 +153,8 @@ mod tests {
       display_name: Some("My: \"fancy\" # desktop"),
       description: None,
       device_type: DeviceType::Laptop,
+      family: OsFamily::Arch,
+      distribution: "arch",
     }
   }
 

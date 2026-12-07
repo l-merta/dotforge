@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [zoxide]
+  fedora:
+    packages: [zoxide]
+  debian:
+    packages: [zoxide]
+  opensuse:
+    packages: [zoxide]

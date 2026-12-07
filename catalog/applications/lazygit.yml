@@ -8,6 +8,8 @@ platforms: [linux]
 installation:
   arch:
     packages: [lazygit]
+  opensuse:
+    packages: [lazygit]
 
 configuration:
   directory: ~/.config/lazygit

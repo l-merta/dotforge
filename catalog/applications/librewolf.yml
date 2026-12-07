@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [librewolf]
+  fedora:
+    packages: [librewolf]
+  debian:
+    packages: [librewolf]
+  opensuse:
+    packages: [librewolf]

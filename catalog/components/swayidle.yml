@@ -9,5 +9,11 @@ protocols: [wayland]
 installation:
   arch:
     packages: [swayidle]
+  fedora:
+    packages: [swayidle]
+  debian:
+    packages: [swayidle]
+  opensuse:
+    packages: [swayidle]
 
 capabilities: [idle]

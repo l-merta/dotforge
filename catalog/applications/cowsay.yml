@@ -8,3 +8,9 @@ platforms: [linux]
 installation:
   arch:
     packages: [cowsay]
+  fedora:
+    packages: [cowsay]
+  debian:
+    packages: [cowsay]
+  opensuse:
+    packages: [cowsay]

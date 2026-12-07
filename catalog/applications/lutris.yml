@@ -9,3 +9,9 @@ protocols: [wayland, x11]
 installation:
   arch:
     packages: [lutris]
+  fedora:
+    packages: [lutris]
+  debian:
+    packages: [lutris]
+  opensuse:
+    packages: [lutris]

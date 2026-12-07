@@ -75,13 +75,20 @@ fn unquote(value: &str) -> String {
 
 /// Which DotForge OS family a distribution belongs to.
 ///
-/// A distribution is in the Arch family when it *is* Arch, or says it is
-/// "like" Arch (EndeavourOS, Manjaro, CachyOS, Garuda, ...).
+/// A distribution is in a family when it *is* that distribution, or says it
+/// is "like" it in `ID_LIKE`: EndeavourOS is like Arch, Linux Mint is like
+/// Ubuntu (and so Debian), Nobara is like Fedora.
 pub fn family_of(release: &OsRelease) -> Option<OsFamily> {
   let is = |id: &str| release.id == id || release.id_like.iter().any(|like| like == id);
 
   if is("arch") {
     Some(OsFamily::Arch)
+  } else if is("fedora") {
+    Some(OsFamily::Fedora)
+  } else if is("debian") || is("ubuntu") {
+    Some(OsFamily::Debian)
+  } else if release.id.starts_with("opensuse") || is("suse") || is("opensuse") {
+    Some(OsFamily::Opensuse)
   } else {
     None
   }
@@ -112,8 +119,8 @@ mod tests {
 
   #[test]
   fn other_distributions_have_no_family_yet() {
-    let release = parse("NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\nVERSION_ID=\"24.04\"\n");
-    assert_eq!(release.version_id.as_deref(), Some("24.04"));
+    let release = parse("NAME=\"Gentoo\"\nID=gentoo\nVERSION_ID=\"2.17\"\n");
+    assert_eq!(release.version_id.as_deref(), Some("2.17"));
     assert_eq!(family_of(&release), None);
   }
 
@@ -122,5 +129,29 @@ mod tests {
     let release = parse("# a comment\n\nID=arch\nnot a pair\n");
     assert_eq!(release.id, "arch");
     assert_eq!(release.name, "arch");
+  }
+
+  #[test]
+  fn other_families() {
+    let family = |text: &str| family_of(&parse(text));
+    assert_eq!(family("ID=fedora\n"), Some(OsFamily::Fedora));
+    assert_eq!(family("ID=debian\n"), Some(OsFamily::Debian));
+    assert_eq!(
+      family("ID=ubuntu\nID_LIKE=debian\n"),
+      Some(OsFamily::Debian)
+    );
+    assert_eq!(
+      family("ID=linuxmint\nID_LIKE=\"ubuntu debian\"\n"),
+      Some(OsFamily::Debian)
+    );
+    assert_eq!(
+      family("ID=pop\nID_LIKE=\"ubuntu debian\"\n"),
+      Some(OsFamily::Debian)
+    );
+    assert_eq!(
+      family("ID=\"opensuse-tumbleweed\"\nID_LIKE=\"opensuse suse\"\n"),
+      Some(OsFamily::Opensuse)
+    );
+    assert_eq!(family("ID=gentoo\n"), None);
   }
 }
