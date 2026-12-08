@@ -22,6 +22,11 @@ mkdir -p "$cache"
 primary="${PRIMARY:-#a9c8ff}"; tertiary="${TERTIARY:-#d6e4ff}"
 
 wall="$(cat "$cache/current-wallpaper" 2>/dev/null)"
+# A night copy made by rice-nightwall lives in ~/.cache/rice/night; the
+# icon belongs to the wallpaper it was made from.
+case "$wall" in
+  "$cache/night/"*) src="$(cat "${wall%.*}.src" 2>/dev/null)"; [ -f "$src" ] && wall="$src" ;;
+esac
 [ -f "$wall" ] || { rm -f "$out"; exit 0; }
 base="$(basename "${wall%.*}")"
 mask=""
