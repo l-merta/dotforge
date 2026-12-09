@@ -49,7 +49,7 @@ are here for personal use.
 | Lock screen | Noctalia | Always the mountains: small status icons (network, Bluetooth, volume) at the very top, a big clock with your round avatar and one password box under it, the song that's playing at the bottom, and the weather in the bottom-left corner, on every monitor (set up by `rice-lockscreen-setup`). The song card has prev / play / next; tap the cover for a big cover, tap the speech bubble for synced lyrics (from lrclib.net, works with any player). The song card hides when nothing plays |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
-| Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a song plays to see its synced lyrics |
+| Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a Spotify song plays to see its synced lyrics (from lrclib.net, no login or cookie needed). If a song shows nothing, lrclib has no lyrics for it |
 | Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
 | Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |

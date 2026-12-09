@@ -1,0 +1,14 @@
+# sptlrx: synced lyrics in the terminal. Lyrics come from lrclib.net
+# (free, no account or cookie needed).
+#
+# Read the song from Spotify over MPRIS (the same thing playerctl uses).
+# The default player "spotify" talks to the Spotify Web API instead and
+# needs `sptlrx login` with your own developer app, so we skip it.
+player: mpris
+mpris:
+  # Only follow Spotify. Without this sptlrx follows whichever player
+  # comes first in `playerctl -l` (often Brave/Chromium), and the screen
+  # stays blank.
+  players: [spotify]
+# Show problems on screen instead of a silent blank screen.
+ignoreErrors: false
