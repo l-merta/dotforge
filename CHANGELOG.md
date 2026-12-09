@@ -5,6 +5,12 @@ All notable changes to DotForge are listed here. Versions follow
 minor version (0.**2**.0) may change how things work, and a patch version
 (0.1.**1**) only fixes bugs.
 
+## [Unreleased]
+
+### Catalog
+- New entry `syncthing` (folder sync between your computers), started as
+  a user service when you log in.
+
 ## [0.1.0] - 2026-12-09
 
 The first release. It runs on **Arch Linux** (and Arch-based
