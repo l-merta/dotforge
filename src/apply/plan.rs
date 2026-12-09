@@ -310,7 +310,7 @@ fn enable_repositories_command(repositories: &[String]) -> CommandSpec {
   for repo in repositories {
     script.push_str(&format!(
       "if grep -q '^#\\[{repo}\\]' /etc/pacman.conf; then\n  \
-       sed -i '/^#\\[{repo}\\]/,/^#Include/ s/^#//' /etc/pacman.conf\n\
+       sed -i '/^#\\[{repo}\\]$/{{s/^#//;n;s/^#Include/Include/}}' /etc/pacman.conf\n\
        elif ! grep -q '^\\[{repo}\\]' /etc/pacman.conf; then\n  \
        printf '\\n[{repo}]\\nInclude = /etc/pacman.d/mirrorlist\\n' >> /etc/pacman.conf\n\
        fi\n"
@@ -425,6 +425,26 @@ mod network_tests {
     assert!(
       commented.contains("\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n"),
       "{commented}"
+    );
+    // Only the [multilib] line and the Include right after it: the
+    // commented example repository below must stay commented, also when
+    // the Include was already uncommented.
+    let example = "\n# An example of a custom package repository.  See the pacman manual page for\n# tips on creating your own repositories.\n#[custom]\n#SigLevel = Optional TrustAll\n#Server = file:///home/custompkgs\n";
+    let default_tail = run(&format!(
+      "#[multilib-testing]\n#Include = /etc/pacman.d/mirrorlist\n\n#[multilib]\n#Include = /etc/pacman.d/mirrorlist\n{example}"
+    ));
+    assert_eq!(
+      default_tail,
+      format!(
+        "#[multilib-testing]\n#Include = /etc/pacman.d/mirrorlist\n\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n{example}"
+      )
+    );
+    let half_on = run(&format!(
+      "#[multilib]\nInclude = /etc/pacman.d/mirrorlist\n{example}"
+    ));
+    assert_eq!(
+      half_on,
+      format!("[multilib]\nInclude = /etc/pacman.d/mirrorlist\n{example}")
     );
     let missing = run("[extra]\nInclude = /etc/pacman.d/mirrorlist\n");
     assert!(
