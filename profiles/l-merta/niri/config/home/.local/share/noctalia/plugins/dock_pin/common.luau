@@ -188,7 +188,8 @@ function M.toggle(id)
     app_name = "Dock",
     summary = app.name,
     body = was and "Removed from the dock" or "Pinned to the dock",
-    icon = app.icon ~= "" and app.icon or "pin",
+    -- (notifications take a glyph or a file path, not a theme icon name)
+    icon = was and "pinned-off" or "pin",
   })
   noctalia.runAsync({ "sh", "-c",
     'out=$(noctalia msg config-set dock.pinned "$1" 2>&1); case "$out" in error*) noctalia msg notification-show "Pin to dock" "Couldn\'t change the dock: $out" ;; *) noctalia msg notification-show "$2" ;; esac',

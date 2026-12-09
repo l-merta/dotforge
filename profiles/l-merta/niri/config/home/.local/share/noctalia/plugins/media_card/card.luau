@@ -470,7 +470,8 @@ local function render(player)
   local function lyricsLook(shift, words)
     return ui.row({ gap = 40, align = "start" }, {
       moving(bigColumn(player, artists, playing, position, length), 1, 1, shift, 0),
-      moving(lyricsColumn(position), words, 1, shift + 24 * (1 - words), 0),
+      -- (but never past the widget's edge, 50 px out, where they'd be cut off)
+      moving(lyricsColumn(position), words, 1, math.min(shift + 24 * (1 - words), 50), 0),
     })
   end
 
@@ -493,7 +494,8 @@ local function render(player)
     -- Same cover on both sides: slide it, and fade the words in or out.
     local e = easeInOut(t)
     if toLook == "lyrics" then
-      content = lyricsLook(LYRICS_SHIFT * (1 - e), easeOut((t - 0.35) / 0.65))
+      -- the words wait until the cover is nearly there, so they never touch it
+      content = lyricsLook(LYRICS_SHIFT * (1 - e), easeOut((t - 0.6) / 0.4))
     else
       content = lyricsLook(LYRICS_SHIFT * e, 1 - easeOut(t / 0.5))
     end
