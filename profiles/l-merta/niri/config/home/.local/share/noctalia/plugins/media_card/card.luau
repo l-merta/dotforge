@@ -466,10 +466,11 @@ local function render(player)
 
   -- The cover next to the lyrics; `shift` slides the cover right (towards
   -- where it sits on its own), `words` fades the lyrics in (0..1).
+  -- The words ride along with the cover, so they never slide over it.
   local function lyricsLook(shift, words)
     return ui.row({ gap = 40, align = "start" }, {
       moving(bigColumn(player, artists, playing, position, length), 1, 1, shift, 0),
-      moving(lyricsColumn(position), words, 1, 36 * (1 - words), 0),
+      moving(lyricsColumn(position), words, 1, shift + 24 * (1 - words), 0),
     })
   end
 
@@ -492,18 +493,19 @@ local function render(player)
     -- Same cover on both sides: slide it, and fade the words in or out.
     local e = easeInOut(t)
     if toLook == "lyrics" then
-      content = lyricsLook(LYRICS_SHIFT * (1 - e), easeOut((t - 0.25) / 0.75))
+      content = lyricsLook(LYRICS_SHIFT * (1 - e), easeOut((t - 0.35) / 0.65))
     else
-      content = lyricsLook(LYRICS_SHIFT * e, 1 - easeOut(t / 0.6))
+      content = lyricsLook(LYRICS_SHIFT * e, 1 - easeOut(t / 0.5))
     end
   elseif t < OUT_PART and fromLook ~= "none" then
     -- The old look sinks and fades away...
     local e = easeInOut(t / OUT_PART)
-    content = moving(look(fromLook), 1 - e, 1 - 0.05 * e, 0, 10 * e)
+    -- (stops at 0.12, and the new look starts there, so no frame is empty)
+    content = moving(look(fromLook), 1 - 0.88 * e, 1 - 0.05 * e, 0, 10 * e)
   else
     -- ...then the new one rises and fades in.
     local e = easeOut((t - OUT_PART) / (1 - OUT_PART))
-    content = moving(look(toLook), e, 0.95 + 0.05 * e, 0, 14 * (1 - e))
+    content = moving(look(toLook), 0.12 + 0.88 * e, 0.95 + 0.05 * e, 0, 14 * (1 - e))
   end
 
   children[#children + 1] = content

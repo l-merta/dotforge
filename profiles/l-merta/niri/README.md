@@ -54,12 +54,12 @@ are here for personal use.
 | Wallpapers and themes | Noctalia's picker (Super+W) | Each wallpaper recolors the bar, panels, window borders, terminal, prompt, Spotify, GTK and Qt apps |
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it, and `scripts/keyboard-layout.sh`, which makes the login screen use the Czech keyboard too |
-| Lock screen | Noctalia | Always the mountains: small status icons (network, Bluetooth, volume) at the very top, a big clock with your round avatar and one password box under it, the song that's playing at the bottom, and the weather in the bottom-left corner, on every monitor (set up by `rice-lockscreen-setup`). The song card has prev / play / next; tap the cover for a big cover, tap the speech bubble for synced lyrics (from lrclib.net, works with any player). The song card hides when nothing plays |
+| Lock screen | Noctalia | Always the mountains: small status icons (network, Bluetooth, volume) at the very top, a big clock with your round avatar and one password box under it, the song that's playing at the bottom, and the weather in the bottom-left corner, on every monitor (set up by `rice-lockscreen-setup`). The song card has prev / play / next; tap the cover for a big cover, tap the speech bubble for synced lyrics (from lrclib.net, works with any player); it fades and slides between these looks. The song card hides when nothing plays |
 | Password window for admin tasks | Noctalia | When an app needs admin rights (for example Mission Center's "Run Additional Setup"), Noctalia shows a password box in the middle of the screen in your theme colors. Noctalia is the polkit "authentication agent" here, so don't install another one (polkit-gnome, hyprpolkitagent) next to it |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a Spotify song plays to see its synced lyrics (from lrclib.net, no login or cookie needed). If a song shows nothing, lrclib has no lyrics for it |
-| Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus (with a Computer page showing how full each drive is), Vim, Claude Code | All on Wayland; see-through with blur |
 | Game saves | Hoard | Backs up your game saves and syncs them between computers. It has no Arch package, so `apply` asks to run `scripts/hoard.sh`, which uses Hoard's own installer (into `~/.local/bin`) and turns on its background sync. Sign in once in the Hoard app or with `hoard login` |
 | Folder sync | Syncthing | Syncs folders (like your Obsidian vault) with your other computers, no cloud. Runs in the background from login; set it up at http://127.0.0.1:8384 |
 | Task manager | Mission Center | Super+Escape, like on KDE |
@@ -177,6 +177,38 @@ Windows you're not using fade back a little, but the main window on every
 screen stays readable while you type on the first. Only the windows behind
 it fade. (`rice-fade` does this; change `opacity=` at its top to fade more
 or less, `1.0` turns fading off.)
+
+## Pinning apps to the dock
+
+Search for an app in the launcher (Super+Space): right under the app there
+is a row "Pin <app> to dock" (or "Unpin ... from dock" when it's already
+there). Arrow down, Enter, and the dock changes at once. Type `/dock` to
+see every app with whether it's pinned. Right-clicking an icon on the dock
+also pins or unpins it. (Noctalia's own right-click menu in the launcher
+only pins inside the launcher; the `dock_pin` plugin in
+`config/home/.local/share/noctalia/plugins/` adds the dock part.)
+
+## Drives in Files
+
+Files (Nautilus) gets a **Computer** page at the top of its sidebar, from
+the "My Computer" extension: every drive and partition with a bar showing
+how full it is and how much is free. Your root and home partitions show up
+there by themselves.
+
+A partition that's mounted from `/etc/fstab` (like a shared NTFS one) only
+gets its own sidebar entry when its fstab line has `x-gvfs-show` in its
+options; `x-gvfs-name=Shared` sets the name shown. Mount an NTFS partition
+with the kernel's `ntfs3` driver rather than `ntfs-3g`: with `ntfs-3g` the
+Computer page files it under "Network". For example (keep your own UUID,
+see `lsblk -f`; `nofail` lets the PC start even if Windows left the disk
+locked):
+
+```
+UUID=XXXXXXXXXXXXXXXX  /shared  ntfs3  defaults,uid=1000,gid=1000,windows_names,nofail,x-gvfs-show,x-gvfs-name=Shared  0 0
+```
+
+Turn off Windows' Fast Startup on a dual boot PC, or Windows keeps the
+disk locked and Linux can only read it.
 
 ## Spotify theme (once)
 

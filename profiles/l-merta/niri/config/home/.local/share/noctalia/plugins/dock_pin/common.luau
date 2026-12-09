@@ -181,14 +181,18 @@ function M.toggle(id)
   if not was then
     new[#new + 1] = app.id
   end
-  -- The same place the dock's own right-click "Pin" saves to.
-  noctalia.runAsync({ "noctalia", "msg", "config-set", "dock.pinned", tomlList(new) }, function(result)
-    if result.exitCode == 0 and not string.find(result.stdout or "", "^error") then
-      noctalia.notify(app.name, was and "Removed from the dock" or "Pinned to the dock")
-    else
-      noctalia.notifyError("Pin to dock", "Couldn't change the dock: " .. (result.stdout or "") .. (result.stderr or ""))
-    end
-  end)
+  -- The same place the dock's own right-click "Pin" saves to. Saving it
+  -- reloads this plugin (it reads dock.pinned), so a callback here would
+  -- never run: the confirmation goes in the same shell command instead.
+  local note = noctalia.json.encode({
+    app_name = "Dock",
+    summary = app.name,
+    body = was and "Removed from the dock" or "Pinned to the dock",
+    icon = app.icon ~= "" and app.icon or "pin",
+  })
+  noctalia.runAsync({ "sh", "-c",
+    'out=$(noctalia msg config-set dock.pinned "$1" 2>&1); case "$out" in error*) noctalia msg notification-show "Pin to dock" "Couldn\'t change the dock: $out" ;; *) noctalia msg notification-show "$2" ;; esac',
+    "sh", tomlList(new), note })
 end
 
 return M
