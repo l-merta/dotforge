@@ -280,12 +280,36 @@ noctalia.compositor.subscribe({ events = { "windows" } }, function(event, data)
     for _, w in ipairs(data.windows or {}) do
       windows[w.id] = true
     end
-  elseif event == "WindowOpenedOrChanged" and windows ~= nil and data.window ~= nil then
+  elseif event == "WindowOpenedOrChanged" and data.window ~= nil then
     local w = data.window
+    windows = windows or {}
     if not windows[w.id] then
       windows[w.id] = true
+      -- X11 apps (Spotify, Steam) come through xwayland-satellite, so their
+      -- window's pid is the satellite's, not the app's: match by name too.
       local ok, token = pcall(ownerOf, w.pid)
-      if not ok or token == nil then
+      if not ok then
+        token = nil
+      end
+      if token == nil then
+        local id = string.lower((w.app_id or "") .. " " .. (w.title or ""))
+        for t, info in pairs(pending) do
+          local name = string.lower(info.name or "")
+          if name ~= "" and string.find(id, name, 1, true) then
+            token = t
+            break
+          end
+          for _, cmd in pairs(info.cmds) do
+            if #cmd > 2 and string.find(id, cmd, 1, true) then
+              token = t
+              break
+            end
+          end
+        end
+      end
+      noctalia.log("launch_spinner: window " .. tostring(w.app_id) .. " pid " .. tostring(w.pid)
+        .. " -> " .. tostring(token))
+      if token == nil then
         -- Can't tell whose window it is (sandboxed apps, odd launchers):
         -- a new window right after a launch is almost surely that app.
         local oldest = nil
