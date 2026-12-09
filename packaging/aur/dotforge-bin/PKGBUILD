@@ -3,7 +3,7 @@
 # Updating for a new release: see docs/releasing.md in the DotForge repo.
 
 pkgname=dotforge-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Linux desktop setup and rice manager: describe your setup in a profile and apply it"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('paru: install AUR packages from profiles'
 provides=('dotforge')
 conflicts=('dotforge')
 source=("$url/releases/download/v$pkgver/dotforge-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('d0742b8e9d5610109d6d2ec412fbea582e5681beacb44e0c09a9cbd5406bd40a')
+sha256sums=('SKIP') # replaced with the real checksum after the release is built
 
 package() {
   cd "dotforge-$pkgver-x86_64-linux"
