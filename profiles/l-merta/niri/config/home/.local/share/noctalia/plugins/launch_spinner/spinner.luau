@@ -5,9 +5,10 @@
 -- gives the app a one-time ticket (an XDG activation token). watcher.sh
 -- spots new processes that carry one. The spinner stays until a window
 -- opens whose process has that ticket (or descends from the app), until
--- every process with the ticket has quit, or for 20 seconds at most.
+-- every process with the ticket has quit, or for 45 seconds at most.
 
-local MAX_MS = 20000
+local MAX_MS = 45000 -- give up after this (Spotify's first start downloads it)
+local SHOW_AFTER_MS = 350 -- an app that's already open just hands over and quits: don't blink
 local SPIN_MS = 33 -- redraw rate while spinning (about 30 times a second)
 local IDLE_MS = 60000
 local WHITE = "#ffffff"
@@ -17,6 +18,51 @@ local done = {} -- tokens already finished: their later child processes are igno
 local doneCount = 0
 local ownToken = noctalia.getenv("XDG_ACTIVATION_TOKEN") or ""
 local windows = nil -- window ids niri already had (nil until the first snapshot)
+
+-- Programs that only start the real app: look past them to what they run.
+local WRAPPERS = { sh = true, bash = true, dash = true, zsh = true, env = true, exec = true,
+  nohup = true, setsid = true, ["gtk-launch"] = true, ["uwsm-app"] = true, ["app2unit"] = true }
+
+local function wrapper(word)
+  return WRAPPERS[word] or string.find(word, "^python") ~= nil or string.find(word, "^electron") ~= nil
+    or string.find(word, "^node") ~= nil or word == "java"
+end
+
+-- "/usr/lib/obsidian/app.asar" -> "obsidian", "/opt/x/steam.sh" -> "steam"
+local function commandName(word)
+  word = string.gsub(word, "^[\"']+", "")
+  word = string.gsub(word, "[\"']+$", "")
+  local dir, base = string.match(word, "^(.-)/?([^/]*)$")
+  if base == "app.asar" or base == "resources" or base == "" then
+    base = string.match(dir or "", "([^/]+)$") or base
+  end
+  base = string.gsub(base, "%.sh$", "")
+  base = string.gsub(base, "%.AppImage$", "")
+  return string.lower(base)
+end
+
+-- The real program in a command line (a list of words): skips shells,
+-- env, VAR=value, options, and looks inside `sh -c "..."`.
+local function realCommand(words, depth)
+  depth = depth or 0
+  local i = 1
+  while i <= #words do
+    local w = words[i]
+    local name = commandName(w)
+    if w == "-c" and words[i + 1] ~= nil and depth < 3 then
+      local inner = {}
+      for word in string.gmatch(words[i + 1], "%S+") do
+        inner[#inner + 1] = word
+      end
+      return realCommand(inner, depth + 1)
+    elseif string.sub(w, 1, 1) == "-" or string.find(w, "^[%a_][%w_]*=") or name == "" or wrapper(name) then
+      i = i + 1
+    else
+      return name
+    end
+  end
+  return nil
+end
 
 -- App names: the .desktop entries, looked up by the command they run.
 local names = {} -- lowercase command or id -> display name
@@ -45,12 +91,24 @@ noctalia.runAsync({ "sh", "-c", LIST_APPS }, function(result)
   for line in string.gmatch((result.stdout or "") .. "\n", "([^\n]*)\n") do
     local id, name, exec = string.match(line, "^([^\t]*)\t([^\t]*)\t(.*)$")
     if id ~= nil then
-      -- first word of Exec that isn't env or a VAR=value
-      for word in string.gmatch(exec, "%S+") do
-        if word ~= "env" and not string.find(word, "=") then
-          remember(string.match(word, "([^/]+)$"), name)
-          break
+      -- the program Exec really runs (past sh -c, env, ...)
+      local words = {}
+      local rest = exec
+      -- keep a quoted sh -c argument together
+      local before, quoted = string.match(exec, "^(.-%-c)%s+'(.*)'")
+      if before ~= nil then
+        for word in string.gmatch(before, "%S+") do
+          words[#words + 1] = word
         end
+        words[#words + 1] = quoted
+      else
+        for word in string.gmatch(rest, "%S+") do
+          words[#words + 1] = word
+        end
+      end
+      local cmd = realCommand(words)
+      if cmd ~= nil then
+        remember(cmd, name)
       end
       remember(id, name)
       remember(string.match(id, "([^%.]+)$"), name) -- org.gnome.Nautilus -> nautilus
@@ -59,11 +117,31 @@ noctalia.runAsync({ "sh", "-c", LIST_APPS }, function(result)
 end)
 
 local function prettyName(cmd)
-  local n = names[string.lower(cmd)]
+  local n = names[cmd]
   if n ~= nil then
     return n
   end
   return (string.gsub(cmd, "^%l", string.upper))
+end
+
+-- The app's name: the earliest process of this launch whose program is a
+-- known app (so a helper like tar or zenity that starts later doesn't
+-- rename it), otherwise the earliest process's program.
+local function pickName(p)
+  local bestKnown, bestAny = nil, nil
+  for pid, cmd in pairs(p.cmds) do
+    if names[cmd] ~= nil and (bestKnown == nil or pid < bestKnown) then
+      bestKnown = pid
+    end
+    if bestAny == nil or pid < bestAny then
+      bestAny = pid
+    end
+  end
+  local pid = bestKnown or bestAny
+  if pid == nil then
+    return nil
+  end
+  return prettyName(p.cmds[pid])
 end
 
 local function finish(token)
@@ -86,24 +164,26 @@ end
 
 -- A new process with a ticket.
 local function onLine(line)
-  local token, pid, cmd = string.match(line, "^([^\t]+)\t(%d+)\t(.*)$")
+  local token, pid, _ppid, argv = string.match(line, "^([^\t]+)\t(%d+)\t(%d*)\t(.*)$")
   if token == nil or token == ownToken or done[token] then
     return
   end
   pid = tonumber(pid)
   local p = pending[token]
   if p == nil then
-    p = { pids = {}, first = pid, started = noctalia.nowMs(), name = nil }
+    p = { pids = {}, cmds = {}, started = noctalia.nowMs() }
     pending[token] = p
   end
   p.pids[pid] = true
-  -- Name it after the earliest process that has a known app name.
-  local known = names[string.lower(cmd)]
-  if p.name == nil or (known ~= nil and (pid <= p.first or p.guessed)) then
-    p.name = prettyName(cmd)
-    p.guessed = known == nil
-    p.first = math.min(p.first, pid)
+  local words = {}
+  for word in string.gmatch(argv, "([^\31]+)") do
+    words[#words + 1] = word
   end
+  local cmd = realCommand(words)
+  if cmd ~= nil then
+    p.cmds[pid] = cmd
+  end
+  p.name = pickName(p)
   update()
 end
 
@@ -170,7 +250,11 @@ end)
 local function render()
   local newest = nil
   local count = 0
+  local now = noctalia.nowMs()
   for _, info in pairs(pending) do
+    if now - info.started < SHOW_AFTER_MS then
+      continue
+    end
     count = count + 1
     if newest == nil or info.started > newest.started then
       newest = info
