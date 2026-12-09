@@ -60,6 +60,8 @@ are here for personal use.
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
 | Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a Spotify song plays to see its synced lyrics (from lrclib.net, no login or cookie needed). If a song shows nothing, lrclib has no lyrics for it |
 | Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Game saves | Hoard | Backs up your game saves and syncs them between computers. It has no Arch package, so `apply` asks to run `scripts/hoard.sh`, which uses Hoard's own installer (into `~/.local/bin`) and turns on its background sync. Sign in once in the Hoard app or with `hoard login` |
+| Folder sync | Syncthing | Syncs folders (like your Obsidian vault) with your other computers, no cloud. Runs in the background from login; set it up at http://127.0.0.1:8384 |
 | Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 

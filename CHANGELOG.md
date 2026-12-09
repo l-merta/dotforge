@@ -11,6 +11,8 @@ minor version (0.**2**.0) may change how things work, and a patch version
 
 - Screenshots of the four showcase desktops in the README, in
   `docs/showcases.md` and in each showcase's README.
+- Catalog: new entry `syncthing` (folder sync between your computers),
+  started as a user service when you log in.
 
 ### Fixed
 
