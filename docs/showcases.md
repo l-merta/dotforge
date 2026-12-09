@@ -59,7 +59,7 @@ All taken in a test VM, nothing edited. Click a profile name to see its README.
   <tr>
     <td width="33%"><img src="screenshots/grove-terminals.jpg" alt="Grove with tiled terminals"></td>
     <td width="33%"><img src="screenshots/grove-launcher.jpg" alt="Grove app launcher (rofi)"></td>
-    <td width="33%"><img src="screenshots/grove-lock.jpg" alt="Grove lock screen"></td>
+    <td width="33%"><img src="screenshots/grove-login.jpg" alt="Grove login screen (SDDM)"></td>
   </tr>
 </table>
 

@@ -9,7 +9,7 @@ The colors are "Everforest": soft, muted greens on a dark grey-green.
   <tr>
     <td width="33%"><img src="../../../docs/screenshots/grove-terminals.jpg" alt="Grove with tiled terminals"></td>
     <td width="33%"><img src="../../../docs/screenshots/grove-launcher.jpg" alt="Grove app launcher (rofi)"></td>
-    <td width="33%"><img src="../../../docs/screenshots/grove-lock.jpg" alt="Grove lock screen"></td>
+    <td width="33%"><img src="../../../docs/screenshots/grove-login.jpg" alt="Grove login screen (SDDM)"></td>
   </tr>
 </table>
 
