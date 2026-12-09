@@ -5,7 +5,7 @@ All notable changes to DotForge are listed here. Versions follow
 minor version (0.**2**.0) may change how things work, and a patch version
 (0.1.**1**) only fixes bugs.
 
-## [0.2.0] - unreleased
+## [0.2.0] - 2026-12-09
 
 ### Added
 
@@ -13,6 +13,17 @@ minor version (0.**2**.0) may change how things work, and a patch version
   `docs/showcases.md` and in each showcase's README.
 - Catalog: new entry `syncthing` (folder sync between your computers),
   started as a user service when you log in.
+
+### Example niri profile (`profiles/l-merta/niri`)
+
+- Syncthing, and an opt-in script that installs Hoard (game save backup
+  and sync).
+- Apps that ask for an admin password (like Mission Center's setup) now
+  get Noctalia's password window instead of failing.
+- Synced lyrics in the terminal (`sptlrx`) follow Spotify and work out
+  of the box.
+- With several monitors, the active window on each other monitor stays
+  fully visible; only the rest fade.
 
 ### Fixed
 
