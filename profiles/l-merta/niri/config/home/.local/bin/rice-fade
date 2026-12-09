@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Fading of windows you're not using, done per monitor.
+#
+# niri's own "not active" rule fades every window on a monitor you're not
+# typing on, so the window you're reading on your second screen goes faint
+# too. This keeps the main window on every *other* monitor fully visible:
+# only the windows in the background fade.
+#
+#   rice-fade --watch    started at login: follows focus and monitors
+#   rice-fade --once     write the rule once and quit
+#
+# It works by writing ~/.config/niri/fade.kdl, which config.kdl includes;
+# niri reloads its config by itself when the file changes.
+set -u
+file="$HOME/.config/niri/fade.kdl"
+
+# How see-through faded windows get (1.0 = not faded at all).
+opacity=0.92
+# Apps that never fade (games and video).
+never='^(steam|lutris|mpv|imv|steam_app_[0-9]+|gamescope)$'
+
+write_rule() {
+  local workspaces windows excludes new
+  workspaces=$(niri msg --json workspaces 2>/dev/null) || workspaces='[]'
+  windows=$(niri msg --json windows 2>/dev/null) || windows='[]'
+  # For every monitor except the one you're on: the window it shows as its
+  # main (active) window. Each one becomes an "exclude" line, matched by
+  # app and exact title, with the text escaped so niri reads it literally.
+  excludes=$(jq -rn --argjson ws "$workspaces" --argjson wins "$windows" '
+    def lit: gsub("(?<c>[.^$|?*+()\\[\\]{}\\\\])"; "\\\(.c)")
+           | gsub("\""; "\\x22") | gsub("#"; "\\x23");
+    ([$ws[] | select(.is_focused) | .output] | first) as $here
+    | [$ws[] | select(.is_active and .output != $here and .active_window_id != null)
+             | .active_window_id] as $ids
+    | $wins[] | select(.id as $i | $ids | index($i))
+    | "    exclude app-id=r#\"^\(.app_id // "" | lit)$\"# title=r#\"^\(.title // "" | lit)$\"#"
+  ' 2>/dev/null)
+  new="// Written by rice-fade. Do not edit; change the settings in rice-fade.
+window-rule {
+    match is-active=false
+    exclude app-id=r#\"$never\"#
+${excludes:+$excludes
+}    opacity $opacity
+}"
+  [ "$(cat "$file" 2>/dev/null)" = "$new" ] && return 0
+  printf '%s\n' "$new" > "$file.new" && mv "$file.new" "$file"
+}
+
+case "${1:-}" in
+  --once) write_rule ;;
+  --watch)
+    mkdir -p "$(dirname "$file")"
+    while true; do
+      write_rule
+      # Every focus, workspace or window change sends a line; a burst of
+      # lines (e.g. switching monitors) is handled once.
+      niri msg --json event-stream 2>/dev/null | while read -r _; do
+        while read -r -t 0.05 _; do :; done
+        write_rule
+      done
+      sleep 2   # niri restarted or isn't up yet
+    done ;;
+  *) sed -n '2,13p' "$0" ;;
+esac
