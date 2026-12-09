@@ -4,8 +4,8 @@
 # lrclib.net (any player, not only Spotify).
 id = "rice/media_card"
 name = "Media card"
-version = "2.0.0"
-plugin_api = 51
+version = "2.1.0"
+plugin_api = 52
 author = "rice"
 license = "MIT"
 dependencies = ["playerctl"]

@@ -18,7 +18,7 @@ applications:
   social: [vesktop]
   gaming: [steam, lutris]
   media: [spotify, spicetify, sptlrx, playerctl, mpv, mpv-mpris, imv]
-  productivity: [brave, nautilus, obsidian]
+  productivity: [brave, nautilus, nautilus-my-computer, obsidian]
   utilities: [syncthing, mission-center, wtype, vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick, jq]
   system: [pipewire, rtkit, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
 
