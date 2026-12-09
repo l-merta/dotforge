@@ -5,9 +5,11 @@
 -- gives the app a one-time ticket (an XDG activation token). watcher.sh
 -- spots new processes that carry one. The spinner stays until a window
 -- opens whose process has that ticket (or descends from the app), until
--- every process with the ticket has quit, or for 45 seconds at most.
+-- every process with the ticket has quit, or for 20 seconds at most. If a
+-- window can't be matched to its app, the next new window ends the oldest
+-- launch.
 
-local MAX_MS = 45000 -- give up after this (Spotify's first start downloads it)
+local MAX_MS = 20000 -- give up after this, whatever happens
 local SHOW_AFTER_MS = 350 -- an app that's already open just hands over and quits: don't blink
 local SPIN_MS = 33 -- redraw rate while spinning (about 30 times a second)
 local IDLE_MS = 60000
@@ -170,19 +172,52 @@ local function anyPending()
   return next(pending) ~= nil
 end
 
+-- Processes whose parent has the same ticket: either the inside of a launch
+-- that's being tracked, or just a command run later inside an app that was
+-- started long ago (every command in a terminal from the dock has its
+-- ticket). Kept for a moment in case their launch shows up right after.
+local children = {} -- token -> { at, lines = { {pid, words} } }
+
+local function addProcess(p, pid, words)
+  p.pids[pid] = true
+  local cmd = realCommand(words)
+  if cmd ~= nil then
+    p.cmds[pid] = cmd
+  end
+end
+
 -- A new process with a ticket.
 local function onLine(line)
-  local token, pid, _ppid, argv = string.match(line, "^([^\t]+)\t(%d+)\t(%d*)\t(.*)$")
+  local token, pid, _ppid, same, argv = string.match(line, "^([^\t]+)\t(%d+)\t(%d*)\t([01])\t(.*)$")
   if token == nil or token == ownToken or done[token] then
     return
   end
   pid = tonumber(pid)
+  local words = {}
+  for word in string.gmatch(argv, "([^\31]+)") do
+    words[#words + 1] = word
+  end
   local p = pending[token]
   if p == nil then
+    if same == "1" then
+      -- Only a process started straight by the dock, launcher or niri
+      -- (its parent has no such ticket) starts a launch.
+      local c = children[token] or { at = noctalia.nowMs(), lines = {} }
+      c.lines[#c.lines + 1] = { pid, words }
+      children[token] = c
+      return
+    end
     p = { pids = {}, cmds = {}, started = noctalia.nowMs() }
     pending[token] = p
+    local c = children[token]
+    if c ~= nil then
+      for _, l in ipairs(c.lines) do
+        addProcess(p, l[1], l[2])
+      end
+      children[token] = nil
+    end
   end
-  p.pids[pid] = true
+  addProcess(p, pid, words)
   local words = {}
   for word in string.gmatch(argv, "([^\31]+)") do
     words[#words + 1] = word
@@ -195,7 +230,13 @@ local function onLine(line)
   update()
 end
 
-noctalia.runStream("exec bash " .. noctalia.expandPath("~/.local/share/noctalia/plugins/launch_spinner/watcher.sh"), onLine)
+noctalia.runStream("exec bash " .. noctalia.expandPath("~/.local/share/noctalia/plugins/launch_spinner/watcher.sh"),
+  function(line)
+    local ok, err = pcall(onLine, line)
+    if not ok then
+      noctalia.log("launch_spinner: " .. tostring(err))
+    end
+  end)
 
 -- /proc/<pid>/stat -> parent pid
 local function parentOf(pid)
@@ -243,7 +284,18 @@ noctalia.compositor.subscribe({ events = { "windows" } }, function(event, data)
     local w = data.window
     if not windows[w.id] then
       windows[w.id] = true
-      local token = ownerOf(w.pid)
+      local ok, token = pcall(ownerOf, w.pid)
+      if not ok or token == nil then
+        -- Can't tell whose window it is (sandboxed apps, odd launchers):
+        -- a new window right after a launch is almost surely that app.
+        local oldest = nil
+        for t, info in pairs(pending) do
+          if oldest == nil or info.started < pending[oldest].started then
+            oldest = t
+          end
+        end
+        token = oldest
+      end
       if token ~= nil then
         finish(token)
       end
@@ -285,8 +337,14 @@ local function render()
   }))
 end
 
-function update()
+local function step()
   local now = noctalia.nowMs()
+  for token, c in pairs(children) do
+    if now - c.at > 2000 then
+      children[token] = nil
+      done[token] = true -- an old app's ticket: ignore it from now on
+    end
+  end
   for token, info in pairs(pending) do
     local alive = false
     for pid in pairs(info.pids) do
@@ -303,6 +361,16 @@ function update()
       done[token] = true
     end
   end
-  noctalia.setUpdateInterval(anyPending() and SPIN_MS or IDLE_MS)
+  noctalia.setUpdateInterval((anyPending() or next(children) ~= nil) and SPIN_MS or IDLE_MS)
   render()
+end
+
+function update()
+  local ok, err = pcall(step)
+  if not ok then
+    -- Never leave a frozen "Opening …" behind.
+    pending = {}
+    barWidget.setVisible(false)
+    noctalia.log("launch_spinner: " .. tostring(err))
+  end
 end
