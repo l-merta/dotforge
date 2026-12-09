@@ -32,11 +32,15 @@ check() {
   printf -v line '%s\x1f' "${args[@]}" # (printf -v: no subshell)
   line=${line//$'\n'/ }
   line=${line//$'\t'/ }
-  printf '%s\t%s\t%s\t%s\n' "$tok" "$p" "$ppid" "$line"
+  printf '%s\t%s\t%s\t%s\n' "$tok" "$p" "$ppid" "$line" || exit 0
   return 0
 }
 
-while :; do
+# Quit with Noctalia (or when it stops reading): a restart must not leave
+# an old copy running.
+parent=$PPID
+trap 'exit 0' PIPE
+while [[ -d /proc/$parent ]]; do
   read -r -t 0.12 -u "$nap"
   read -r now </proc/sys/kernel/ns_last_pid
   if (( now > last )); then

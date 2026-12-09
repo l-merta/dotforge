@@ -76,20 +76,26 @@ done | while IFS= read -r f; do
     /^\[/ { sect = ($0 == "[Desktop Entry]"); next }
     sect && /^Name=/ && name == "" { name = substr($0, 6) }
     sect && /^Exec=/ && exec == "" { exec = substr($0, 6) }
-    END { if (name != "") print id "\t" name "\t" exec }' "$f"
+    sect && /^(NoDisplay|Hidden)=true/ { hide = 1 }
+    END { if (name != "") print id "\t" name "\t" exec "\t" hide }' "$f"
 done
 ]]
 
-local function remember(key, name)
+-- Several entries can run the same program (kitty.desktop and the hidden
+-- kitty-open.desktop): a visible one beats a hidden one, and one whose file
+-- is named after the program beats the rest.
+local rank = {}
+local function remember(key, name, r)
   key = string.lower(key or "")
-  if key ~= "" and names[key] == nil then
+  if key ~= "" and (names[key] == nil or r > rank[key]) then
     names[key] = name
+    rank[key] = r
   end
 end
 
 noctalia.runAsync({ "sh", "-c", LIST_APPS }, function(result)
   for line in string.gmatch((result.stdout or "") .. "\n", "([^\n]*)\n") do
-    local id, name, exec = string.match(line, "^([^\t]*)\t([^\t]*)\t(.*)$")
+    local id, name, exec, hide = string.match(line, "^([^\t]*)\t([^\t]*)\t(.*)\t([01]?)$")
     if id ~= nil then
       -- the program Exec really runs (past sh -c, env, ...)
       local words = {}
@@ -107,11 +113,13 @@ noctalia.runAsync({ "sh", "-c", LIST_APPS }, function(result)
         end
       end
       local cmd = realCommand(words)
+      local shown = hide ~= "1" and 2 or 0
+      local short = string.lower(string.match(id, "([^%.]+)$") or id) -- org.gnome.Nautilus -> nautilus
       if cmd ~= nil then
-        remember(cmd, name)
+        remember(cmd, name, shown + ((cmd == string.lower(id) or cmd == short) and 1 or 0))
       end
-      remember(id, name)
-      remember(string.match(id, "([^%.]+)$"), name) -- org.gnome.Nautilus -> nautilus
+      remember(id, name, shown + 1)
+      remember(short, name, shown + 1)
     end
   end
 end)
