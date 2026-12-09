@@ -40,3 +40,4 @@ rice:
       passwordInputWidth: "0.35"
       showSessionsByDefault: "true"
       showUsersByDefault: "true"
+      showUserRealNameByDefault: "false"

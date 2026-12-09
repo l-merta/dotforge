@@ -7,9 +7,21 @@ minor version (0.**2**.0) may change how things work, and a patch version
 
 ## [Unreleased]
 
-### Catalog
-- New entry `syncthing` (folder sync between your computers), started as
-  a user service when you log in.
+### Added
+
+- Screenshots of the four showcase desktops in the README, in
+  `docs/showcases.md` and in each showcase's README.
+- Catalog: new entry `syncthing` (folder sync between your computers),
+  started as a user service when you log in.
+
+### Fixed
+
+- Grove: the rofi launcher and power menu showed rofi's built-in light
+  rows instead of the green theme.
+- Grove: the lock screen was slightly see-through (picom made it 92%
+  opaque).
+- Grove and Matrix: the login screen showed an empty name for accounts
+  without a full name; it now shows the user name.
 
 ## [0.1.0] - 2026-12-09
 
