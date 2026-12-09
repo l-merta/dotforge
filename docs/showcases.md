@@ -19,6 +19,64 @@ desktops; Grove runs on X11.
 Each folder has a `README.md` with every key and an explanation of how
 the colors work.
 
+## Screenshots
+
+All taken in a test VM, nothing edited. Click a profile name to see its README.
+
+### [Frost](../examples/profiles/frost/)
+
+<table>
+  <tr>
+    <td width="33%"><img src="screenshots/frost-quicksettings.jpg" alt="Frost desktop with the quick-settings panel open"></td>
+    <td width="33%"><img src="screenshots/frost-power.jpg" alt="Frost power menu"></td>
+    <td width="33%"><img src="screenshots/frost-lock.jpg" alt="Frost lock screen"></td>
+  </tr>
+</table>
+
+### [Paper](../examples/profiles/paper/)
+
+<table>
+  <tr>
+    <td width="33%"><img src="screenshots/paper-control.jpg" alt="Paper with the Noctalia control center open"></td>
+    <td width="33%"><img src="screenshots/paper-launcher.jpg" alt="Paper app launcher"></td>
+    <td width="33%"><img src="screenshots/paper-lock.jpg" alt="Paper lock screen"></td>
+  </tr>
+</table>
+
+### [Matrix](../examples/profiles/matrix/)
+
+<table>
+  <tr>
+    <td width="33%"><img src="screenshots/matrix-hackwall.jpg" alt="Matrix with tiled terminals: fastfetch, btop, a clock and cmatrix"></td>
+    <td width="33%"><img src="screenshots/matrix-waypaper.jpg" alt="Matrix with the Waypaper wallpaper picker"></td>
+    <td width="33%"><img src="screenshots/matrix-desktop.jpg" alt="Matrix empty desktop with the forest wallpaper"></td>
+  </tr>
+</table>
+
+### [Grove](../examples/profiles/grove/)
+
+<table>
+  <tr>
+    <td width="33%"><img src="screenshots/grove-terminals.jpg" alt="Grove with tiled terminals"></td>
+    <td width="33%"><img src="screenshots/grove-launcher.jpg" alt="Grove app launcher (rofi)"></td>
+    <td width="33%"><img src="screenshots/grove-lock.jpg" alt="Grove lock screen"></td>
+  </tr>
+</table>
+
+### Luky's own desktop
+
+Not a showcase, but a real profile made with DotForge and used every day:
+[`profiles/l-merta/niri`](../profiles/l-merta/niri/) (niri + Noctalia, a
+color theme for each wallpaper).
+
+<table>
+  <tr>
+    <td width="33%"><img src="screenshots/l-merta-niri-desktop.jpg" alt="niri + Noctalia desktop with a snowy mountain wallpaper"></td>
+    <td width="33%"><img src="screenshots/l-merta-niri-terminals.jpg" alt="Two blurred kitty terminals with fastfetch on the Targaryen theme"></td>
+    <td width="33%"><img src="screenshots/l-merta-niri-launcher.jpg" alt="Noctalia app launcher"></td>
+  </tr>
+</table>
+
 ## Trying one
 
 Copy the profile into your profiles folder, then apply it:

@@ -5,6 +5,14 @@ for **X11**. Tiling means windows never overlap: each new window takes a
 share of the screen, and you move between them with the keyboard.
 The colors are "Everforest": soft, muted greens on a dark grey-green.
 
+<table>
+  <tr>
+    <td width="33%"><img src="../../../docs/screenshots/grove-terminals.jpg" alt="Grove with tiled terminals"></td>
+    <td width="33%"><img src="../../../docs/screenshots/grove-launcher.jpg" alt="Grove app launcher (rofi)"></td>
+    <td width="33%"><img src="../../../docs/screenshots/grove-lock.jpg" alt="Grove lock screen"></td>
+  </tr>
+</table>
+
 ## What's in it
 
 | Part | Program | What it does |

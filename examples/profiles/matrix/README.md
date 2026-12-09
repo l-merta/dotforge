@@ -5,6 +5,14 @@ window manager: instead of squeezing windows to fit the screen, it puts
 them side by side on an endless strip, and you scroll left and right
 through them. Up and down switches workspaces.
 
+<table>
+  <tr>
+    <td width="33%"><img src="../../../docs/screenshots/matrix-hackwall.jpg" alt="Matrix with tiled terminals: fastfetch, btop, a clock and cmatrix"></td>
+    <td width="33%"><img src="../../../docs/screenshots/matrix-waypaper.jpg" alt="Matrix with the Waypaper wallpaper picker"></td>
+    <td width="33%"><img src="../../../docs/screenshots/matrix-desktop.jpg" alt="Matrix empty desktop with the forest wallpaper"></td>
+  </tr>
+</table>
+
 ## What's in it
 
 | Part | Program | What it does |
