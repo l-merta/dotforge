@@ -135,6 +135,8 @@ spawn-sh-at-startup "$HOME/.local/bin/rice-nightwall --watch"
 spawn-sh-at-startup "$HOME/.local/bin/rice-obsidian-calendar --watch"
 // Game mode: turns animations off while a game has focus (Super+Shift+G by hand).
 spawn-sh-at-startup "$HOME/.local/bin/rice-gamemode --watch"
+// Fade background windows, but not the main window on another monitor.
+spawn-sh-at-startup "$HOME/.local/bin/rice-fade --watch"
 
 // ---------------------------------------------------------------------------
 // Animations: smooth, quick, no bounce
@@ -235,12 +237,11 @@ window-rule {
     }
 }
 
-// Windows you're not using fade back a little.
-window-rule {
-    match is-active=false
-    exclude app-id="^(steam|lutris|mpv|imv)$"
-    opacity 0.88
-}
+// Windows you're not using fade back a little. The rule lives in fade.kdl,
+// written by rice-fade, so the main window on your *other* monitor stays
+// fully visible (niri alone would fade everything on a monitor you're not
+// typing on). Change how faded they get at the top of rice-fade.
+include optional=true "fade.kdl"
 
 // Small tool windows float in the middle.
 window-rule {

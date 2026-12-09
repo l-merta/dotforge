@@ -172,6 +172,12 @@ and its own workspaces. To set the order, resolution or refresh rate, run
 `config/niri/config.kdl`. You can pick a different wallpaper per monitor in
 the picker.
 
+Windows you're not using fade back a little, but the main window on every
+*other* monitor stays fully visible, so a chat or docs on your second
+screen stays readable while you type on the first. Only the windows behind
+it fade. (`rice-fade` does this; change `opacity=` at its top to fade more
+or less, `1.0` turns fading off.)
+
 ## Spotify theme (once)
 
 1. Start Spotify from the dock (the first start downloads it), log in, close it.
