@@ -9,16 +9,19 @@ DotForge supports **four OS families**. It finds yours from
 |---|---|---|
 | Arch | Arch Linux | Supported and tested. |
 | Arch | EndeavourOS, Manjaro, Garuda, CachyOS, ... | Detected as Arch; should work, not tested yet. |
-| Fedora | Fedora (and Fedora-based, like Nobara) | New: installs with dnf. |
-| Debian | Debian, Ubuntu, Linux Mint, Pop!_OS, ... | New: installs with apt (one package list for all of them). |
-| openSUSE | openSUSE Tumbleweed (and Leap) | New: installs with zypper. |
+| Fedora | Fedora (and Fedora-based, like Nobara) | Installs with dnf. |
+| Debian | Debian, Ubuntu, Linux Mint, Pop!_OS, ... | Installs with apt (one package list for all of them). |
+| openSUSE | openSUSE Tumbleweed (and Leap) | Installs with zypper. |
 | Everything else (Gentoo, Void, NixOS, ...) | | Not supported yet. `system show` says so, `profile status` marks every line as "can't check", and `profile apply` refuses to run (exit code 4). |
 
 On Fedora, Debian/Ubuntu and openSUSE, apps that are only in the AUR on
 Arch (Spotify, Discord, VS Code, Brave, ...) and some new ricing tools
 (Noctalia, awww, Quickshell, ...) have no package yet; `apply` skips
 installing them and tells you. Every built-in package name is checked
-against each distribution's repositories in CI.
+against each distribution's repositories in CI. Because of this, the showcase
+desktops (Frost, Paper, Matrix, Grove) and the example profile in
+`profiles/l-merta/niri` are meant for Arch: on other distributions they
+apply only partly.
 
 Run `dotforge system show` to see what DotForge detects on your machine.
 

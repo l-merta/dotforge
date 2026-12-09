@@ -5,9 +5,24 @@ All notable changes to DotForge are listed here. Versions follow
 minor version (0.**2**.0) may change how things work, and a patch version
 (0.1.**1**) only fixes bugs.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-09
 
-The first release. Arch Linux and Arch-based distributions are supported.
+The first release. It runs on **Arch Linux** (and Arch-based
+distributions), **Fedora**, **Debian**, **Ubuntu** (and Linux Mint,
+Pop!_OS) and **openSUSE**. Arch is the most tested, and it is the only one
+with the AUR, so apps and ricing tools that only exist there (Spotify,
+Discord, VS Code, Noctalia, awww, ...) are skipped on the others, with a
+warning.
+
+### Supported systems
+- Detects the distribution from `/etc/os-release` and installs with
+  pacman + the AUR (paru or yay) on Arch, dnf on Fedora, apt on
+  Debian/Ubuntu and zypper on openSUSE.
+- Turns on the `multilib` repository first when a profile needs it (for
+  example for Steam).
+- `profile create` fills in your machine's own distribution.
+- Every built-in package name is checked against each distribution's
+  repositories in CI.
 
 ### Profiles
 - Create, list, show, edit (in the editor you configure, nano by default)
@@ -19,9 +34,16 @@ The first release. Arch Linux and Arch-based distributions are supported.
   anything.
 
 ### Catalog
-- About 40 built-in components and apps, with dependencies, AUR packages
+- About 200 built-in components and apps, with dependencies, AUR packages
   and typed setup actions (`enable_service`, `add_user_to_group`,
-  `set_default_shell`).
+  `set_default_shell`, `set_login_theme`).
+- Wayland compositors and shells (Hyprland, niri, Sway, GNOME, KDE Plasma,
+  Noctalia, ...) and **X11** window managers (i3, bspwm, awesome, Qtile,
+  Openbox) with X11 tools (Polybar, picom, feh, betterlockscreen, LightDM,
+  ...).
+- Ricing tools (matugen, wallust, Waypaper, awww, hyprlock, wlogout,
+  fonts, icon and cursor themes, ...), terminal eye candy and everyday
+  apps.
 - Your own entries in `~/.config/dotforge/catalog/` add to the catalog or
   replace built-in ones.
 
@@ -45,6 +67,18 @@ The first release. Arch Linux and Arch-based distributions are supported.
   cursors in `assets/`.
 - Anything that would be replaced is backed up first.
 
+### Showcase desktops
+- Four ready-made profiles in `examples/profiles/`: **Frost** (Hyprland +
+  Waybar), **Paper** (Hyprland + Noctalia), **Matrix** (niri + Waybar) and
+  **Grove** (i3 on X11). Each has wallpapers, colors that follow the
+  wallpaper, a themed login screen and a lock screen.
+- Login screen themes (SDDM) with the profile's own background, and slots
+  for wallpaper, idle, logout and extra components.
+- The showcases and the example niri profile in `profiles/l-merta/niri`
+  use AUR packages, so they are meant for Arch.
+
 ### Everything else
 - `--json` on every command, stable exit codes, `--verbose` for
   troubleshooting.
+- A clear hint when a folder in your home belongs to root (after a
+  command ran with `sudo`).
