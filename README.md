@@ -68,11 +68,18 @@ Arch. See [supported systems and known limitations](docs/supported-systems.md).
 
 ## Install
 
-### From the AUR (recommended on Arch)
+### From the AUR (coming soon)
+
+The `dotforge-bin` AUR package isn't published yet. Until it is, use the
+GitHub release below, or build the same package yourself on Arch:
 
 ```sh
-paru -S dotforge-bin      # or: yay -S dotforge-bin
+git clone https://github.com/l-merta/dotforge
+cd dotforge/packaging/aur/dotforge-bin
+makepkg -si
 ```
+
+Once it is on the AUR: `paru -S dotforge-bin` (or `yay -S dotforge-bin`).
 
 ### From GitHub Releases
 
