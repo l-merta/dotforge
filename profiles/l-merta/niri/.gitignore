@@ -6,6 +6,7 @@ config/spicetify/Backup/
 config/spicetify/Extracted/
 # Colors Noctalia writes from the current wallpaper.
 config/niri/colors.kdl
+# Left over from the old game mode, if it ever ran.
 config/niri/gamemode.kdl
 config/niri/fade.kdl
 config/kitty/colors.conf

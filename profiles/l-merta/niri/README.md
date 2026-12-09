@@ -95,7 +95,6 @@ Super is the Windows key. **Super+F1** shows every key on screen.
 | Super+V | Clipboard history |
 | Super+N | Do not disturb |
 | Super+. | Emoji picker (search, Enter copies and pastes it) |
-| Super+Shift+G | Game mode on/off by hand (it also turns on by itself while a game has focus: animations off) |
 | Super+L | Lock |
 | Super+Escape | Task manager (Mission Center: what is using the CPU and memory; end a stuck app) |
 | Super+Delete | Power menu, with Lock already selected (Enter locks, Esc closes) |
@@ -136,10 +135,6 @@ night photo of a wallpaper, name it like the wallpaper plus `-night`
 top bar switches by hand; at the next switch time it goes back to
 automatic. Change the times in `~/.config/rice/settings`:
 `NIGHT_START=20:00` and `NIGHT_END=06:30`.
-
-**Game mode.** While a game has focus (Steam and Proton games, gamescope,
-Wine, Minecraft, RetroArch), niri's animations are turned off; Super+Shift+G
-switches it by hand.
 
 **Obsidian in the calendar.** Click the clock: Noctalia's calendar shows
 every open task from your vault that has a due date (📅) or, without one,

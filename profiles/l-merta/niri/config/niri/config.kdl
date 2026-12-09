@@ -133,8 +133,6 @@ spawn-sh-at-startup "sleep 3; $HOME/.local/bin/rice-wallpaper-hook --restore"
 spawn-sh-at-startup "$HOME/.local/bin/rice-nightwall --watch"
 // Obsidian tasks with due dates in Noctalia's calendar (refreshes every 5 minutes).
 spawn-sh-at-startup "$HOME/.local/bin/rice-obsidian-calendar --watch"
-// Game mode: turns animations off while a game has focus (Super+Shift+G by hand).
-spawn-sh-at-startup "$HOME/.local/bin/rice-gamemode --watch"
 // Fade background windows, but not the main window on another monitor.
 spawn-sh-at-startup "$HOME/.local/bin/rice-fade --watch"
 
@@ -304,7 +302,6 @@ binds {
     Mod+A      hotkey-overlay-title="Control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+V      hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+Period hotkey-overlay-title="Emoji picker" { spawn-sh "noctalia msg panel-toggle launcher '/emo '"; }
-    Mod+Shift+G hotkey-overlay-title="Game mode on/off" { spawn-sh "$HOME/.local/bin/rice-gamemode --toggle"; }
     Mod+N      hotkey-overlay-title="Do not disturb" { spawn-sh "noctalia msg notification-dnd-toggle"; }
     Mod+Escape hotkey-overlay-title="Task manager" { spawn "missioncenter"; }
     // Opens the power menu with Lock already selected (Enter locks). Noctalia
@@ -407,5 +404,3 @@ binds {
 // colors above; "optional" means niri starts fine before the file exists.
 include optional=true "colors.kdl"
 
-// Game mode (rice-gamemode writes this file while a game has focus).
-include optional=true "gamemode.kdl"
