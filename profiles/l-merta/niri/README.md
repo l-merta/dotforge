@@ -178,6 +178,14 @@ screen stays readable while you type on the first. Only the windows behind
 it fade. (`rice-fade` does this; change `opacity=` at its top to fade more
 or less, `1.0` turns fading off.)
 
+## When an app is starting
+
+niri has no "busy" mouse cursor, so while an app you started from the dock,
+the launcher or a key is still opening, the top bar shows a small spinner
+and "Opening Spotify" next to the song title. It goes away when the app's
+window appears (or after 20 seconds). That's the `launch_spinner` plugin in
+`config/home/.local/share/noctalia/plugins/`.
+
 ## Pinning apps to the dock
 
 Search for an app in the launcher (Super+Space): right under the app there

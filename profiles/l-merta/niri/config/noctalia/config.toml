@@ -268,7 +268,7 @@ widget_spacing     = 18
 shadow             = false
 capsule            = false
 
-start  = ["workspaces", "media"]
+start  = ["workspaces", "media", "launching"]
 center = ["clock"]
 end    = ["tray", "weather", "nightwall", "caffeine", "notifications", "wifi", "volume", "battery"]
 
@@ -282,6 +282,11 @@ inactive_pill_size = 1.0
 focused_color      = "#ffffff"
 occupied_color     = "#ffffffb3"
 empty_color        = "#ffffff73"
+
+# "Opening Spotify…" with a spinner while an app starts (launch_spinner
+# plugin); hidden the rest of the time.
+[widget.launching]
+type = "rice/launch_spinner:spinner"
 
 [widget.media]
 color = "#ffffff"
@@ -372,6 +377,8 @@ show_visualizer = true
 # - media_card: the song card on the lock screen (cover, title, artist, time,
 #   play/pause, big cover, lyrics)
 # - dock_pin: "Pin ... to dock" rows in the launcher search, and /dock
+# - launch_spinner: "Opening <app>" with a spinner in the bar while an app
+#   starts (niri has no busy cursor)
 # ---------------------------------------------------------------------------
 [plugins]
-enabled = ["rice/media_card", "rice/dock_pin"]
+enabled = ["rice/media_card", "rice/dock_pin", "rice/launch_spinner"]

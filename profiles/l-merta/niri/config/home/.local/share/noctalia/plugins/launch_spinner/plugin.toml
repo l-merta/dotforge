@@ -1,0 +1,18 @@
+# "Opening Spotify…" with a spinner in the top bar while an app starts, so
+# you can see a click on the dock or launcher worked. It goes away when the
+# app's window opens (or after 20 seconds, or if the app quits first).
+# niri has no busy cursor, so this is the stand-in.
+id = "rice/launch_spinner"
+name = "Launch spinner"
+version = "1.0.0"
+plugin_api = 54
+author = "rice"
+license = "MIT"
+tags = ["bar", "launcher"]
+icon = "loader-2"
+description = "Shows which app is starting, with a spinner, until its window opens."
+
+[[widget]]
+id = "spinner"
+entry = "spinner.luau"
+hover_highlight = false
