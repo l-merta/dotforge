@@ -12,9 +12,10 @@ cp target/release/dotforge LICENSE README.md CHANGELOG.md "/tmp/pkg/$name/"
 tar -czf "/tmp/pkg/$name.tar.gz" -C /tmp/pkg "$name"
 rm -r "/tmp/pkg/$name"
 
-# Use the local archive instead of downloading from GitHub.
+# Use the local archive instead of downloading from GitHub. It is built
+# here, so its checksum differs from the published release: skip the check.
 cp packaging/aur/dotforge-bin/PKGBUILD /tmp/pkg/
-sed -i "s|^pkgver=.*|pkgver=$version|; s|^source=.*|source=(\"$name.tar.gz\")|" /tmp/pkg/PKGBUILD
+sed -i "s|^pkgver=.*|pkgver=$version|; s|^source=.*|source=(\"$name.tar.gz\")|; s|^sha256sums=.*|sha256sums=('SKIP')|" /tmp/pkg/PKGBUILD
 
 useradd -m builder
 echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
