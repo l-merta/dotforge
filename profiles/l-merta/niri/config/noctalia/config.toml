@@ -11,6 +11,10 @@ time_format         = "{:%H:%M}"     # 24-hour clock everywhere
 date_format         = "%A %d. %B"
 avatar_path         = "~/.face"
 circular_avatar     = true
+# Noctalia's own password window for apps that need admin rights (Mission
+# Center setup, GParted, ...). Without it they fail with "No
+# authentication agent found". Don't install another agent next to it.
+polkit_agent        = true
 
 # Power menu: lock first, shut down last (and in red), so Enter is safe.
 [shell.session]
@@ -45,6 +49,8 @@ control_center_placement = "floating"
 wallpaper_placement      = "floating"
 session_placement        = "floating"
 clipboard_placement      = "floating"
+polkit_placement         = "floating"  # password window floats in the middle
+polkit_position          = "center"
 
 # A plain search box with a list of apps: no category sidebar, no
 # settings button.
