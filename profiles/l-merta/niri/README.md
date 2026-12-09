@@ -55,10 +55,13 @@ are here for personal use.
 | Animated wallpaper | mpvpaper | Plays The Last of Us (a looping video); starts and stops by itself when you pick a wallpaper |
 | Login screen | SDDM + SilentSDDM theme | Blurred mountains, your round avatar, your name, one password box. `apply` asks to run `scripts/login-avatar.sh`, which puts your avatar where the login screen can see it, and `scripts/keyboard-layout.sh`, which makes the login screen use the Czech keyboard too |
 | Lock screen | Noctalia | Always the mountains: small status icons (network, Bluetooth, volume) at the very top, a big clock with your round avatar and one password box under it, the song that's playing at the bottom, and the weather in the bottom-left corner, on every monitor (set up by `rice-lockscreen-setup`). The song card has prev / play / next; tap the cover for a big cover, tap the speech bubble for synced lyrics (from lrclib.net, works with any player). The song card hides when nothing plays |
+| Password window for admin tasks | Noctalia | When an app needs admin rights (for example Mission Center's "Run Additional Setup"), Noctalia shows a password box in the middle of the screen in your theme colors. Noctalia is the polkit "authentication agent" here, so don't install another one (polkit-gnome, hyprpolkitagent) next to it |
 | Terminal | kitty | See-through with blur, cursor trail, Starship prompt, fastfetch greeting with the theme's icon in the theme's colors |
 | Spotify | Spotify + Spicetify | Colors from the wallpaper, big centered lyrics (run `rice-spicetify` once, see below) |
-| Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a song plays to see its synced lyrics |
+| Lyrics in the terminal | sptlrx | Type `sptlrx` in a terminal while a Spotify song plays to see its synced lyrics (from lrclib.net, no login or cookie needed). If a song shows nothing, lrclib has no lyrics for it |
 | Apps | Brave, VS Code, Obsidian, Vesktop (Discord, colored from the wallpaper), Docker, Steam, Lutris, Nautilus, Vim, Claude Code | All on Wayland; see-through with blur |
+| Game saves | Hoard | Backs up your game saves and syncs them between computers. It has no Arch package, so `apply` asks to run `scripts/hoard.sh`, which uses Hoard's own installer (into `~/.local/bin`) and turns on its background sync. Sign in once in the Hoard app or with `hoard login` |
+| Folder sync | Syncthing | Syncs folders (like your Obsidian vault) with your other computers, no cloud. Runs in the background from login; set it up at http://127.0.0.1:8384 |
 | Task manager | Mission Center | Super+Escape, like on KDE |
 | Eye candy | fastfetch, btop, cava, cbonsai, tty-clock, pipes.sh, cmatrix | |
 
@@ -168,6 +171,12 @@ and its own workspaces. To set the order, resolution or refresh rate, run
 `niri msg outputs` and use the `output` example at the top of
 `config/niri/config.kdl`. You can pick a different wallpaper per monitor in
 the picker.
+
+Windows you're not using fade back a little, but the main window on every
+*other* monitor stays fully visible, so a chat or docs on your second
+screen stays readable while you type on the first. Only the windows behind
+it fade. (`rice-fade` does this; change `opacity=` at its top to fade more
+or less, `1.0` turns fading off.)
 
 ## Spotify theme (once)
 

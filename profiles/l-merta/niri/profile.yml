@@ -19,7 +19,7 @@ applications:
   gaming: [steam, lutris]
   media: [spotify, spicetify, sptlrx, playerctl, mpv, mpv-mpris, imv]
   productivity: [brave, nautilus, obsidian]
-  utilities: [mission-center, wtype, vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick]
+  utilities: [syncthing, mission-center, wtype, vim, fastfetch, starship, btop, cava, cbonsai, tty-clock, pipes-sh, cmatrix, imagemagick, jq]
   system: [pipewire, rtkit, libnotify, networkmanager, bluetooth, xdg-user-dirs, pavucontrol, brightnessctl]
 
 rice:
@@ -66,4 +66,7 @@ rice:
 #   where the login screen looks).
 # - keyboard-layout.sh: Czech keyboard on the login screen and the text
 #   console too, not only after you log in.
-scripts: [scripts/login-avatar.sh, scripts/keyboard-layout.sh]
+# - hoard.sh: installs Hoard (game save backup and sync) with its own
+#   installer, since it has no Arch package, and turns on its background
+#   sync.
+scripts: [scripts/login-avatar.sh, scripts/keyboard-layout.sh, scripts/hoard.sh]
