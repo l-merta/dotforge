@@ -15,7 +15,7 @@ optdepends=('paru: install AUR packages from profiles'
 provides=('dotforge')
 conflicts=('dotforge')
 source=("$url/releases/download/v$pkgver/dotforge-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('SKIP') # replaced with the real checksum by `updpkgsums` on release
+sha256sums=('d0742b8e9d5610109d6d2ec412fbea582e5681beacb44e0c09a9cbd5406bd40a')
 
 package() {
   cd "dotforge-$pkgver-x86_64-linux"

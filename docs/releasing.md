@@ -67,9 +67,11 @@ git push
 `updpkgsums` comes with the `pacman-contrib` package. Within a few minutes,
 `paru -S dotforge-bin` installs the new version.
 
-Copy the updated `sha256sums=` line back into the repository's
-`packaging/aur/dotforge-bin/PKGBUILD` in the next PR, so both stay the
-same.
+Copy the updated `PKGBUILD` and `.SRCINFO` back into the repository's
+`packaging/aur/dotforge-bin/` in the next PR, so both stay the same. (The
+other way round works too: put the checksum from the release's `.sha256`
+file into the repository first, then copy both files to the AUR folder and
+skip `updpkgsums`.)
 
 ## How the PKGBUILD is tested
 

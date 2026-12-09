@@ -1403,3 +1403,31 @@ the warning shows. Your network keeps working either way.
 
 For each one: did anything look unfinished, or anything you would use
 differently every day? Screenshots help most.
+
+## Release v0.1.0: installing the published version
+
+Use the `arch-test` VM (revert to a clean snapshot, then `sudo pacman -Syu`).
+
+### From the AUR (once `dotforge-bin` is published)
+
+1. `paru -S dotforge-bin` (or `yay -S dotforge-bin`). It downloads the
+   release from GitHub and installs it.
+2. `dotforge --version` prints `dotforge 0.1.0`.
+3. `which dotforge` prints `/usr/bin/dotforge`.
+4. `dotforge catalog list` shows about 200 entries.
+5. `paru -Rns dotforge-bin` removes it again.
+
+### From GitHub Releases (any distribution)
+
+1. Download and unpack it:
+   ```sh
+   curl -LO https://github.com/l-merta/dotforge/releases/download/v0.1.0/dotforge-0.1.0-x86_64-linux.tar.gz
+   sha256sum dotforge-0.1.0-x86_64-linux.tar.gz
+   tar -xzf dotforge-0.1.0-x86_64-linux.tar.gz
+   ```
+   The checksum starts with `d0742b8e`, the same as the `.sha256` file on
+   the release page.
+2. `./dotforge-0.1.0-x86_64-linux/dotforge --version` prints
+   `dotforge 0.1.0`.
+3. `./dotforge-0.1.0-x86_64-linux/dotforge system show` names your
+   distribution.
