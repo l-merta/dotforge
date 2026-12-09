@@ -1,4 +1,5 @@
 /* Grove launcher. Colors: Everforest. */
+@theme "/dev/null"
 configuration {
   modi: "drun,run,window";
   show-icons: true;

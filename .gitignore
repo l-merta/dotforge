@@ -2,3 +2,9 @@
 .idea/
 .vscode/
 *.swp
+packaging/aur/dotforge-bin/pkg/
+packaging/aur/dotforge-bin/src/
+packaging/aur/dotforge-bin/*.tar.gz
+packaging/aur/dotforge-bin/*.pkg.tar.zst
+
+packaging/aur/dotforge-bin/pkg/

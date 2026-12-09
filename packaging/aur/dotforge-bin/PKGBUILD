@@ -3,7 +3,7 @@
 # Updating for a new release: see docs/releasing.md in the DotForge repo.
 
 pkgname=dotforge-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Linux desktop setup and rice manager: describe your setup in a profile and apply it"
 arch=('x86_64')

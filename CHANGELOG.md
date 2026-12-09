@@ -5,13 +5,25 @@ All notable changes to DotForge are listed here. Versions follow
 minor version (0.**2**.0) may change how things work, and a patch version
 (0.1.**1**) only fixes bugs.
 
-## [0.1.1] - 2026-12-09
+## [0.2.0] - unreleased
+
+### Added
+
+- Screenshots of the four showcase desktops in the README, in
+  `docs/showcases.md` and in each showcase's README.
 
 ### Fixed
+
 - Turning on the `multilib` repository no longer uncomments the example
   `[custom]` repository at the end of `/etc/pacman.conf` (which made
   every install fail with "could not find database"). This happened when
   `[multilib]` was commented but its `Include` line was not.
+- Grove: the rofi launcher and power menu showed rofi's built-in light
+  rows instead of the green theme.
+- Grove: the lock screen was slightly see-through (picom made it 92%
+  opaque).
+- Grove and Matrix: the login screen showed an empty name for accounts
+  without a full name; it now shows the user name.
 
 ## [0.1.0] - 2026-12-09
 
