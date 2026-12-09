@@ -1,0 +1,31 @@
+# Luky's "pin to dock" for the launcher. Noctalia's own right-click menu on
+# an app only pins it inside the launcher, so this adds dock pinning:
+# - search as usual (Super+Space): under the best match there is a
+#   "Pin <app> to dock" row; Enter on it pins (or unpins) the app
+# - or type /dock to see every app with its pinned state (or /pin <app>)
+# The pins are saved where the dock's own right-click "Pin" saves them
+# (~/.local/state/noctalia/settings.toml), so they survive a restart.
+id = "rice/dock_pin"
+name = "Pin to dock"
+version = "1.0.0"
+plugin_api = 52
+author = "rice"
+license = "MIT"
+tags = ["launcher", "dock"]
+icon = "pin"
+description = "Pin and unpin apps on the dock straight from the launcher's search."
+
+# The extra row in the normal search (and /pin <name>).
+[[launcher_provider]]
+id = "pin"
+entry = "pin.luau"
+prefix = "pin"
+glyph = "pin"
+include_in_global_search = true
+
+# /dock: every app and whether it's pinned.
+[[launcher_provider]]
+id = "dock"
+entry = "dock.luau"
+prefix = "dock"
+glyph = "layout-bottombar"

@@ -1,0 +1,11 @@
+id: nautilus-my-computer
+name: My Computer for Files
+description: Adds a "Computer" page to Files (Nautilus) with every drive and partition and a bar showing how full each one is
+category: application
+
+platforms: [linux]
+protocols: [wayland, x11]
+
+installation:
+  arch:
+    aur: [nautilus-my-computer]

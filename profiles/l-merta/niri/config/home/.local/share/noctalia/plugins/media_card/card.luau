@@ -31,6 +31,15 @@ local BIG_W = 260
 local LYRICS_W = 420
 local LYRICS_LINES = 7
 
+-- Moving between the looks: the old look fades and sinks a little, then the
+-- new one rises and fades in. Between the big cover and lyrics the cover
+-- slides sideways and the words fade in next to it instead.
+local ANIM_MS = 420
+local OUT_PART = 0.38 -- share of ANIM_MS spent fading the old look out
+local LYRICS_SHIFT = (BIG_W + 40 + LYRICS_W) / 2 - BIG_W / 2 -- cover's slide
+local LINE_MS = 360 -- lyrics gliding up when the next line starts
+local LINE_STEP = 41 -- one lyrics line plus the gap, in px
+
 local CARD_FILL = "surface/0.45"
 local CARD_BORDER = "on_surface/0.12"
 
@@ -38,6 +47,11 @@ local big = false
 local hidden = 0.0 -- 0 = avatar shown, 1 = avatar gone
 local fadeFrom, fadeTo, fadeStart = 0.0, 0.0, 0
 local showLyrics = false
+
+-- Which look is on screen and where the animation between looks is.
+-- Looks: "none" (nothing playing), "small", "big", "lyrics".
+local fromLook, toLook, lookStart = "none", "none", 0
+local lyricsFirst, lineStart = 0, 0 -- first lyrics line shown, when it moved
 
 local coverFor = "" -- artUrl the current cover belongs to
 local coverPath = nil -- local file, once it is there
@@ -229,12 +243,54 @@ local function fadeAvatar()
   fadeFrom, fadeTo, fadeStart = hidden, big and 1.0 or 0.0, noctalia.nowMs()
 end
 
+local function currentLook()
+  if showLyrics then
+    return "lyrics"
+  elseif big then
+    return "big"
+  end
+  return "small"
+end
+
+local function clamp01(x)
+  return math.max(0, math.min(1, x))
+end
+
+local function easeOut(x) -- fast start, soft landing
+  local i = 1 - clamp01(x)
+  return 1 - i * i * i
+end
+
+local function easeInOut(x)
+  x = clamp01(x)
+  return x < 0.5 and 4 * x * x * x or 1 - (-2 * x + 2) ^ 3 / 2
+end
+
+-- Animate from whatever is on screen now to `look`.
+local function goTo(look)
+  if look == toLook then
+    return
+  end
+  local now = noctalia.nowMs()
+  fromLook, toLook = toLook, look
+  lookStart = now
+  if fromLook == "none" then
+    -- Nothing to fade out: start straight at the fade-in part.
+    lookStart = now - ANIM_MS * OUT_PART
+  end
+end
+
+local function animating()
+  return noctalia.nowMs() - lookStart < ANIM_MS or noctalia.nowMs() - lineStart < LINE_MS
+end
+
 function onCover()
   big = not big
   if not big then
     showLyrics = false
   end
   fadeAvatar()
+  goTo(currentLook())
   update()
 end
 
@@ -244,6 +300,7 @@ function onLyrics()
     big = true
   end
   fadeAvatar()
+  goTo(currentLook())
   update()
 end
 
@@ -338,6 +395,13 @@ local function lyricsColumn(position)
       end
     end
     local first = math.max(1, current - 1)
+    if first ~= lyricsFirst then
+      -- Only a one-line step glides; a jump (seeking) just shows up.
+      if first == lyricsFirst + 1 then
+        lineStart = noctalia.nowMs()
+      end
+      lyricsFirst = first
+    end
     for i = first, math.min(#lyrics.lines, first + LYRICS_LINES - 1) do
       local text = lyrics.lines[i][2]
       if text == "" then
@@ -350,7 +414,17 @@ local function lyricsColumn(position)
         maxWidth = LYRICS_W, maxLines = 2 })
     end
   end
-  return ui.column({ width = LYRICS_W, gap = 14, justify = "center", height = BIG_COVER + 140 }, rows)
+  -- The new lines start one line lower (where the old ones were) and glide up.
+  local glide = LINE_STEP * (1 - easeOut((noctalia.nowMs() - lineStart) / LINE_MS))
+  return ui.column({ width = LYRICS_W, justify = "center", height = BIG_COVER + 140 }, {
+    ui.column({ width = LYRICS_W, gap = 14, translateY = glide }, rows),
+  })
+end
+
+-- Wrap a look so it can fade, shrink and move as one piece.
+local function moving(node, opacity, scale, dx, dy)
+  return ui.column({ align = "center", opacity = opacity, scale = scale, translateX = dx or 0, translateY = dy or 0 },
+    { node })
 end
 
 -- The avatar, scaled by how far it has faded (0 = full size, 1 = gone).
@@ -386,17 +460,54 @@ local function render(player)
   local length = player.lengthMs or 0
   local position = math.min(player.positionMs or 0, length > 0 and length or math.huge)
 
-  local content
-  if showLyrics then
+  if showLyrics or fromLook == "lyrics" then
     fetchLyrics(player, artists)
-    content = ui.row({ gap = 40, align = "start" }, {
-      bigColumn(player, artists, playing, position, length),
-      lyricsColumn(position),
+  end
+
+  -- The cover next to the lyrics; `shift` slides the cover right (towards
+  -- where it sits on its own), `words` fades the lyrics in (0..1).
+  -- The words ride along with the cover, so they never slide over it.
+  local function lyricsLook(shift, words)
+    return ui.row({ gap = 40, align = "start" }, {
+      moving(bigColumn(player, artists, playing, position, length), 1, 1, shift, 0),
+      -- (but never past the widget's edge, 50 px out, where they'd be cut off)
+      moving(lyricsColumn(position), words, 1, math.min(shift + 24 * (1 - words), 50), 0),
     })
-  elseif big then
-    content = bigColumn(player, artists, playing, position, length)
+  end
+
+  local function look(name)
+    if name == "lyrics" then
+      return lyricsLook(0, 1)
+    elseif name == "big" then
+      return bigColumn(player, artists, playing, position, length)
+    end
+    return smallCard(player, artists, playing, position, length)
+  end
+
+  local t = clamp01((noctalia.nowMs() - lookStart) / ANIM_MS)
+  local content
+  if t >= 1 or fromLook == toLook then
+    -- Still wrapped, so every opacity/offset is set back to rest explicitly
+    -- (Noctalia keeps a node's last opacity when a render leaves it out).
+    content = moving(look(toLook), 1, 1, 0, 0)
+  elseif (fromLook == "big" and toLook == "lyrics") or (fromLook == "lyrics" and toLook == "big") then
+    -- Same cover on both sides: slide it, and fade the words in or out.
+    local e = easeInOut(t)
+    if toLook == "lyrics" then
+      -- the words wait until the cover is nearly there, so they never touch it
+      content = lyricsLook(LYRICS_SHIFT * (1 - e), easeOut((t - 0.6) / 0.4))
+    else
+      content = lyricsLook(LYRICS_SHIFT * e, 1 - easeOut(t / 0.5))
+    end
+  elseif t < OUT_PART and fromLook ~= "none" then
+    -- The old look sinks and fades away...
+    local e = easeInOut(t / OUT_PART)
+    -- (stops at 0.12, and the new look starts there, so no frame is empty)
+    content = moving(look(fromLook), 1 - 0.88 * e, 1 - 0.05 * e, 0, 10 * e)
   else
-    content = smallCard(player, artists, playing, position, length)
+    -- ...then the new one rises and fades in.
+    local e = easeOut((t - OUT_PART) / (1 - OUT_PART))
+    content = moving(look(toLook), 0.12 + 0.88 * e, 0.95 + 0.05 * e, 0, 14 * (1 - e))
   end
 
   children[#children + 1] = content
@@ -414,7 +525,6 @@ function update()
   else
     hidden = fadeFrom + (fadeTo - fadeFrom) * math.max(t, 0)
   end
-  desktopWidget.setNeedsFrameTick(hidden ~= fadeTo)
 
   local player = noctalia.mediaPlayer()
   local show = player ~= nil and player.status ~= "Stopped" and (player.title ~= "" or player.artUrl ~= "")
@@ -424,9 +534,20 @@ function update()
       big, showLyrics = false, false
       fadeAvatar()
     end
+    fromLook, toLook = "none", "none"
     render(nil)
+    desktopWidget.setNeedsFrameTick(hidden ~= fadeTo)
     return
   end
   fetchCover(player.artUrl or "", playerName(player.busName))
+  goTo(currentLook()) -- the card fading in when a song starts
   render(player)
+  -- Ask for a frame per screen refresh while something moves (render may
+  -- just have started the lyrics glide), and stop once it has all arrived.
+  desktopWidget.setNeedsFrameTick(hidden ~= fadeTo or animating())
+end
+
+-- Called every screen refresh while an animation runs.
+function onFrameTick(_deltaMs)
+  update()
 end

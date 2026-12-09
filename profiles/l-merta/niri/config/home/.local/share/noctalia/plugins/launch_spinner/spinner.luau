@@ -1,0 +1,308 @@
+--!nonstrict
+-- "Opening Spotify…" with a spinner in the top bar while an app starts.
+--
+-- How it knows: when the dock, the launcher or a niri key starts an app, it
+-- gives the app a one-time ticket (an XDG activation token). watcher.sh
+-- spots new processes that carry one. The spinner stays until a window
+-- opens whose process has that ticket (or descends from the app), until
+-- every process with the ticket has quit, or for 45 seconds at most.
+
+local MAX_MS = 45000 -- give up after this (Spotify's first start downloads it)
+local SHOW_AFTER_MS = 350 -- an app that's already open just hands over and quits: don't blink
+local SPIN_MS = 33 -- redraw rate while spinning (about 30 times a second)
+local IDLE_MS = 60000
+local WHITE = "#ffffff"
+
+local pending = {} -- token -> { name, pids = { [pid]=true }, first, started }
+local done = {} -- tokens already finished: their later child processes are ignored
+local doneCount = 0
+local ownToken = noctalia.getenv("XDG_ACTIVATION_TOKEN") or ""
+local windows = nil -- window ids niri already had (nil until the first snapshot)
+
+-- Programs that only start the real app: look past them to what they run.
+local WRAPPERS = { sh = true, bash = true, dash = true, zsh = true, env = true, exec = true,
+  nohup = true, setsid = true, ["gtk-launch"] = true, ["uwsm-app"] = true, ["app2unit"] = true }
+
+local function wrapper(word)
+  return WRAPPERS[word] or string.find(word, "^python") ~= nil or string.find(word, "^electron") ~= nil
+    or string.find(word, "^node") ~= nil or word == "java"
+end
+
+-- "/usr/lib/obsidian/app.asar" -> "obsidian", "/opt/x/steam.sh" -> "steam"
+local function commandName(word)
+  word = string.gsub(word, "^[\"']+", "")
+  word = string.gsub(word, "[\"']+$", "")
+  local dir, base = string.match(word, "^(.-)/?([^/]*)$")
+  if base == "app.asar" or base == "resources" or base == "" then
+    base = string.match(dir or "", "([^/]+)$") or base
+  end
+  base = string.gsub(base, "%.sh$", "")
+  base = string.gsub(base, "%.AppImage$", "")
+  return string.lower(base)
+end
+
+-- The real program in a command line (a list of words): skips shells,
+-- env, VAR=value, options, and looks inside `sh -c "..."`.
+local function realCommand(words, depth)
+  depth = depth or 0
+  local i = 1
+  while i <= #words do
+    local w = words[i]
+    local name = commandName(w)
+    if w == "-c" and words[i + 1] ~= nil and depth < 3 then
+      local inner = {}
+      for word in string.gmatch(words[i + 1], "%S+") do
+        inner[#inner + 1] = word
+      end
+      return realCommand(inner, depth + 1)
+    elseif string.sub(w, 1, 1) == "-" or string.find(w, "^[%a_][%w_]*=") or name == "" or wrapper(name) then
+      i = i + 1
+    else
+      return name
+    end
+  end
+  return nil
+end
+
+-- App names: the .desktop entries, looked up by the command they run.
+local names = {} -- lowercase command or id -> display name
+local LIST_APPS = [[
+dirs="${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+IFS=:
+for d in $dirs; do
+  [ -d "$d/applications" ] && find -L "$d/applications" -name '*.desktop' -type f 2>/dev/null
+done | while IFS= read -r f; do
+  awk -v id="$(basename "$f" .desktop)" '
+    /^\[/ { sect = ($0 == "[Desktop Entry]"); next }
+    sect && /^Name=/ && name == "" { name = substr($0, 6) }
+    sect && /^Exec=/ && exec == "" { exec = substr($0, 6) }
+    sect && /^(NoDisplay|Hidden)=true/ { hide = 1 }
+    END { if (name != "") print id "\t" name "\t" exec "\t" hide }' "$f"
+done
+]]
+
+-- Several entries can run the same program (kitty.desktop and the hidden
+-- kitty-open.desktop): a visible one beats a hidden one, and one whose file
+-- is named after the program beats the rest.
+local rank = {}
+local function remember(key, name, r)
+  key = string.lower(key or "")
+  if key ~= "" and (names[key] == nil or r > rank[key]) then
+    names[key] = name
+    rank[key] = r
+  end
+end
+
+noctalia.runAsync({ "sh", "-c", LIST_APPS }, function(result)
+  for line in string.gmatch((result.stdout or "") .. "\n", "([^\n]*)\n") do
+    local id, name, exec, hide = string.match(line, "^([^\t]*)\t([^\t]*)\t(.*)\t([01]?)$")
+    if id ~= nil then
+      -- the program Exec really runs (past sh -c, env, ...)
+      local words = {}
+      local rest = exec
+      -- keep a quoted sh -c argument together
+      local before, quoted = string.match(exec, "^(.-%-c)%s+'(.*)'")
+      if before ~= nil then
+        for word in string.gmatch(before, "%S+") do
+          words[#words + 1] = word
+        end
+        words[#words + 1] = quoted
+      else
+        for word in string.gmatch(rest, "%S+") do
+          words[#words + 1] = word
+        end
+      end
+      local cmd = realCommand(words)
+      local shown = hide ~= "1" and 2 or 0
+      local short = string.lower(string.match(id, "([^%.]+)$") or id) -- org.gnome.Nautilus -> nautilus
+      if cmd ~= nil then
+        remember(cmd, name, shown + ((cmd == string.lower(id) or cmd == short) and 1 or 0))
+      end
+      remember(id, name, shown + 1)
+      remember(short, name, shown + 1)
+    end
+  end
+end)
+
+local function prettyName(cmd)
+  local n = names[cmd]
+  if n ~= nil then
+    return n
+  end
+  return (string.gsub(cmd, "^%l", string.upper))
+end
+
+-- The app's name: the earliest process of this launch whose program is a
+-- known app (so a helper like tar or zenity that starts later doesn't
+-- rename it), otherwise the earliest process's program.
+local function pickName(p)
+  local bestKnown, bestAny = nil, nil
+  for pid, cmd in pairs(p.cmds) do
+    if names[cmd] ~= nil and (bestKnown == nil or pid < bestKnown) then
+      bestKnown = pid
+    end
+    if bestAny == nil or pid < bestAny then
+      bestAny = pid
+    end
+  end
+  local pid = bestKnown or bestAny
+  if pid == nil then
+    return nil
+  end
+  return prettyName(p.cmds[pid])
+end
+
+local function finish(token)
+  if pending[token] ~= nil then
+    pending[token] = nil
+  end
+  if not done[token] then
+    done[token] = true
+    doneCount = doneCount + 1
+    if doneCount > 500 then -- keep the list from growing for ever
+      done, doneCount = { [token] = true }, 1
+    end
+  end
+  update()
+end
+
+local function anyPending()
+  return next(pending) ~= nil
+end
+
+-- A new process with a ticket.
+local function onLine(line)
+  local token, pid, _ppid, argv = string.match(line, "^([^\t]+)\t(%d+)\t(%d*)\t(.*)$")
+  if token == nil or token == ownToken or done[token] then
+    return
+  end
+  pid = tonumber(pid)
+  local p = pending[token]
+  if p == nil then
+    p = { pids = {}, cmds = {}, started = noctalia.nowMs() }
+    pending[token] = p
+  end
+  p.pids[pid] = true
+  local words = {}
+  for word in string.gmatch(argv, "([^\31]+)") do
+    words[#words + 1] = word
+  end
+  local cmd = realCommand(words)
+  if cmd ~= nil then
+    p.cmds[pid] = cmd
+  end
+  p.name = pickName(p)
+  update()
+end
+
+noctalia.runStream("exec bash " .. noctalia.expandPath("~/.local/share/noctalia/plugins/launch_spinner/watcher.sh"), onLine)
+
+-- /proc/<pid>/stat -> parent pid
+local function parentOf(pid)
+  local stat = noctalia.readFile("/proc/" .. tostring(pid) .. "/stat")
+  if stat == nil then
+    return nil
+  end
+  return tonumber(string.match(stat, "%) %S+ (%d+)"))
+end
+
+-- Which waiting app does this window belong to?
+local function ownerOf(pid)
+  if pid == nil then
+    return nil
+  end
+  local env = noctalia.readFile("/proc/" .. tostring(pid) .. "/environ")
+  if env ~= nil then
+    local token = string.match(env, "XDG_ACTIVATION_TOKEN=([^%z]+)")
+    if token ~= nil and pending[token] ~= nil then
+      return token
+    end
+  end
+  local p = pid
+  for _ = 1, 16 do
+    for token, info in pairs(pending) do
+      if info.pids[p] then
+        return token
+      end
+    end
+    p = parentOf(p)
+    if p == nil or p <= 1 then
+      break
+    end
+  end
+  return nil
+end
+
+noctalia.compositor.subscribe({ events = { "windows" } }, function(event, data)
+  if event == "WindowsChanged" then
+    windows = {}
+    for _, w in ipairs(data.windows or {}) do
+      windows[w.id] = true
+    end
+  elseif event == "WindowOpenedOrChanged" and windows ~= nil and data.window ~= nil then
+    local w = data.window
+    if not windows[w.id] then
+      windows[w.id] = true
+      local token = ownerOf(w.pid)
+      if token ~= nil then
+        finish(token)
+      end
+    end
+  elseif event == "WindowClosed" and windows ~= nil then
+    windows[data.id] = nil
+  elseif event == "reset" then
+    windows = nil
+  end
+end)
+
+local function render()
+  local newest = nil
+  local count = 0
+  local now = noctalia.nowMs()
+  for _, info in pairs(pending) do
+    if now - info.started < SHOW_AFTER_MS then
+      continue
+    end
+    count = count + 1
+    if newest == nil or info.started > newest.started then
+      newest = info
+    end
+  end
+  if newest == nil then
+    barWidget.setVisible(false)
+    return
+  end
+  barWidget.setVisible(true)
+  local text = "Opening " .. (newest.name or "app")
+  if count > 1 then
+    text = text .. "  +" .. tostring(count - 1)
+  end
+  local angle = (noctalia.nowMs() % 900) / 900 * 360
+  local container = barWidget.isVertical() and ui.column or ui.row
+  barWidget.render(container({ gap = 7, align = "center" }, {
+    ui.glyph({ name = "loader-2", size = 15, color = WHITE, rotation = angle }),
+    ui.label({ text = text, color = WHITE, fontWeight = "bold", maxWidth = 260, maxLines = 1 }),
+  }))
+end
+
+function update()
+  local now = noctalia.nowMs()
+  for token, info in pairs(pending) do
+    local alive = false
+    for pid in pairs(info.pids) do
+      if noctalia.fileExists("/proc/" .. tostring(pid)) then
+        alive = true
+      else
+        info.pids[pid] = nil
+      end
+    end
+    -- Quit without a window (or handed over to a copy that was already
+    -- open), or it's just taking too long: stop spinning.
+    if (not alive and now - info.started > 400) or now - info.started > MAX_MS then
+      pending[token] = nil
+      done[token] = true
+    end
+  end
+  noctalia.setUpdateInterval(anyPending() and SPIN_MS or IDLE_MS)
+  render()
+end
