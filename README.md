@@ -45,7 +45,8 @@ dotforge profile apply desktop
   Matrix (Wayland) and Grove (i3 on X11), with wallpapers, colors that follow the wallpaper and themed
   login screens. See [showcases](docs/showcases.md).
 - **Safe installs:** a plan first, then one confirmation. Packages come
-  from pacman and the AUR (through paru or yay), and setup steps cover
+  from your distribution's package manager (pacman and the AUR through
+  paru or yay on Arch, dnf, apt or zypper elsewhere), and setup steps cover
   services, groups and your login shell. Running it twice does nothing the
   second time. Failures are reported honestly, and a log is kept.
 - **Your configs in one place:** each app's config is moved into the profile
@@ -59,8 +60,11 @@ dotforge profile apply desktop
 - **Scripting:** `--json` on every command, plus stable exit codes.
 
 DotForge supports **Arch** (and Arch-based distributions), **Fedora**,
-**Debian/Ubuntu** (and Linux Mint, Pop!_OS) and **openSUSE**. See
-[supported systems and known limitations](docs/supported-systems.md).
+**Debian/Ubuntu** (and Linux Mint, Pop!_OS) and **openSUSE**. Arch is the
+most tested. Apps that only exist in the AUR (Spotify, Discord, VS Code,
+Noctalia, ...) are skipped on the other distributions, so the showcase
+desktops and the example profile in `profiles/l-merta/niri` are meant for
+Arch. See [supported systems and known limitations](docs/supported-systems.md).
 
 ## Install
 
