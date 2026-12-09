@@ -19,7 +19,9 @@ local pending = {} -- token -> { name, pids = { [pid]=true }, first, started }
 local done = {} -- tokens already finished: their later child processes are ignored
 local doneCount = 0
 local ownToken = noctalia.getenv("XDG_ACTIVATION_TOKEN") or ""
-local windows = nil -- window ids niri already had (nil until the first snapshot)
+local windows = nil -- window id -> { at, pid, app_id, title, claimed } (nil until the first snapshot)
+local EARLY_WINDOW_MS = 3000
+local claimEarlyWindows -- defined further down
 
 -- Programs that only start the real app: look past them to what they run.
 local WRAPPERS = { sh = true, bash = true, dash = true, zsh = true, env = true, exec = true,
@@ -218,15 +220,8 @@ local function onLine(line)
     end
   end
   addProcess(p, pid, words)
-  local words = {}
-  for word in string.gmatch(argv, "([^\31]+)") do
-    words[#words + 1] = word
-  end
-  local cmd = realCommand(words)
-  if cmd ~= nil then
-    p.cmds[pid] = cmd
-  end
   p.name = pickName(p)
+  claimEarlyWindows()
   update()
 end
 
@@ -274,38 +269,103 @@ local function ownerOf(pid)
   return nil
 end
 
-noctalia.compositor.subscribe({ events = { "windows" } }, function(event, data)
-  if event == "WindowsChanged" then
-    windows = {}
-    for _, w in ipairs(data.windows or {}) do
-      windows[w.id] = true
+-- A window, matched to a pending launch: by process (Wayland apps), then by
+-- name (X11 apps through xwayland-satellite report the satellite's pid).
+local function matchWindow(w)
+  local ok, token = pcall(ownerOf, w.pid)
+  if ok and token ~= nil then
+    return token
+  end
+  local id = string.lower((w.app_id or "") .. " " .. (w.title or ""))
+  for t, info in pairs(pending) do
+    local name = string.lower(info.name or "")
+    if name ~= "" and string.find(id, name, 1, true) then
+      return t
     end
-  elseif event == "WindowOpenedOrChanged" and windows ~= nil and data.window ~= nil then
-    local w = data.window
-    if not windows[w.id] then
-      windows[w.id] = true
-      local ok, token = pcall(ownerOf, w.pid)
-      if not ok or token == nil then
-        -- Can't tell whose window it is (sandboxed apps, odd launchers):
-        -- a new window right after a launch is almost surely that app.
-        local oldest = nil
-        for t, info in pairs(pending) do
-          if oldest == nil or info.started < pending[oldest].started then
-            oldest = t
-          end
-        end
-        token = oldest
+    for _, cmd in pairs(info.cmds) do
+      if #cmd > 2 and string.find(id, cmd, 1, true) then
+        return t
       end
+    end
+  end
+  return nil
+end
+
+local function newWindow(w)
+  local rec = { at = noctalia.nowMs(), pid = w.pid, app_id = w.app_id, title = w.title, claimed = false }
+  windows[w.id] = rec
+  local token = matchWindow(w)
+  noctalia.log("launch_spinner: window " .. tostring(w.app_id) .. " pid " .. tostring(w.pid)
+    .. " -> " .. tostring(token))
+  if token == nil then
+    -- Can't tell whose window it is (sandboxed apps, odd launchers):
+    -- a new window right after a launch is almost surely that app.
+    local oldest = nil
+    for t, info in pairs(pending) do
+      if oldest == nil or info.started < pending[oldest].started then
+        oldest = t
+      end
+    end
+    token = oldest
+  end
+  if token ~= nil then
+    rec.claimed = true
+    finish(token)
+  end
+end
+
+-- Chromium apps (Spotify, Vesktop, Brave) wipe the ticket from their main
+-- process right away, so a launch can be noticed only after its window is
+-- already up (from a helper process that kept the ticket). Look back at
+-- windows that opened in the last few seconds and nobody claimed.
+claimEarlyWindows = function()
+  if windows == nil then
+    return
+  end
+  local now = noctalia.nowMs()
+  for _, rec in pairs(windows) do
+    if not rec.claimed and rec.at > 0 and now - rec.at < EARLY_WINDOW_MS then
+      local token = matchWindow(rec)
       if token ~= nil then
+        rec.claimed = true
+        noctalia.log("launch_spinner: early window " .. tostring(rec.app_id) .. " -> " .. tostring(token))
         finish(token)
       end
     end
+  end
+end
+
+noctalia.compositor.subscribe({ events = { "windows" } }, function(event, data)
+  if event == "WindowsChanged" then
+    local first = windows == nil
+    local old = windows or {}
+    windows = {}
+    for _, w in ipairs(data.windows or {}) do
+      if first then
+        windows[w.id] = { at = 0, pid = w.pid, app_id = w.app_id, title = w.title, claimed = true }
+      elseif old[w.id] ~= nil then
+        windows[w.id] = old[w.id]
+      else
+        -- opened while the event stream was reconnecting
+        newWindow(w)
+      end
+    end
+  elseif event == "WindowOpenedOrChanged" and data.window ~= nil then
+    local w = data.window
+    windows = windows or {}
+    local rec = windows[w.id]
+    if rec == nil then
+      newWindow(w)
+    else
+      rec.app_id, rec.title = w.app_id, w.title
+    end
   elseif event == "WindowClosed" and windows ~= nil then
     windows[data.id] = nil
-  elseif event == "reset" then
-    windows = nil
   end
+  -- ("reset": keep the list, so the snapshot after reconnecting is compared
+  -- with it and windows opened in between still count)
 end)
+
 
 local function render()
   local newest = nil
