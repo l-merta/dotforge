@@ -8,6 +8,14 @@ wallpaper picker, the lock screen and the power menu, and makes colors from
 your wallpaper. Compare it with Frost, where each of those is its own
 program and config.
 
+<table>
+  <tr>
+    <td width="33%"><img src="../../../docs/screenshots/paper-control.jpg" alt="Paper with the Noctalia control center open"></td>
+    <td width="33%"><img src="../../../docs/screenshots/paper-launcher.jpg" alt="Paper app launcher"></td>
+    <td width="33%"><img src="../../../docs/screenshots/paper-lock.jpg" alt="Paper lock screen"></td>
+  </tr>
+</table>
+
 ## What's in it
 
 | Part | Program |

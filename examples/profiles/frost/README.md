@@ -6,6 +6,14 @@ wallpaper, the whole desktop recolors itself to match it: the bar, the
 launcher, notifications, the terminal, the window borders and the lock
 screen.
 
+<table>
+  <tr>
+    <td width="33%"><img src="../../../docs/screenshots/frost-quicksettings.jpg" alt="Frost desktop with the quick-settings panel open"></td>
+    <td width="33%"><img src="../../../docs/screenshots/frost-power.jpg" alt="Frost power menu"></td>
+    <td width="33%"><img src="../../../docs/screenshots/frost-lock.jpg" alt="Frost lock screen"></td>
+  </tr>
+</table>
+
 ## What's in it
 
 | Part | Program | What it does |

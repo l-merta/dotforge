@@ -1,0 +1,27 @@
+id: syncthing
+name: Syncthing
+description: Keeps folders in sync between your computers, directly and privately (no cloud)
+category: application
+
+platforms: [linux]
+
+installation:
+  arch:
+    packages: [syncthing]
+  fedora:
+    packages: [syncthing]
+  debian:
+    packages: [syncthing]
+  opensuse:
+    packages: [syncthing]
+
+# Runs in the background as you, and starts when you log in.
+# Its web page is http://127.0.0.1:8384.
+setup:
+  - action: enable_service
+    service: syncthing.service
+    user: true
+
+# No configuration folder on purpose: ~/.local/state/syncthing holds this
+# computer's private key and device ID, which must not go into a profile
+# or into git.
