@@ -5,7 +5,7 @@ All notable changes to DotForge are listed here. Versions follow
 minor version (0.**2**.0) may change how things work, and a patch version
 (0.1.**1**) only fixes bugs.
 
-## [0.1.1] - unreleased
+## [0.1.1] - 2026-12-09
 
 ### Fixed
 - Turning on the `multilib` repository no longer uncomments the example

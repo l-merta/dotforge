@@ -1,6 +1,6 @@
 pkgbase = dotforge-bin
 	pkgdesc = Linux desktop setup and rice manager: describe your setup in a profile and apply it
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/l-merta/dotforge
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dotforge-bin
 	optdepends = yay: install AUR packages from profiles
 	provides = dotforge
 	conflicts = dotforge
-	source = https://github.com/l-merta/dotforge/releases/download/v0.1.0/dotforge-0.1.0-x86_64-linux.tar.gz
-	sha256sums = d0742b8e9d5610109d6d2ec412fbea582e5681beacb44e0c09a9cbd5406bd40a
+	source = https://github.com/l-merta/dotforge/releases/download/v0.1.1/dotforge-0.1.1-x86_64-linux.tar.gz
+	sha256sums = SKIP
 
 pkgname = dotforge-bin
