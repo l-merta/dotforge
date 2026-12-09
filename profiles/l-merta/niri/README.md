@@ -11,6 +11,14 @@ window, and a color theme for each wallpaper.
   the dock, the app launcher, the control center, notifications, the
   wallpaper picker and the lock screen, and makes colors from your wallpaper.
 
+<table>
+  <tr>
+    <td width="33%"><img src="../../../docs/screenshots/l-merta-niri-desktop.jpg" alt="niri + Noctalia desktop with a snowy mountain wallpaper"></td>
+    <td width="33%"><img src="../../../docs/screenshots/l-merta-niri-terminals.jpg" alt="Two blurred kitty terminals with fastfetch on the Targaryen theme"></td>
+    <td width="33%"><img src="../../../docs/screenshots/l-merta-niri-launcher.jpg" alt="Noctalia app launcher"></td>
+  </tr>
+</table>
+
 ## First time
 
 1. Update and reboot, so the new kernel is the one running (Docker needs

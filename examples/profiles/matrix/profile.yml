@@ -40,6 +40,7 @@ rice:
       passwordInputWidth: "0.4"
       showSessionsByDefault: "true"
       showUsersByDefault: "true"
+      showUserRealNameByDefault: "false"
       usersFontSize: "22"
       sessionsFontSize: "18"
       helpFont: "JetBrainsMono Nerd Font"

@@ -6,6 +6,21 @@ apps, login screen. DotForge installs what is missing, collects your config
 files into the profile and links them back, and shows you the plan before it
 changes anything.
 
+<table>
+  <tr>
+    <td width="50%"><a href="examples/profiles/frost/"><img src="docs/screenshots/frost-quicksettings.jpg" alt="Frost: Hyprland with a floating bar and a quick-settings panel over a night-sky mountain wallpaper"></a><br><b>Frost</b>: Hyprland, glass and blur, colors from the wallpaper</td>
+    <td width="50%"><a href="examples/profiles/paper/"><img src="docs/screenshots/paper-control.jpg" alt="Paper: light pastel Hyprland desktop with Noctalia's control center open"></a><br><b>Paper</b>: Hyprland + Noctalia, light pastel paper cards</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="examples/profiles/matrix/"><img src="docs/screenshots/matrix-hackwall.jpg" alt="Matrix: niri with tiled terminals running fastfetch, btop, a clock and cmatrix"></a><br><b>Matrix</b>: niri, dark terminal green</td>
+    <td width="50%"><a href="examples/profiles/grove/"><img src="docs/screenshots/grove-terminals.jpg" alt="Grove: i3 on X11 with tiled terminals over a misty forest wallpaper"></a><br><b>Grove</b>: i3 on X11, misty forest</td>
+  </tr>
+</table>
+
+These are the four [showcase desktops](docs/showcases.md) that come with
+DotForge. Each is one profile you can apply as it is, and every screenshot
+is a real desktop in a test VM.
+
 ```yaml
 # ~/.config/dotforge/profiles/desktop/profile.yml
 format_version: 1
