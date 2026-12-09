@@ -178,7 +178,7 @@ or less, `1.0` turns fading off.)
 niri has no "busy" mouse cursor, so while an app you started from the dock,
 the launcher or a key is still opening, the top bar shows a small spinner
 and "Opening Spotify" next to the song title. It goes away when the app's
-window appears (or after 45 seconds). That's the `launch_spinner` plugin in
+window appears (or after 20 seconds). That's the `launch_spinner` plugin in
 `config/home/.local/share/noctalia/plugins/`.
 
 ## Pinning apps to the dock
