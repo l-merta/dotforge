@@ -166,7 +166,7 @@ color     = "error"
 # ---------------------------------------------------------------------------
 [location]
 auto_locate = false
-address     = "Prague"
+address     = "Kolín"
 
 [weather]
 enabled         = true
